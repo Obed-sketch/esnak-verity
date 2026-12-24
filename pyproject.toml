@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esnak-verity"
+version = "0.1.0"
+description = "Esnak Verity — Manuscript Integrity Toolkit (personal tool)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "All Rights Reserved" }
+dependencies = ["requests>=2.31"]
+optional-dependencies = { pdf = ["pypdf>=4"], dev = ["pytest>=8"] }
+
+[project.scripts]
+verity = "verity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["network: tests that call the live Crossref/OpenAlex APIs"]
