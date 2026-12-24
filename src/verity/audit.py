@@ -64,6 +64,8 @@ def _module_markdown(m: dict) -> list[str]:
                    f"(in-text citations: {m['intext_citations_found']})")
         for status, n in sorted(m.get("counts", {}).items()):
             out.append(f"- {status}: **{n}**")
+        for src, why in (m.get("sources_unavailable") or {}).items():
+            out.append(f"- Source unavailable this run: {src} ({why})")
         if m.get("orphan_intext_citations"):
             out.append(f"- In-text citations with no reference-list entry: "
                        f"{', '.join(m['orphan_intext_citations'])}")
@@ -81,8 +83,10 @@ def _module_markdown(m: dict) -> list[str]:
                 for d in v["differences"]:
                     out.append(f"- Difference: {d}")
             elif v["status"] == "NOT FOUND":
-                out.append("No close match in Crossref/OpenAlex. "
-                           "This is the signature of a fabricated citation — "
+                out.append("No close match in the sources consulted "
+                           "(DOI records, Crossref, arXiv, Google Books, "
+                           "Open Library, OpenAlex). For a scholarly work "
+                           "this is the signature of a fabricated citation — "
                            "verify the source by hand before the work ships.")
             if v.get("note"):
                 out.append(f"_{v['note']}_")

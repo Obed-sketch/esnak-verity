@@ -1,0 +1,2220 @@
+{
+  "manuscript": "/home/hatch/workspace/ai-bible/manuscript/vol1/ch01-history-of-ai.md",
+  "modules": {
+    "cite": {
+      "module": "cite",
+      "references_found": 30,
+      "intext_citations_found": 16,
+      "counts": {
+        "NOT FOUND": 3,
+        "VERIFIED": 24,
+        "MISMATCH": 3
+      },
+      "sources_consulted": [
+        "DOI (Crossref/DataCite)",
+        "Crossref",
+        "arXiv",
+        "Google Books",
+        "Open Library",
+        "OpenAlex"
+      ],
+      "sources_unavailable": {
+        "Google Books": "anonymous quota rate-limited this run (HTTP 429); set VERITY_GOOGLE_BOOKS_KEY for a keyed quota",
+        "OpenAlex": "free-tier rate limit (HTTP 429) on this network's shared IP"
+      },
+      "orphan_intext_citations": [
+        "Blue (1997)",
+        "CUDA (2007)",
+        "Google (2018)",
+        "InstructGPT (2022)",
+        "LSTM (1997)",
+        "LeNet-5 (1998)",
+        "Newell and Simon (1956)",
+        "Schmidhuber (1997)"
+      ],
+      "verdicts": [
+        {
+          "reference": "Amodei, D. & Hernandez, D. (2018). AI and Compute. OpenAI. (Analysis of training-compute growth, 2012\u20132018.)",
+          "label": "Amodei (2018)",
+          "line": 336,
+          "status": "NOT FOUND",
+          "source": "Crossref",
+          "matched_title": "AI ecosystems in the Netherlands and the UK: Compute for AI",
+          "matched_year": 2026,
+          "doi": "10.7249/rba4654-1",
+          "score": 0.3667,
+          "differences": [],
+          "note": "Google Books could not be consulted (anonymous quota rate-limited this run (HTTP 429); set VERITY_GOOGLE_BOOKS_KEY for a keyed quota), so that source could not confirm. OpenAlex could not be consulted (free-tier rate limit (HTTP 429) on this network's shared IP), so that source could not confirm."
+        },
+        {
+          "reference": "Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5\u201332.",
+          "label": "Breiman (2001)",
+          "line": 337,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Random Forests",
+          "matched_year": 2001,
+          "doi": "10.1023/a:1010933404324",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Brown, T. B., et al. (2020). Language models are few-shot learners (GPT-3). Advances in Neural Information Processing Systems, 33.",
+          "label": "Brown (2020)",
+          "line": 338,
+          "status": "VERIFIED",
+          "source": "arXiv",
+          "matched_title": "Language Models are Few-Shot Learners",
+          "matched_year": 2020,
+          "doi": "arXiv:2005.14165v4",
+          "score": 0.855,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Buchanan, B. G. & Shortliffe, E. H. (1984). Rule-Based Expert Systems: The MYCIN Experiments. Addison-Wesley. (MYCIN and XCON source record.)",
+          "label": "Buchanan (1984)",
+          "line": 339,
+          "status": "VERIFIED",
+          "source": "Open Library",
+          "matched_title": "Rule-based expert systems",
+          "matched_year": 1984,
+          "doi": null,
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Cortes, C. & Vapnik, V. (1995). Support-vector networks. Machine Learning, 20, 273\u2013297.",
+          "label": "Cortes (1995)",
+          "line": 340,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Support-vector networks",
+          "matched_year": 1995,
+          "doi": "10.1007/bf00994018",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Deng, J., et al. (2009). ImageNet: A large-scale hierarchical image database. IEEE CVPR.",
+          "label": "Deng (2009)",
+          "line": 341,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "ImageNet: A large-scale hierarchical image database",
+          "matched_year": 2009,
+          "doi": "10.1109/cvpr.2009.5206848",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Haugeland, J. (1985). Artificial Intelligence: The Very Idea. MIT Press. (Origin of \"GOFAI\".)",
+          "label": "Haugeland (1985)",
+          "line": 342,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Artificial Intelligence: The Very Idea",
+          "matched_year": 1987,
+          "doi": "10.2307/3105016",
+          "score": 1.0,
+          "differences": [],
+          "note": "Probable reissue \u2014 same title and authors, later record year (1987 vs cited 1985); the record carries no edition metadata that proves it, so this note is the evidence."
+        },
+        {
+          "reference": "He, K., Zhang, X., Ren, S. & Sun, J. (2016). Deep residual learning for image recognition (ResNet). IEEE CVPR.",
+          "label": "He (2016)",
+          "line": 343,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Deep Residual Learning for Image Recognition",
+          "matched_year": 2016,
+          "doi": "10.1109/cvpr.2016.90",
+          "score": 0.8986,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Hernandez, D. & Brown, T. B. (2020). Measuring the Algorithmic Efficiency of Neural Networks. arXiv:2005.04305.",
+          "label": "Hernandez (2020)",
+          "line": 344,
+          "status": "VERIFIED",
+          "source": "arXiv",
+          "matched_title": "Measuring the Algorithmic Efficiency of Neural Networks",
+          "matched_year": 2020,
+          "doi": "arXiv:2005.04305v1",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Ho, J., Jain, A. & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS, 33.",
+          "label": "Ho (2020)",
+          "line": 345,
+          "status": "VERIFIED",
+          "source": "arXiv",
+          "matched_title": "Denoising Diffusion Probabilistic Models",
+          "matched_year": 2020,
+          "doi": "arXiv:2006.11239v2",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Hochreiter, S. & Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735\u20131780.",
+          "label": "Hochreiter (1997)",
+          "line": 346,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Long Short-Term Memory",
+          "matched_year": 1997,
+          "doi": "10.1162/neco.1997.9.8.1735",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Hoffmann, J., et al. (2022). Training compute-optimal large language models (Chinchilla). NeurIPS, 35.",
+          "label": "Hoffmann (2022)",
+          "line": 347,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Training Compute-Optimal Large Language Models",
+          "matched_year": 2022,
+          "doi": "10.52202/068431-2176",
+          "score": 0.8788,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Kaplan, J., et al. (2020). Scaling laws for neural language models. arXiv:2001.08361.",
+          "label": "Kaplan (2020)",
+          "line": 348,
+          "status": "VERIFIED",
+          "source": "arXiv",
+          "matched_title": "Scaling Laws for Neural Language Models",
+          "matched_year": 2020,
+          "doi": "arXiv:2001.08361v1",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Krizhevsky, A., Sutskever, I. & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks (AlexNet). NeurIPS, 25.",
+          "label": "Krizhevsky (2012)",
+          "line": 349,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "ImageNet classification with deep convolutional neural networks",
+          "matched_year": 2017,
+          "doi": "10.1145/3065386",
+          "score": 0.9142,
+          "differences": [],
+          "note": "Probable reissue \u2014 same title and authors, later record year (2017 vs cited 2012); the record carries no edition metadata that proves it, so this note is the evidence."
+        },
+        {
+          "reference": "LeCun, Y., et al. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 2278\u20132324.",
+          "label": "Lecun (1998)",
+          "line": 350,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Gradient-based learning applied to document recognition",
+          "matched_year": 1998,
+          "doi": "10.1109/5.726791",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Lighthill, J. (1973). Artificial intelligence: A general survey. In Artificial Intelligence: A Paper Symposium. Science Research Council.",
+          "label": "Lighthill (1973)",
+          "line": 351,
+          "status": "MISMATCH",
+          "source": "Crossref",
+          "matched_title": "Data-Centric Green Artificial Intelligence: A Survey",
+          "matched_year": 2024,
+          "doi": "10.1109/tai.2023.3315272",
+          "score": 0.622,
+          "differences": [
+            "year: cited 1973, record says 2024",
+            "first author: cited 'lighthill', record lists ['salehi', 'schmeink']",
+            "title differs (similarity 0.62): cited 'Artificial intelligence: A general survey' vs record 'Data-Centric Green Artificial Intelligence: A Survey'"
+          ],
+          "note": ""
+        },
+        {
+          "reference": "McCarthy, J., Minsky, M. L., Rochester, N. & Shannon, C. E. (1955). A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.",
+          "label": "Mccarthy (1955)",
+          "line": 352,
+          "status": "MISMATCH",
+          "source": "Crossref",
+          "matched_title": "Dartmouth Summer Research Project and the Origin Myth of Artificial Intelligence",
+          "matched_year": 2023,
+          "doi": "10.22989/jsts.2023.23.3.2",
+          "score": 0.6395,
+          "differences": [
+            "year: cited 1955, record says 2023",
+            "first author: cited 'mccarthy', record lists ['choi']",
+            "title differs (similarity 0.64): cited 'A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence' vs record 'Dartmouth Summer Research Project and the Origin Myth of Artificial Intelligence'"
+          ],
+          "note": ""
+        },
+        {
+          "reference": "McCulloch, W. S. & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. Bulletin of Mathematical Biophysics, 5, 115\u2013133.",
+          "label": "Mcculloch (1943)",
+          "line": 353,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "A logical calculus of the ideas immanent in nervous activity",
+          "matched_year": 1943,
+          "doi": "10.1007/bf02478259",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Minsky, M. & Papert, S. (1969). Perceptrons. MIT Press.",
+          "label": "Minsky (1969)",
+          "line": 354,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Perceptrons",
+          "matched_year": 2017,
+          "doi": "10.7551/mitpress/11301.001.0001",
+          "score": 1.0,
+          "differences": [],
+          "note": "Verified against a later record of the same work \u2014 reissue/re-registration evidence: the record carries has-version relations (one work, several registered versions). Record year 2017; cited 1969 (the original)."
+        },
+        {
+          "reference": "Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review, 65(6), 386\u2013408.",
+          "label": "Rosenblatt (1958)",
+          "line": 355,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "The perceptron: A probabilistic model for information storage and organization in the brain.",
+          "matched_year": 1958,
+          "doi": "10.1037/h0042519",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Rumelhart, D. E., Hinton, G. E. & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323, 533\u2013536.",
+          "label": "Rumelhart (1986)",
+          "line": 356,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Learning representations by back-propagating errors",
+          "matched_year": 1986,
+          "doi": "10.1038/323533a0",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Russakovsky, O., et al. (2015). ImageNet large scale visual recognition challenge. International Journal of Computer Vision, 115, 211\u2013252. (Source of the ~5.1% human top-5 figure.)",
+          "label": "Russakovsky (2015)",
+          "line": 357,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "ImageNet Large Scale Visual Recognition Challenge",
+          "matched_year": 2015,
+          "doi": "10.1007/s11263-015-0816-y",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Samuel, A. L. (1959). Some studies in machine learning using the game of checkers. IBM Journal of R&D, 3(3), 210\u2013229.",
+          "label": "Samuel (1959)",
+          "line": 358,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Some Studies in Machine Learning Using the Game of Checkers",
+          "matched_year": 1959,
+          "doi": "10.1147/rd.33.0210",
+          "score": 1.0,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Silver, D., et al. (2016). Mastering the game of Go with deep neural networks and tree search (AlphaGo). Nature, 529, 484\u2013489.",
+          "label": "Silver (2016)",
+          "line": 359,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Mastering the game of Go with deep neural networks and tree search",
+          "matched_year": 2016,
+          "doi": "10.1038/nature16961",
+          "score": 0.9349,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Sutton, R. S. (2019). The Bitter Lesson. Incomplete Ideas (essay).",
+          "label": "Sutton (2019)",
+          "line": 360,
+          "status": "NOT FOUND",
+          "source": "",
+          "matched_title": "",
+          "matched_year": null,
+          "doi": null,
+          "score": 0.0,
+          "differences": [],
+          "note": "This entry is an essay, not a scholarly record: NOT FOUND here means it is absent from the scholarly record, not that it is fabricated. Google Books could not be consulted (anonymous quota rate-limited this run (HTTP 429); set VERITY_GOOGLE_BOOKS_KEY for a keyed quota), so that source could not confirm. OpenAlex could not be consulted (free-tier rate limit (HTTP 429) on this network's shared IP), so that source could not confirm."
+        },
+        {
+          "reference": "Turing, A. M. (1950). Computing machinery and intelligence. Mind, 59(236), 433\u2013460.",
+          "label": "Turing (1950)",
+          "line": 361,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "I.\u2014COMPUTING MACHINERY AND INTELLIGENCE",
+          "matched_year": 1950,
+          "doi": "10.1093/mind/lix.236.433",
+          "score": 0.9038,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Tyldum, M. (Director). (2014). The imitation game [Film]. Black Bear Pictures.",
+          "label": "Tyldum (2014)",
+          "line": 362,
+          "status": "NOT FOUND",
+          "source": "",
+          "matched_title": "",
+          "matched_year": null,
+          "doi": null,
+          "score": 0.0,
+          "differences": [],
+          "note": "This entry is a film, not a scholarly record: NOT FOUND here means it is absent from the scholarly record, not that it is fabricated. Google Books could not be consulted (anonymous quota rate-limited this run (HTTP 429); set VERITY_GOOGLE_BOOKS_KEY for a keyed quota), so that source could not confirm. OpenAlex could not be consulted (free-tier rate limit (HTTP 429) on this network's shared IP), so that source could not confirm."
+        },
+        {
+          "reference": "Vaswani, A., et al. (2017). Attention is all you need. NeurIPS, 30.",
+          "label": "Vaswani (2017)",
+          "line": 363,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "Attention Is All You Need",
+          "matched_year": 2025,
+          "doi": "10.65215/r5bs2d54",
+          "score": 1.0,
+          "differences": [],
+          "note": "Verified against a later record of the same work \u2014 reissue/re-registration evidence: the record carries has-version relations (one work, several registered versions); the record is a posted-content re-registration, not the original publication. Record year 2025; cited 2017 (the original)."
+        },
+        {
+          "reference": "Weizenbaum, J. (1966). ELIZA \u2014 a computer program for the study of natural language communication between man and machine. Communications of the ACM, 9(1), 36\u201345.",
+          "label": "Weizenbaum (1966)",
+          "line": 364,
+          "status": "VERIFIED",
+          "source": "Crossref",
+          "matched_title": "ELIZA\u2014A Computer Program For the Study of Natural Language Communication Between Man and Machine",
+          "matched_year": 1966,
+          "doi": "10.1145/365153.365168",
+          "score": 0.9219,
+          "differences": [],
+          "note": ""
+        },
+        {
+          "reference": "Werbos, P. J. (1974). Beyond Regression: New Tools for Prediction and Analysis in the Behavioral Sciences. PhD thesis, Harvard University.",
+          "label": "Werbos (1974)",
+          "line": 365,
+          "status": "MISMATCH",
+          "source": "Crossref",
+          "matched_title": "Applied Multiple Regression/Correlation Analysis for the Behavioral Sciences",
+          "matched_year": 2013,
+          "doi": "10.4324/9780203774441",
+          "score": 0.5853,
+          "differences": [
+            "year: cited 1974, record says 2013",
+            "first author: cited 'werbos', record lists ['cohen']",
+            "title differs (similarity 0.59): cited 'Beyond Regression: New Tools for Prediction and Analysis in the Behavioral Sciences' vs record 'Applied Multiple Regression/Correlation Analysis for the Behavioral Sciences'"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    "similar": {
+      "module": "similar",
+      "manuscript_words": 8275,
+      "corpus_sources": [
+        "ch02-evolution-of-ai.md",
+        "ch03-age-of-abundance.md"
+      ],
+      "overlap_percent": 0.62,
+      "passages": [
+        {
+          "source": "ch02-evolution-of-ai.md",
+          "manuscript_line": 36,
+          "words": 9,
+          "attributed": false,
+          "text": "chapter's central claim which the rest of it will"
+        },
+        {
+          "source": "ch02-evolution-of-ai.md",
+          "manuscript_line": 56,
+          "words": 11,
+          "attributed": true,
+          "text": "the machine as the screen sees it and as the science"
+        },
+        {
+          "source": "ch02-evolution-of-ai.md",
+          "manuscript_line": 322,
+          "words": 10,
+          "attributed": false,
+          "text": "assessment you are ready to move on when you can"
+        },
+        {
+          "source": "ch03-age-of-abundance.md",
+          "manuscript_line": 56,
+          "words": 11,
+          "attributed": true,
+          "text": "the machine as the screen sees it and as the science"
+        },
+        {
+          "source": "ch03-age-of-abundance.md",
+          "manuscript_line": 322,
+          "words": 10,
+          "attributed": false,
+          "text": "assessment you are ready to move on when you can"
+        },
+        {
+          "source": "ch03-age-of-abundance.md",
+          "manuscript_line": 344,
+          "words": 13,
+          "attributed": false,
+          "text": "brown t b 2020 measuring the algorithmic efficiency of neural networks arxiv 2005"
+        },
+        {
+          "source": "ch03-age-of-abundance.md",
+          "manuscript_line": 347,
+          "words": 8,
+          "attributed": false,
+          "text": "al 2022 training compute optimal large language models"
+        }
+      ],
+      "unattributed_passages": 5,
+      "attributed_passages": 2
+    },
+    "style": {
+      "module": "style",
+      "words": 8275,
+      "sentences": 390,
+      "ai_ism_counts": {},
+      "ai_ism_total": 0,
+      "ai_ism_density_per_10k": 0.0,
+      "em_dashes": 151,
+      "em_dash_per_10k": 182.48,
+      "sentence_length_mean": 21.2,
+      "sentence_length_stdev": 26.7,
+      "burstiness_cv": 1.26,
+      "formulaic_openers": {},
+      "doubled_hedges": 0,
+      "findings": [],
+      "note": "Signals only. Detectors are probabilistic and unreliable; low burstiness in systematic academic prose (definitions, elements tests) is a feature of the genre, not a defect."
+    },
+    "grammar": {
+      "module": "grammar",
+      "status": "OK",
+      "endpoint": "https://api.languagetool.org/v2/check",
+      "findings_count": 157,
+      "findings": [
+        {
+          "line": 13,
+          "message": "Would you like to use the Oxford spelling \u201crecognize\u201d? The spelling \u2018recognise\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...ses, funding, and technical limits, and recognise the same loop forming today. 4. Demonst...",
+          "suggestions": [
+            "recognize"
+          ]
+        },
+        {
+          "line": 16,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... results \u2014 Dartmouth 1956, ImageNet and AlexNet 2012, AlphaGo 2016, the Transformer 201...",
+          "suggestions": [
+            "Alex Net"
+          ]
+        },
+        {
+          "line": 16,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...tmouth 1956, ImageNet and AlexNet 2012, AlphaGo 2016, the Transformer 2017 \u2014 in their c...",
+          "suggestions": [
+            "Alfaro",
+            "Alpha Go"
+          ]
+        },
+        {
+          "line": 22,
+          "message": "Would you like to use the Oxford spelling \u201crecognizing\u201d? The spelling \u2018recognising\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...uld describe as requiring intelligence: recognising a face, understanding a sentence, plann...",
+          "suggestions": [
+            "recognizing"
+          ]
+        },
+        {
+          "line": 24,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ing-target effect is sometimes called **Tesler's theorem**, after the computer scienti...",
+          "suggestions": [
+            "Teller",
+            "Tester"
+          ]
+        },
+        {
+          "line": 24,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...m**, after the computer scientist Larry Tesler: *\"AI is whatever hasn't been done yet....",
+          "suggestions": [
+            "Teller",
+            "Tester"
+          ]
+        },
+        {
+          "line": 26,
+          "message": "Would you like to use the Oxford spelling \u201cmechanized\u201d? The spelling \u2018mechanised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...ointment is also real \u2014 the thing, once mechanised, turned out not to be the whole of inte...",
+          "suggestions": [
+            "mechanized"
+          ]
+        },
+        {
+          "line": 30,
+          "message": "This word is normally spelled as one.",
+          "rule": "EN_COMPOUNDS_HAND_WRITTEN",
+          "category": "MISC",
+          "context": "...ing. A chess program whose strategy was hand-written by its programmers is AI, but not ML. -...",
+          "suggestions": [
+            "handwritten"
+          ]
+        },
+        {
+          "line": 36,
+          "message": "The verb \u2018compute\u2019 does not usually follow articles like \u2018the\u2019. Check that \u2018compute\u2019 is spelled correctly; using \u2018compute\u2019 as a noun may be non-standard.",
+          "rule": "A_INFINITIVE",
+          "category": "GRAMMAR",
+          "context": "... *what changed \u2014 the idea, the data, or the compute?*  ## 1.2 Why it matters  You could ski...",
+          "suggestions": [
+            "to compute",
+            "the computed",
+            "they compute"
+          ]
+        },
+        {
+          "line": 42,
+          "message": "This word is normally spelled as one.",
+          "rule": "EN_COMPOUNDS_HAND_WRITTEN",
+          "category": "MISC",
+          "context": "...ion process in which the alternatives \u2014 hand-written rules, hand-built knowledge bases, eleg...",
+          "suggestions": [
+            "handwritten"
+          ]
+        },
+        {
+          "line": 56,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... Science Sees It: *The Imitation Game* (Tyldum, 2014).** > > Most readers meet Turing ...",
+          "suggestions": [
+            "Talcum",
+            "Beldum",
+            "Tulum"
+          ]
+        },
+        {
+          "line": 58,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... through the film *The Imitation Game* (Tyldum, 2014), and the film gives them a story...",
+          "suggestions": [
+            "Talcum",
+            "Beldum",
+            "Tulum"
+          ]
+        },
+        {
+          "line": 58,
+          "message": "Use a comma before \u2018so\u2019 if it connects two independent clauses (unless they are closely connected and short).",
+          "rule": "COMMA_COMPOUND_SENTENCE_2",
+          "category": "PUNCTUATION",
+          "context": "...ocated U-boat convoy must be left to die so the Germans will not know their cipher ...",
+          "suggestions": [
+            ", so"
+          ]
+        },
+        {
+          "line": 58,
+          "message": "Please check whether an article is missing.",
+          "rule": "MISSING_ARTICLE",
+          "category": "GRAMMAR",
+          "context": "...ill not know their cipher is broken. It is powerful cinema. As history, almost every load-b...",
+          "suggestions": [
+            "is a powerful",
+            "is the powerful"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...e 1930s the Polish cryptologists Marian Rejewski, Jerzy R\u00f3\u017cycki, and Henryk Zygalski rec...",
+          "suggestions": [
+            "Renews",
+            "Resews"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...sh cryptologists Marian Rejewski, Jerzy R\u00f3\u017cycki, and Henryk Zygalski reconstructed the ...",
+          "suggestions": [
+            "Rock",
+            "Rocks",
+            "Rocky"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ian Rejewski, Jerzy R\u00f3\u017cycki, and Henryk Zygalski reconstructed the machine mathematicall...",
+          "suggestions": [
+            "Kowalski"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...hine mathematically and built the first codebreaking machinery, and in July 1939 \u2014 weeks bef...",
+          "suggestions": [
+            "code breaking"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ution was real and central: with Gordon Welchman he designed the **Bombe**, the electrom...",
+          "suggestions": [
+            "Welshman",
+            "Walkman",
+            "Welch man"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... that tested Enigma settings at speed \u2014 Welchman's diagonal board was the improvement th...",
+          "suggestions": [
+            "Welshman",
+            "Walkman",
+            "Welch man"
+          ]
+        },
+        {
+          "line": 60,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...vising the statistical technique called Banburismus to narrow the Bombe's work. But the bre...",
+          "suggestions": [
+            "Barbarisms"
+          ]
+        },
+        {
+          "line": 68,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...  The first paradigm, later nicknamed **GOFAI** \u2014 Good Old-Fashioned AI, a term coine...",
+          "suggestions": [
+            "GO FAI"
+          ]
+        },
+        {
+          "line": 70,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ather than explicit programming. Joseph Weizenbaum's **ELIZA** (1966) mimicked a psychothe...",
+          "suggestions": [
+            "Feigenbaum"
+          ]
+        },
+        {
+          "line": 70,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ing the user's words back as questions; Weizenbaum was disturbed to find users confiding i...",
+          "suggestions": [
+            "Feigenbaum"
+          ]
+        },
+        {
+          "line": 70,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ead machine fluency. Terry Winograd's **SHRDLU** (1970) conversed fluently about a tin...",
+          "suggestions": [
+            "SHRILL",
+            "SARDOU"
+          ]
+        },
+        {
+          "line": 70,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...its own actions. Inside that toy world, SHRDLU looked like understanding.  Running alo...",
+          "suggestions": [
+            "SHRILL",
+            "SARDOU"
+          ]
+        },
+        {
+          "line": 72,
+          "message": "Would you like to use the Oxford spelling \u201citalicized\u201d? The spelling \u2018italicised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...ights could in principle represent. The italicised clause was the problem, and \u00a71.4 works ...",
+          "suggestions": [
+            "italicized"
+          ]
+        },
+        {
+          "line": 74,
+          "message": "Would you like to use the Oxford spelling \u201crecognizing\u201d? The spelling \u2018recognising\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...en one. You cannot hand-write rules for recognising a face, understanding accented speech, ...",
+          "suggestions": [
+            "recognizing"
+          ]
+        },
+        {
+          "line": 74,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...pect into if\u2013then statements. This is **Moravec's paradox** (Hans Moravec, 1980s): the ...",
+          "suggestions": [
+            "Morale",
+            "Mojave",
+            "Moravia"
+          ]
+        },
+        {
+          "line": 74,
+          "message": "Would you like to use the Oxford spelling \u201cmechanize\u201d? The spelling \u2018mechanise\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "..., calculus \u2014 are comparatively cheap to mechanise. The symbolic era had aimed at the chea...",
+          "suggestions": [
+            "mechanize"
+          ]
+        },
+        {
+          "line": 76,
+          "message": "A comma may be missing after the conjunctive/linking adverb \u2018Meanwhile\u2019.",
+          "rule": "SENT_START_CONJUNCTIVE_LINKING_ADVERB_COMMA",
+          "category": "PUNCTUATION",
+          "context": "...gets and mistaken them for the summit.  Meanwhile the perceptron thread hit its own wall:...",
+          "suggestions": [
+            "Meanwhile,"
+          ]
+        },
+        {
+          "line": 76,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...all: in 1969, Marvin Minsky and Seymour Papert published *Perceptrons*, a rigorous mat...",
+          "suggestions": [
+            "Paper",
+            "Papers",
+            "Papery"
+          ]
+        },
+        {
+          "line": 82,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...The flagship systems were impressive. **DENDRAL** (begun 1965 at Stanford) inferred mol...",
+          "suggestions": [
+            "GENERAL",
+            "CENTRAL",
+            "DENTAL"
+          ]
+        },
+        {
+          "line": 82,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...y data at a level rivalling chemists. **MYCIN** (Edward Shortliffe, mid-1970s) diagno...",
+          "suggestions": [
+            "MUCIN"
+          ]
+        },
+        {
+          "line": 82,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...l rivalling chemists. **MYCIN** (Edward Shortliffe, mid-1970s) diagnosed blood infections ...",
+          "suggestions": [
+            "Shoreline",
+            "Shortlisted",
+            "Shortlist"
+          ]
+        },
+        {
+          "line": 82,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... others; Chapter 31 returns to this). **XCON** (begun 1978 at Carnegie Mellon for Di...",
+          "suggestions": [
+            "ICON",
+            "CON",
+            "ECON"
+          ]
+        },
+        {
+          "line": 84,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...not articulate what they knew, because (Moravec again) much of expertise is tacit. Doug...",
+          "suggestions": [
+            "Morale",
+            "Mojave",
+            "Moravia"
+          ]
+        },
+        {
+          "line": 84,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...again) much of expertise is tacit. Doug Lenat's **Cyc** project, begun in 1984, tried...",
+          "suggestions": [
+            "Lent",
+            "Lena",
+            "Leant"
+          ]
+        },
+        {
+          "line": 84,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...h of expertise is tacit. Doug Lenat's **Cyc** project, begun in 1984, tried to hand...",
+          "suggestions": [
+            "CBC",
+            "NYC",
+            "CCC"
+          ]
+        },
+        {
+          "line": 90,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...r to every weight \u2014 was derived in Paul Werbos's 1974 doctoral thesis and made famous ...",
+          "suggestions": [
+            "WebOS"
+          ]
+        },
+        {
+          "line": 90,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...1974 doctoral thesis and made famous by Rumelhart, Hinton, and Williams in *Nature* in 19...",
+          "suggestions": [
+            "Quelpart",
+            "Rumelia"
+          ]
+        },
+        {
+          "line": 92,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...s. - **Long short-term memory (LSTM).** Hochreiter and Schmidhuber (1997) gave recurrent n...",
+          "suggestions": [
+            "Hochheimer"
+          ]
+        },
+        {
+          "line": 93,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...0s: support vector machines (Cortes and Vapnik, 1995), random forests (Breiman, 2001),...",
+          "suggestions": [
+            "Vapid",
+            "Vania",
+            "Vanir"
+          ]
+        },
+        {
+          "line": 93,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...rtes and Vapnik, 1995), random forests (Breiman, 2001), probabilistic graphical models,...",
+          "suggestions": [
+            "Bregman"
+          ]
+        },
+        {
+          "line": 93,
+          "message": "Would you like to use the Oxford spelling \u201coptimization\u201d? The spelling \u2018optimisation\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "... algorithms grounded in probability and optimisation theory, and they found the patterns. Sp...",
+          "suggestions": [
+            "optimization"
+          ]
+        },
+        {
+          "line": 93,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ineering rather than learning, and, per Tesler's theorem, promptly reclassified as \"ju...",
+          "suggestions": [
+            "Teller",
+            "Tester"
+          ]
+        },
+        {
+          "line": 94,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...atory could have commissioned. In 2009, Fei-Fei Li's group published **ImageNet**: over...",
+          "suggestions": [
+            "Fife",
+            "Wi-Fi",
+            "Feigned"
+          ]
+        },
+        {
+          "line": 94,
+          "message": "Would you like to use the Oxford spelling \u201corganized\u201d? The spelling \u2018organised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...ges across more than 20,000 categories, organised by the WordNet hierarchy, with an annua...",
+          "suggestions": [
+            "organized"
+          ]
+        },
+        {
+          "line": 94,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ierarchy, with an annual challenge (the ILSVRC) on a 1,000-class subset. ImageNet was ...",
+          "suggestions": [
+            "ISVR"
+          ]
+        },
+        {
+          "line": 95,
+          "message": "The verb \u2018compute\u2019 does not usually follow articles like \u2018The\u2019. Check that \u2018compute\u2019 is spelled correctly; using \u2018compute\u2019 as a noun may be non-standard.",
+          "rule": "A_INFINITIVE",
+          "category": "GRAMMAR",
+          "context": "...ot our algorithms; it is our data.* - **The compute arrives.** Graphics processors, built t...",
+          "suggestions": [
+            "To compute",
+            "The computed",
+            "They compute"
+          ]
+        },
+        {
+          "line": 95,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...rdware neural networks needed. NVIDIA's CUDA platform (2007) made them programmable ...",
+          "suggestions": [
+            "CUBA",
+            "CODA",
+            "CDA"
+          ]
+        },
+        {
+          "line": 99,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...revolution (2012 \u2013 2016)  In 2012, Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton en...",
+          "suggestions": [
+            "Izhevsk"
+          ]
+        },
+        {
+          "line": 99,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...utskever, and Geoffrey Hinton entered **AlexNet** in the ImageNet challenge: a deep con...",
+          "suggestions": [
+            "Alex Net"
+          ]
+        },
+        {
+          "line": 99,
+          "message": "Would you like to use the Oxford spelling \u201cregularization\u201d? The spelling \u2018regularisation\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...g rectified-linear activations, dropout regularisation, and data augmentation. Its top-5 error...",
+          "suggestions": [
+            "regularization"
+          ]
+        },
+        {
+          "line": 99,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...he error rate kept falling \u2014 by 2015, **ResNet** (He et al.), with 152 layers and skip...",
+          "suggestions": [
+            "Reset",
+            "Rennet"
+          ]
+        },
+        {
+          "line": 101,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...me playing. In March 2016, DeepMind's **AlphaGo** defeated Lee Sedol, one of the strong...",
+          "suggestions": [
+            "Alfaro",
+            "Alpha Go"
+          ]
+        },
+        {
+          "line": 101,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...16, DeepMind's **AlphaGo** defeated Lee Sedol, one of the strongest Go players in his...",
+          "suggestions": [
+            "Medal",
+            "Sell",
+            "Seal"
+          ]
+        },
+        {
+          "line": 101,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...r makes chess-style search hopeless, so AlphaGo combined deep networks (to judge positi...",
+          "suggestions": [
+            "Alfaro",
+            "Alpha Go"
+          ]
+        },
+        {
+          "line": 101,
+          "message": "Would you like to use the Oxford spelling \u201csummarized\u201d? The spelling \u2018summarised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...egy game on earth. The era's lesson was summarised later by Rich Sutton in his 2019 essay ...",
+          "suggestions": [
+            "summarized"
+          ]
+        },
+        {
+          "line": 105,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ublished **Attention Is All You Need** (Vaswani et al.), introducing the **Transformer*...",
+          "suggestions": [
+            "Vaughan",
+            "Aswan",
+            "Ashwani"
+          ]
+        },
+        {
+          "line": 107,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...lpful rather than merely continue text (InstructGPT, 2022). When OpenAI released **ChatGPT*...",
+          "suggestions": [
+            "Instruct GPT"
+          ]
+        },
+        {
+          "line": 109,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...rons \u00b7 1973 Lighthill \u2192 Winter I \u00b7 1980 XCON \u00b7 1986 Backpropagation popularised \u00b7 19...",
+          "suggestions": [
+            "ICON",
+            "CON",
+            "ECON"
+          ]
+        },
+        {
+          "line": 109,
+          "message": "Would you like to use the Oxford spelling \u201cpopularized\u201d? The spelling \u2018popularised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...er I \u00b7 1980 XCON \u00b7 1986 Backpropagation popularised \u00b7 1997 Deep Blue / LSTM \u00b7 2009 ImageNet...",
+          "suggestions": [
+            "popularized"
+          ]
+        },
+        {
+          "line": 109,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...Deep Blue / LSTM \u00b7 2009 ImageNet \u00b7 2012 AlexNet \u00b7 2016 AlphaGo \u00b7 2017 Transformer \u00b7 202...",
+          "suggestions": [
+            "Alex Net"
+          ]
+        },
+        {
+          "line": 109,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...M \u00b7 2009 ImageNet \u00b7 2012 AlexNet \u00b7 2016 AlphaGo \u00b7 2017 Transformer \u00b7 2020 GPT-3 \u00b7 2022 ...",
+          "suggestions": [
+            "Alfaro",
+            "Alpha Go"
+          ]
+        },
+        {
+          "line": 116,
+          "message": "Only proper nouns start with an uppercase character (there are exceptions for headlines).",
+          "rule": "EN_UPPER_CASE_NGRAM",
+          "category": "CASING",
+          "context": "...g | | 2. Expert systems (c.1980\u20131987) | Bottle one expert's rules | Interviewed expert...",
+          "suggestions": [
+            "bottle"
+          ]
+        },
+        {
+          "line": 119,
+          "message": "Don\u2019t put a space before the closing parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "...| 5. Transformers & generative AI (2017\u2013 ) | Attention + scale + alignment | The i...",
+          "suggestions": [
+            ")"
+          ]
+        },
+        {
+          "line": 131,
+          "message": "This sentence does not start with an uppercase letter.",
+          "rule": "UPPERCASE_SENTENCE_START",
+          "category": "CASING",
+          "context": "... *\u0177* = step(*w*\u2081*x*\u2081 + *w*\u2082*x*\u2082 + *b*)  where step(*z*) = 1 if *z* \u2265 0, else 0. Learn...",
+          "suggestions": [
+            "Where"
+          ]
+        },
+        {
+          "line": 144,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...n (1974/1986) is its answer. Minsky and Papert's book was correct about the single lay...",
+          "suggestions": [
+            "Paper",
+            "Papers",
+            "Papery"
+          ]
+        },
+        {
+          "line": 148,
+          "message": "Possible typo: you repeated a word.",
+          "rule": "ENGLISH_WORD_REPEAT_RULE",
+          "category": "MISC",
+          "context": "...le drama of \u00a71.4. The perceptron learns AND and OR in four passes over the data. On XOR...",
+          "suggestions": [
+            "AND"
+          ]
+        },
+        {
+          "line": 154,
+          "message": "Unpaired symbol: \u2018\"\u2019 seems to be missing",
+          "rule": "EN_UNPAIRED_QUOTES",
+          "category": "PUNCTUATION",
+          "context": "...thon, no libraries)  def step(z):     \"\"\"The perceptron's activation: fire (1) if...",
+          "suggestions": []
+        },
+        {
+          "line": 154,
+          "message": "Unpaired symbol: \u2018\"\u2019 seems to be missing",
+          "rule": "EN_UNPAIRED_QUOTES",
+          "category": "PUNCTUATION",
+          "context": "...ire (1) if the weighted sum reaches 0.\"\"\"     return 1 if z >= 0 else 0  class Pe...",
+          "suggestions": []
+        },
+        {
+          "line": 158,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...= 0 else 0  class Perceptron:     def __init__(self, n_inputs, learning_rate=0.1):  ...",
+          "suggestions": [
+            "unit",
+            "IIT",
+            "knit"
+          ]
+        },
+        {
+          "line": 161,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...                # the bias         self.lr = learning_rate      def predict(self, ...",
+          "suggestions": [
+            "LR",
+            "or",
+            "Dr"
+          ]
+        },
+        {
+          "line": 164,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...  def predict(self, x):         z = sum(wi * xi for wi, xi in zip(self.w, x)) + se...",
+          "suggestions": [
+            "WI",
+            "I",
+            "we"
+          ]
+        },
+        {
+          "line": 164,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...t(self, x):         z = sum(wi * xi for wi, xi in zip(self.w, x)) + self.b        ...",
+          "suggestions": [
+            "WI",
+            "I",
+            "we"
+          ]
+        },
+        {
+          "line": 167,
+          "message": "This sentence does not start with an uppercase letter.",
+          "rule": "UPPERCASE_SENTENCE_START",
+          "category": "CASING",
+          "context": "...)) + self.b         return step(z)      def train(self, data, epochs=100):         ...",
+          "suggestions": [
+            "Def"
+          ]
+        },
+        {
+          "line": 168,
+          "message": "Unpaired symbol: \u2018\"\u2019 seems to be missing",
+          "rule": "EN_UNPAIRED_QUOTES",
+          "category": "PUNCTUATION",
+          "context": "...rain(self, data, epochs=100):         \"\"\"Perceptron learning rule: on a mistake, ...",
+          "suggestions": []
+        },
+        {
+          "line": 169,
+          "message": "Unpaired symbol: \u2018\"\u2019 seems to be missing",
+          "rule": "EN_UNPAIRED_QUOTES",
+          "category": "PUNCTUATION",
+          "context": "...turns the epoch it converged, or None.\"\"\"         for epoch in range(epochs):    ...",
+          "suggestions": []
+        },
+        {
+          "line": 176,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...+= 1                     for j in range(len(self.w)):                         self....",
+          "suggestions": [
+            "Len",
+            "led",
+            "men"
+          ]
+        },
+        {
+          "line": 177,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...                      self.w[j] += self.lr * err * x[j]                     self.b...",
+          "suggestions": [
+            "LR",
+            "or",
+            "Dr"
+          ]
+        },
+        {
+          "line": 178,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...x[j]                     self.b += self.lr * err             if errors == 0:      ...",
+          "suggestions": [
+            "LR",
+            "or",
+            "Dr"
+          ]
+        },
+        {
+          "line": 192,
+          "message": "This sentence does not start with an uppercase letter.",
+          "rule": "UPPERCASE_SENTENCE_START",
+          "category": "CASING",
+          "context": "...d, computes what one perceptron cannot. def nand_gate(x1, x2): return step(-x1 - x2...",
+          "suggestions": [
+            "Def"
+          ]
+        },
+        {
+          "line": 193,
+          "message": "Don\u2019t put a space after the opening parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "... 1.5) def or_gate(x1, x2):   return step( x1 + x2 - 0.5) def and_gate(x1, x2):  re...",
+          "suggestions": [
+            "("
+          ]
+        },
+        {
+          "line": 194,
+          "message": "Don\u2019t put a space after the opening parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "... 0.5) def and_gate(x1, x2):  return step( x1 + x2 - 1.5)  def xor_network(x1, x2):...",
+          "suggestions": [
+            "("
+          ]
+        },
+        {
+          "line": 201,
+          "message": "Unpaired symbol: \u2018\"\u2019 seems to be missing",
+          "rule": "EN_UNPAIRED_QUOTES",
+          "category": "PUNCTUATION",
+          "context": "...network:\") for (x, y) in XOR:     print(\" \", x, \"->\", xor_network(*x), \"(target\",...",
+          "suggestions": []
+        },
+        {
+          "line": 201,
+          "message": "Unpaired symbol: \u2018\"\u2019 seems to be missing",
+          "rule": "EN_UNPAIRED_QUOTES",
+          "category": "PUNCTUATION",
+          "context": "...twork:\") for (x, y) in XOR:     print(\" \", x, \"->\", xor_network(*x), \"(target\", y...",
+          "suggestions": []
+        },
+        {
+          "line": 201,
+          "message": "Do you wish to insert an arrow?",
+          "rule": "ARROWS",
+          "category": "TYPOGRAPHY",
+          "context": "...) for (x, y) in XOR:     print(\" \", x, \"->\", xor_network(*x), \"(target\", y, \")\") `...",
+          "suggestions": [
+            "\u2192",
+            "\u21fe",
+            "\u2265"
+          ]
+        },
+        {
+          "line": 211,
+          "message": "Do you wish to insert an arrow?",
+          "rule": "ARROWS",
+          "category": "TYPOGRAPHY",
+          "context": "...: None Hand-wired XOR network:   (0, 0) -> 0 (target 0 )   (0, 1) -> 1 (target 1 )...",
+          "suggestions": [
+            "\u2192",
+            "\u21fe",
+            "\u2265"
+          ]
+        },
+        {
+          "line": 211,
+          "message": "Don\u2019t put a space before the closing parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "...red XOR network:   (0, 0) -> 0 (target 0 )   (0, 1) -> 1 (target 1 )   (1, 0) -> 1...",
+          "suggestions": [
+            ")"
+          ]
+        },
+        {
+          "line": 212,
+          "message": "Do you wish to insert an arrow?",
+          "rule": "ARROWS",
+          "category": "TYPOGRAPHY",
+          "context": "...ork:   (0, 0) -> 0 (target 0 )   (0, 1) -> 1 (target 1 )   (1, 0) -> 1 (target 1 )...",
+          "suggestions": [
+            "\u2192",
+            "\u21fe",
+            "\u2265"
+          ]
+        },
+        {
+          "line": 212,
+          "message": "Don\u2019t put a space before the closing parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "...-> 0 (target 0 )   (0, 1) -> 1 (target 1 )   (1, 0) -> 1 (target 1 )   (1, 1) -> 0...",
+          "suggestions": [
+            ")"
+          ]
+        },
+        {
+          "line": 213,
+          "message": "Do you wish to insert an arrow?",
+          "rule": "ARROWS",
+          "category": "TYPOGRAPHY",
+          "context": "... 0 )   (0, 1) -> 1 (target 1 )   (1, 0) -> 1 (target 1 )   (1, 1) -> 0 (target 0 )...",
+          "suggestions": [
+            "\u2192",
+            "\u21fe",
+            "\u2265"
+          ]
+        },
+        {
+          "line": 213,
+          "message": "Don\u2019t put a space before the closing parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "...-> 1 (target 1 )   (1, 0) -> 1 (target 1 )   (1, 1) -> 0 (target 0 ) ```  Read the...",
+          "suggestions": [
+            ")"
+          ]
+        },
+        {
+          "line": 214,
+          "message": "Do you wish to insert an arrow?",
+          "rule": "ARROWS",
+          "category": "TYPOGRAPHY",
+          "context": "... 1 )   (1, 0) -> 1 (target 1 )   (1, 1) -> 0 (target 0 ) ```  Read the code once m...",
+          "suggestions": [
+            "\u2192",
+            "\u21fe",
+            "\u2265"
+          ]
+        },
+        {
+          "line": 214,
+          "message": "Don\u2019t put a space before the closing parenthesis.",
+          "rule": "COMMA_PARENTHESIS_WHITESPACE",
+          "category": "TYPOGRAPHY",
+          "context": "...-> 1 (target 1 )   (1, 1) -> 0 (target 0 ) ```  Read the code once more and notice...",
+          "suggestions": [
+            ")"
+          ]
+        },
+        {
+          "line": 217,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... programmer, using your understanding \u2014 GOFAI labour at the level of weights. Chapter...",
+          "suggestions": [
+            "GO FAI"
+          ]
+        },
+        {
+          "line": 225,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...|---|---| | **Hand-coding the world** | GOFAI rule bases; Cyc's decades of hand-enter...",
+          "suggestions": [
+            "GO FAI"
+          ]
+        },
+        {
+          "line": 225,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...-coding the world** | GOFAI rule bases; Cyc's decades of hand-entered facts | Enorm...",
+          "suggestions": [
+            "CBC",
+            "NYC",
+            "CCC"
+          ]
+        },
+        {
+          "line": 226,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...et on data | | **The toy-world demo** | SHRDLU's fluent blocks world; ELIZA's parlour ...",
+          "suggestions": [
+            "SHRILL",
+            "SARDOU"
+          ]
+        },
+        {
+          "line": 235,
+          "message": "Would you like to use the Oxford spelling \u201coperationalized\u201d? The spelling \u2018operationalised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "... pitch, a headline. It is this chapter, operationalised.  ",
+          "suggestions": [
+            "operationalized"
+          ]
+        },
+        {
+          "line": 241,
+          "message": "Only proper nouns start with an uppercase character (there are exceptions for headlines).",
+          "rule": "EN_UPPER_CASE_NGRAM",
+          "category": "CASING",
+          "context": "...tep). 5. **Apply the toy-world check.** Was the demonstration inside a closed world...",
+          "suggestions": [
+            "was"
+          ]
+        },
+        {
+          "line": 241,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...s, its own benchmark, a scripted demo)? SHRDLU passed this check's opposite in 1970. A...",
+          "suggestions": [
+            "SHRILL",
+            "SARDOU"
+          ]
+        },
+        {
+          "line": 250,
+          "message": "This word is normally spelled as one.",
+          "rule": "EN_COMPOUNDS_HAND_WRITTEN",
+          "category": "MISC",
+          "context": "...rned from data rather than specified as hand-written rules. - **Deep learning (DL)** \u2014 machi...",
+          "suggestions": [
+            "handwritten"
+          ]
+        },
+        {
+          "line": 253,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...sifying or predicting. - **Symbolic AI (GOFAI)** \u2014 the founding paradigm: intelligenc...",
+          "suggestions": [
+            "GO FAI"
+          ]
+        },
+        {
+          "line": 259,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... every weight in a multi-layer network (Werbos, 1974; Rumelhart, Hinton & Williams, 19...",
+          "suggestions": [
+            "WebOS"
+          ]
+        },
+        {
+          "line": 259,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...in a multi-layer network (Werbos, 1974; Rumelhart, Hinton & Williams, 1986). - **ELIZA ef...",
+          "suggestions": [
+            "Quelpart",
+            "Rumelia"
+          ]
+        },
+        {
+          "line": 260,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ng fluent, responsive output (named for Weizenbaum's ELIZA, 1966). - **Moravec's paradox**...",
+          "suggestions": [
+            "Feigenbaum"
+          ]
+        },
+        {
+          "line": 261,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...amed for Weizenbaum's ELIZA, 1966). - **Moravec's paradox** \u2014 the observation that sens...",
+          "suggestions": [
+            "Morale",
+            "Mojave",
+            "Moravia"
+          ]
+        },
+        {
+          "line": 261,
+          "message": "Would you like to use the Oxford spelling \u201cmechanize\u201d? The spelling \u2018mechanise\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...chess, logic) is comparatively cheap to mechanise. - **Bitter Lesson** \u2014 Sutton's (2019) ...",
+          "suggestions": [
+            "mechanize"
+          ]
+        },
+        {
+          "line": 263,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... the 2017 attention-based architecture (Vaswani et al.) that replaced recurrence for se...",
+          "suggestions": [
+            "Vaughan",
+            "Aswan",
+            "Ashwani"
+          ]
+        },
+        {
+          "line": 264,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ompute \u2014 the regularity that made Era 5 plannable.  ## 1.9 Check yourself  1. In one sent...",
+          "suggestions": [
+            "plantable"
+          ]
+        },
+        {
+          "line": 271,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...(1,1) *and* only for input (0,0) (i.e., XNOR). *(Hint: mirror the XOR proof.)* 5. Al...",
+          "suggestions": [
+            "NOR",
+            "XOR",
+            "X NOR"
+          ]
+        },
+        {
+          "line": 272,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...OR). *(Hint: mirror the XOR proof.)* 5. AlexNet's margin in 2012 was roughly eleven top...",
+          "suggestions": [
+            "Alex Net"
+          ]
+        },
+        {
+          "line": 279,
+          "message": "This word is normally spelled as one.",
+          "rule": "EN_COMPOUNDS_HAND_WRITTEN",
+          "category": "MISC",
+          "context": "...quire intelligence in a human (includes hand-written chess engines). ML: behaviour learned f...",
+          "suggestions": [
+            "handwritten"
+          ]
+        },
+        {
+          "line": 282,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ules interact and the world changes. 4. XNOR targets: (0,0)\u21921 needs *b* \u2265 0; (1,1)\u21921...",
+          "suggestions": [
+            "NOR",
+            "XOR",
+            "X NOR"
+          ]
+        },
+        {
+          "line": 282,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... inequalities forbid. No weights exist; XNOR is XOR with the labels flipped and is e...",
+          "suggestions": [
+            "NOR",
+            "XOR",
+            "X NOR"
+          ]
+        },
+        {
+          "line": 283,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...m 2010). Compute: programmable GPUs via CUDA (2007) and consumer cards powerful enou...",
+          "suggestions": [
+            "CUBA",
+            "CODA",
+            "CDA"
+          ]
+        },
+        {
+          "line": 291,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ersation has been passed? 2. Minsky and Papert's *Perceptrons* was mathematically corr...",
+          "suggestions": [
+            "Paper",
+            "Papers",
+            "Papery"
+          ]
+        },
+        {
+          "line": 292,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...dern candidate for the same pattern. 3. MYCIN matched specialists in evaluation and w...",
+          "suggestions": [
+            "MUCIN"
+          ]
+        },
+        {
+          "line": 294,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...take this argument up in earnest. 5. If Tesler's theorem is right and the goalposts al...",
+          "suggestions": [
+            "Teller",
+            "Tester"
+          ]
+        },
+        {
+          "line": 294,
+          "message": "Would you like to use the Oxford spelling \u201cformalizes\u201d? The spelling \u2018formalises\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "... or another moving goalpost? (Chapter 2 formalises the levels; argue your position before ...",
+          "suggestions": [
+            "formalizes"
+          ]
+        },
+        {
+          "line": 300,
+          "message": "The verb \u2018compute\u2019 does not usually follow articles like \u2018the\u2019. Check that \u2018compute\u2019 is spelled correctly; using \u2018compute\u2019 as a noun may be non-standard.",
+          "rule": "A_INFINITIVE",
+          "category": "GRAMMAR",
+          "context": "...rown (2020) measured a 44\u00d7 reduction in the compute needed to reach AlexNet-level image cla...",
+          "suggestions": [
+            "to compute",
+            "the computed",
+            "they compute"
+          ]
+        },
+        {
+          "line": 300,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...eduction in the compute needed to reach AlexNet-level image classification between 2012 and 2...",
+          "suggestions": [
+            "Alex Net-level"
+          ]
+        },
+        {
+          "line": 301,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...y new instrument. *Where to start:* the Lighthill-era and Fifth-Generation-era archives, wher...",
+          "suggestions": [
+            "Light hill-era"
+          ]
+        },
+        {
+          "line": 303,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ever published. *Where to start:* DEC's XCON records and two modern ML-platform post...",
+          "suggestions": [
+            "ICON",
+            "CON",
+            "ECON"
+          ]
+        },
+        {
+          "line": 303,
+          "message": "Would you like to use the Oxford spelling \u201cnormalized\u201d? The spelling \u2018normalised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...and two modern ML-platform postmortems, normalised per decision per year.  ### Arguable cl...",
+          "suggestions": [
+            "normalized"
+          ]
+        },
+        {
+          "line": 308,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...h winters (backpropagation, LSTM, SVMs, LeNet all date from the freeze); what collaps...",
+          "suggestions": [
+            "Lent",
+            "Tenet",
+            "Benet"
+          ]
+        },
+        {
+          "line": 313,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... decades; what arrived in 2007\u20132012 was CUDA and ImageNet. Sutton's Bitter Lesson is...",
+          "suggestions": [
+            "CUBA",
+            "CODA",
+            "CDA"
+          ]
+        },
+        {
+          "line": 313,
+          "message": "Would you like to use the Oxford spelling \u201cgeneralized\u201d? The spelling \u2018generalised\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...s Bitter Lesson is precisely this claim generalised. - *Strongest case against:* the \"ideas...",
+          "suggestions": [
+            "generalized"
+          ]
+        },
+        {
+          "line": 314,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...rases the ideas that were *not* there \u2014 ReLU activations, dropout, Adam, residual co...",
+          "suggestions": [
+            "Rely",
+            "ELU",
+            "REL"
+          ]
+        },
+        {
+          "line": 314,
+          "message": "Would you like to use the Oxford spelling \u201cnormalization\u201d? The spelling \u2018normalisation\u2019 is also correct.",
+          "rule": "OXFORD_SPELLING_Z_NOT_S",
+          "category": "BRE_STYLE_OXFORD_SPELLING",
+          "context": "...pout, Adam, residual connections, batch normalisation, attention \u2014 without which the old idea...",
+          "suggestions": [
+            "normalization"
+          ]
+        },
+        {
+          "line": 336,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ile, not the opinion.  ## References  - Amodei, D. & Hernandez, D. (2018). *AI and Com...",
+          "suggestions": [
+            "Model",
+            "Mode",
+            "Modes"
+          ]
+        },
+        {
+          "line": 337,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... training-compute growth, 2012\u20132018.) - Breiman, L. (2001). Random forests. *Machine Le...",
+          "suggestions": [
+            "Bregman"
+          ]
+        },
+        {
+          "line": 339,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...(1984). *Rule-Based Expert Systems: The MYCIN Experiments.* Addison-Wesley. (MYCIN an...",
+          "suggestions": [
+            "MUCIN"
+          ]
+        },
+        {
+          "line": 339,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...he MYCIN Experiments.* Addison-Wesley. (MYCIN and XCON source record.) - Cortes, C. &...",
+          "suggestions": [
+            "MUCIN"
+          ]
+        },
+        {
+          "line": 339,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...xperiments.* Addison-Wesley. (MYCIN and XCON source record.) - Cortes, C. & Vapnik, ...",
+          "suggestions": [
+            "ICON",
+            "CON",
+            "ECON"
+          ]
+        },
+        {
+          "line": 340,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...and XCON source record.) - Cortes, C. & Vapnik, V. (1995). Support-vector networks. *M...",
+          "suggestions": [
+            "Vapid",
+            "Vania",
+            "Vanir"
+          ]
+        },
+        {
+          "line": 342,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... The Very Idea.* MIT Press. (Origin of \"GOFAI\".) - He, K., Zhang, X., Ren, S. & Sun, ...",
+          "suggestions": [
+            "GO FAI"
+          ]
+        },
+        {
+          "line": 343,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...esidual learning for image recognition (ResNet). *IEEE CVPR*. - Hernandez, D. & Brown,...",
+          "suggestions": [
+            "Reset",
+            "Rennet"
+          ]
+        },
+        {
+          "line": 345,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... arXiv:2005.04305. - Ho, J., Jain, A. & Abbeel, P. (2020). Denoising diffusion probabi...",
+          "suggestions": [
+            "Abbey",
+            "Abel",
+            "Abbess"
+          ]
+        },
+        {
+          "line": 345,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...- Ho, J., Jain, A. & Abbeel, P. (2020). Denoising diffusion probabilistic models. *NeurIP...",
+          "suggestions": []
+        },
+        {
+          "line": 345,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...oising diffusion probabilistic models. *NeurIPS*, 33. - Hochreiter, S. & Schmidhuber, J...",
+          "suggestions": [
+            "Neurite",
+            "Neuritis",
+            "Neurons"
+          ]
+        },
+        {
+          "line": 346,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "... probabilistic models. *NeurIPS*, 33. - Hochreiter, S. & Schmidhuber, J. (1997). Long shor...",
+          "suggestions": [
+            "Hochheimer"
+          ]
+        },
+        {
+          "line": 347,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...al large language models (Chinchilla). *NeurIPS*, 35. - Kaplan, J., et al. (2020). Scal...",
+          "suggestions": [
+            "Neurite",
+            "Neuritis",
+            "Neurons"
+          ]
+        },
+        {
+          "line": 349,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ls. arXiv:2001.08361. - Krizhevsky, A., Sutskever, I. & Hinton, G. E. (2012). ImageNet cl...",
+          "suggestions": [
+            "Sunseeker"
+          ]
+        },
+        {
+          "line": 349,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ith deep convolutional neural networks (AlexNet). *NeurIPS*, 25. - LeCun, Y., et al. (1...",
+          "suggestions": [
+            "Alex Net"
+          ]
+        },
+        {
+          "line": 349,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...nvolutional neural networks (AlexNet). *NeurIPS*, 25. - LeCun, Y., et al. (1998). Gradi...",
+          "suggestions": [
+            "Neurite",
+            "Neuritis",
+            "Neurons"
+          ]
+        },
+        {
+          "line": 350,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...al networks (AlexNet). *NeurIPS*, 25. - LeCun, Y., et al. (1998). Gradient-based lear...",
+          "suggestions": [
+            "Begun",
+            "Learn",
+            "Leon"
+          ]
+        },
+        {
+          "line": 354,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...Biophysics*, 5, 115\u2013133. - Minsky, M. & Papert, S. (1969). *Perceptrons.* MIT Press. -...",
+          "suggestions": [
+            "Paper",
+            "Papers",
+            "Papery"
+          ]
+        },
+        {
+          "line": 356,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...sychological Review*, 65(6), 386\u2013408. - Rumelhart, D. E., Hinton, G. E. & Williams, R. J....",
+          "suggestions": [
+            "Quelpart",
+            "Rumelia"
+          ]
+        },
+        {
+          "line": 359,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...h deep neural networks and tree search (AlphaGo). *Nature*, 529, 484\u2013489. - Sutton, R. ...",
+          "suggestions": [
+            "Alfaro",
+            "Alpha Go"
+          ]
+        },
+        {
+          "line": 362,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...telligence. *Mind*, 59(236), 433\u2013460. - Tyldum, M. (Director). (2014). *The imitation ...",
+          "suggestions": [
+            "Talcum",
+            "Beldum",
+            "Tulum"
+          ]
+        },
+        {
+          "line": 363,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...al. (2017). Attention is all you need. *NeurIPS*, 30. - Weizenbaum, J. (1966). ELIZA \u2014 ...",
+          "suggestions": [
+            "Neurite",
+            "Neuritis",
+            "Neurons"
+          ]
+        },
+        {
+          "line": 364,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ntion is all you need. *NeurIPS*, 30. - Weizenbaum, J. (1966). ELIZA \u2014 a computer program ...",
+          "suggestions": [
+            "Feigenbaum"
+          ]
+        },
+        {
+          "line": 365,
+          "message": "Possible spelling mistake found.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...munications of the ACM*, 9(1), 36\u201345. - Werbos, P. J. (1974). *Beyond Regression: New ...",
+          "suggestions": [
+            "WebOS"
+          ]
+        },
+        {
+          "line": 365,
+          "message": "Possible spelling mistake. \u2018Behavioral\u2019 is American English.",
+          "rule": "MORFOLOGIK_RULE_EN_GB",
+          "category": "TYPOS",
+          "context": "...ools for Prediction and Analysis in the Behavioral Sciences.* PhD thesis, Harvard Universi...",
+          "suggestions": [
+            "Behavioural"
+          ]
+        }
+      ]
+    }
+  }
+}

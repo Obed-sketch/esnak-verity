@@ -1,6 +1,6 @@
 """Esnak Verity command line.
 
-  verity cite    MANUSCRIPT                 verify references (Crossref/OpenAlex)
+  verity cite    MANUSCRIPT                 verify references (DOI, Crossref, arXiv, books, OpenAlex)
   verity similar MANUSCRIPT --corpus DIR    winnowing similarity vs a local corpus
   verity style   MANUSCRIPT                 style & voice audit (flags, never rewrites)
   verity grammar MANUSCRIPT                 LanguageTool grammar check
@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--out")
         p.add_argument("--json")
 
-    p_cite = sub.add_parser("cite", help="Verify references against Crossref/OpenAlex")
+    p_cite = sub.add_parser("cite", help="Verify references: DOI fast-path, Crossref, arXiv, Google Books, Open Library, OpenAlex")
     common(p_cite)
     p_cite.add_argument("--offline", action="store_true",
                         help="Do not call the APIs; mark every reference SKIPPED")

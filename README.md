@@ -28,23 +28,53 @@ accept the same formats.
 ### `verity cite` — citation verifier (the flagship)
 
 Extracts the APA reference list (and in-text citations) from a manuscript
-and checks each scholarly reference against the **open scholarly record** —
-Crossref first, OpenAlex as a second source. Every reference gets a verdict
-with its evidence:
+and checks each reference against the **open scholarly record**, routing
+by reference type:
 
-- **VERIFIED** — the work exists; author, year, and title agree.
+- **DOI fast-path** — a cited DOI is resolved directly against its
+  Crossref work record (DataCite as fallback): an instant, authoritative
+  verdict. A DOI that resolves to a *different* work is reported as a
+  MISMATCH — that is a citation error, not a missing record.
+- **Crossref** — primary source for journal and conference papers.
+- **arXiv** — preprints, by arXiv ID when the reference cites one
+  (version differences are noted, not penalised), otherwise by title
+  search. This is where the scaling-law and diffusion papers live;
+  Crossref barely indexes them.
+- **Google Books + Open Library** — books, by ISBN when cited, else
+  title/author. Open Library contributes its first-publication year and
+  full edition-year list, which are first-class evidence (below).
+  Google Books' anonymous quota rate-limits shared IPs; set
+  `$VERITY_GOOGLE_BOOKS_KEY` for a keyed quota.
+- **OpenAlex** — second general source.
+
+Every reference gets a verdict with its evidence:
+
+- **VERIFIED** — the work exists; author, year, and title agree. This
+  includes agreement *through a reissue or re-registration record of the
+  same work*: when the only difference is that the record is later than
+  the cited year (the *Perceptrons* record is the 2017 reissue of the
+  1969 book; Crossref's *Attention Is All You Need* records are 2025
+  re-registrations), the verdict is VERIFIED and the note prints the
+  evidence — has-version relations, a posted-content record type, or a
+  catalogue edition list. Where the record itself proves nothing, the
+  note says so: "Probable reissue — same title and authors, later record
+  year". Nothing is upgraded silently.
 - **MISMATCH** — a close work exists but details differ; the differences
-  are printed (e.g. "year: cited 2017, record says 2025").
-- **NOT FOUND** — no close match in the record. This is the signature of a
-  fabricated citation: the failure mode behind an estimated 128,000
-  AI-hallucinated citations entering 2025 research papers.
+  are printed (e.g. "first author: cited 'brown', record lists …").
+- **NOT FOUND** — no close match in any source consulted. For a scholarly
+  work this is the signature of a fabricated citation: the failure mode
+  behind an estimated 128,000 AI-hallucinated citations entering 2025
+  research papers. For an entry that is not a scholarly record at all —
+  a film, an essay — the note says exactly that instead: absent from the
+  scholarly record is not the same as fabricated.
 - **SKIPPED** — not checked (offline mode, or the entry could not be
   parsed as a scholarly reference).
 
-It also flags in-text citations that have no reference-list entry. API
-results are cached on disk (`~/.cache/verity`) and requests are paced, so
-repeat runs are fast and the public APIs are treated politely.
-`--offline` skips the network entirely; `--no-cache` forces fresh lookups.
+It also flags in-text citations that have no reference-list entry.
+Lookups run in parallel with per-source pacing, and every API result is
+cached on disk (`~/.cache/verity`): a 30-reference chapter audit takes
+~45 s cold and ~3 s warm (v0.1.0, serial, took ~4 minutes). `--offline`
+skips the network entirely; `--no-cache` forces fresh lookups.
 
 ### `verity similar` — similarity checker
 
@@ -89,8 +119,9 @@ they fail their users:
 - **Turnitin →** *Copied:* document fingerprinting and passage-level
   similarity reporting. *Improved:* Turnitin's corpus is closed and its
   verdict unexplained; Verity verifies each citation against the **open**
-  scholarly record (Crossref/OpenAlex) and shows its evidence per
-  reference — you can check the checker.
+  scholarly record (Crossref, arXiv, Google Books, Open Library,
+  OpenAlex) and shows its evidence per reference — you can check the
+  checker.
 - **Grammarly →** *Copied:* rule-based grammar checking (via the open
   LanguageTool engine). *Improved:* findings tuned to manuscript work,
   the author's own style rules built into the same report, no
@@ -108,16 +139,24 @@ they fail their users:
   corpora it is given; `cite` checks the open scholarly record. A clean
   Verity report means "no problem found in what was checked," not
   "proven original against everything ever written."
-- **The open record has gaps.** Some real works — older conference
-  papers, books, re-registered copies — are missing from Crossref or
-  carry messy metadata. A MISMATCH verdict prints the differences so the
-  author can judge; a NOT FOUND verdict on a work the author holds in his
-  hand means the record failed, not the citation. (Example found in
-  testing: Crossref's top records for *Attention Is All You Need* are
-  2025 re-registrations, so a correct 2017 citation draws a year
-  MISMATCH there until OpenAlex confirms it.)
+- **The open record has gaps.** Some real works are missing from every
+  source Verity consults, or are indexed only under records about them.
+  In the Chapter 1 acceptance audit (`examples/ch01-audit-v2.md`), three
+  references remain MISMATCH for exactly this reason: the Lighthill
+  report (a symposium chapter), the 1955 Dartmouth proposal (closest
+  record is a 2023 article *about* it), and a 1974 PhD thesis (theses
+  live in ProQuest, not the open record). A MISMATCH prints the
+  differences so the author can judge; a NOT FOUND verdict on a work the
+  author holds in his hand means the record failed, not the citation.
+- **Films and web essays are not scholarly records.** Verity will not
+  find them in Crossref or arXiv, and says so in the verdict note rather
+  than crying fabrication. (An OpenAI web analysis, *AI and Compute*,
+  likewise has no scholarly record and stays NOT FOUND — honestly.)
 - **OpenAlex's free tier rate-limits shared IPs.** When it does, Verity
-  says so in the report and stands on the Crossref verdict.
+  says so in the report and stands on the other sources' verdicts.
+- **Google Books rate-limits anonymous use (HTTP 429)** on shared IPs.
+  Verity reports it as unavailable for the run and stands on Open
+  Library for books; `$VERITY_GOOGLE_BOOKS_KEY` restores it.
 - **Detectors are unreliable — including this one's signals.** The style
   module measures craft signals. Low burstiness in systematic academic
   prose (definitions, elements tests, worked examples) is a feature of
@@ -162,8 +201,17 @@ The suite includes the product's proof test: a fixture citing one real
 paper (He et al., 2016, *Deep Residual Learning for Image Recognition*)
 and one deliberately fabricated paper. The real one must come back
 VERIFIED; the fabricated one must come back NOT FOUND or MISMATCH —
-never VERIFIED. (Live test; it skips itself if the scholarly APIs are
-unreachable from the test machine.)
+never VERIFIED. A second fixture exercises the v0.2 routes — a
+DOI-bearing paper, an arXiv preprint cited by ID, and a book — and each
+must verify through its own route. The reissue logic is covered by
+deterministic unit tests against canned records. (Live tests skip
+themselves if the scholarly APIs are unreachable from the test machine.)
+
+The acceptance audits for the AI Bible's Chapter 1 are committed as
+`examples/ch01-audit.md` (v0.1.0: 15 VERIFIED / 14 MISMATCH / 1 NOT
+FOUND) and `examples/ch01-audit-v2.md` (v0.2.0: 24 VERIFIED / 3
+MISMATCH / 3 NOT FOUND — the three NOT FOUNDs are a film, an essay, and
+a web analysis, each noted as not-a-scholarly-record).
 
 ## House note
 
