@@ -18,7 +18,10 @@ verity audit   manuscript.md --corpus books/  # all of it, one report
 ```
 
 Reports come out as Markdown (stdout or `--out report.md`) and JSON
-(`--json report.json`). Input: `.md`, `.txt`, or `.pdf` (text extraction).
+(`--json report.json`). Input formats: `.md`, `.txt`, `.pdf`, `.docx`,
+`.pptx` (slide text, tables, and speaker notes), and legacy `.doc` on a
+best-effort basis (see Honest limits). Corpus directories for `similar`
+accept the same formats.
 
 ## The modules
 
@@ -127,6 +130,17 @@ they fail their users:
 - **APA parsing is heuristic.** Reference entries that depart far from
   APA shape may parse imperfectly and land as SKIPPED rather than be
   judged wrongly.
+- **Legacy .doc is best effort.** The Word 97–2003 binary format is read
+  by parsing its OLE piece table directly (the antiword approach), which
+  recovers the main document text of ordinary files. If that fails —
+  exotic or fast-saved files — Verity falls back to a LibreOffice
+  headless conversion when `soffice` is on PATH. If neither works it
+  says so and asks for a .docx (Word → Save As) rather than returning
+  garbled text. Headers, footnotes, and text boxes in .doc files may
+  not survive extraction.
+- **PDF text is extracted as-is.** Page headers/footers are not
+  stripped; scanned-image PDFs contain no text layer for any extractor
+  to read (OCR is out of scope).
 
 ## Install
 
@@ -134,7 +148,7 @@ they fail their users:
 git clone https://github.com/Obed-sketch/esnak-verity.git
 cd esnak-verity
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[pdf,dev]"
+pip install -e ".[files,dev]"
 verity --help
 ```
 

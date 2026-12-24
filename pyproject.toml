@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "All Rights Reserved" }
 dependencies = ["requests>=2.31"]
-optional-dependencies = { pdf = ["pypdf>=4"], dev = ["pytest>=8"] }
+optional-dependencies = { files = ["pypdf>=4", "python-docx>=1.1", "python-pptx>=0.6.21", "olefile>=0.47"], pdf = ["pypdf>=4"], dev = ["pytest>=8", "pypdf>=4", "python-docx>=1.1", "python-pptx>=0.6.21", "olefile>=0.47"] }
 
 [project.scripts]
 verity = "verity.cli:main"

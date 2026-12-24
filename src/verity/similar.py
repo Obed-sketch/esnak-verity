@@ -129,7 +129,8 @@ def load_corpus(corpus_dir: str | Path, exclude: Path | None = None) -> dict[str
     if not root.exists():
         return corpus
     for p in sorted(root.rglob("*")):
-        if p.suffix.lower() not in {".md", ".markdown", ".txt", ".pdf"}:
+        if p.suffix.lower() not in {".md", ".markdown", ".txt", ".pdf",
+                                    ".docx", ".doc", ".pptx"}:
             continue
         if exclude is not None and p.resolve() == Path(exclude).resolve():
             continue
