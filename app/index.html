@@ -1,0 +1,2291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Esnak Verity — check citations, AI-style signals, plagiarism overlap and mechanics in your writing. Works on phone and laptop, no account needed." />
+    <meta name="theme-color" content="#081c31" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0e2a47" media="(prefers-color-scheme: light)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Verity" />
+    <link rel="icon" href="data:," />
+    <title>Esnak Verity — Check Your Writing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eceff4;
+        --panel: #ffffff;
+        --panel-2: #eef1f6;
+        --ink: #0d1a2b;
+        --ink-soft: #44546c;
+        --line: #d3dbe6;
+        --navy: #0e2a47;
+        --navy-deep: #081c31;
+        --gold: #a97e14;
+        --gold-bright: #c9a227;
+        --good: #14663f;
+        --good-bg: #e0f1e6;
+        --warn: #8f6206;
+        --warn-bg: #faf0d2;
+        --bad: #ad2f24;
+        --bad-bg: #fbe5e1;
+        --chip: #e6ecf3;
+        --shadow: 0 1px 2px rgba(8, 28, 49, .07), 0 10px 30px rgba(8, 28, 49, .09);
+        --shadow-lg: 0 2px 4px rgba(8, 28, 49, .10), 0 16px 40px rgba(8, 28, 49, .16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081220;
+          --panel: #10233c;
+          --panel-2: #0c1c31;
+          --ink: #e9eef5;
+          --ink-soft: #a7b5c8;
+          --line: #27405e;
+          --navy: #d9b23a;
+          --navy-deep: #0a1f36;
+          --gold: #d9b23a;
+          --gold-bright: #d9b23a;
+          --good: #4cc084;
+          --good-bg: #123527;
+          --warn: #e0aa3e;
+          --warn-bg: #3a2d10;
+          --bad: #ef7d72;
+          --bad-bg: #40201c;
+          --chip: #1a3252;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+          --shadow-lg: 0 2px 5px rgba(0,0,0,.45), 0 16px 40px rgba(0,0,0,.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      ::selection { background: rgba(201, 162, 39, .35); }
+      :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+      .skip-link {
+        position: absolute; left: 16px; top: -60px; z-index: 50;
+        background: var(--navy-deep); color: #fff; padding: 10px 16px; border-radius: 0 0 10px 10px;
+        font-weight: 700; text-decoration: none; transition: top .15s ease;
+      }
+      .skip-link:focus { top: 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 28px 64px; }
+      @media (max-width: 720px) { .wrap { padding: 18px 16px 56px; } }
+      @media (max-width: 400px) { .wrap { padding: 14px 12px 52px; } }
+      @media (min-width: 1280px) { .wrap { max-width: 1180px; padding-left: 36px; padding-right: 36px; } }
+
+      /* Masthead — deep navy block, gold wordmark, like the book covers */
+      .masthead {
+        background: var(--navy-deep); border: 1px solid #1d3d5f;
+        border-radius: 20px; box-shadow: var(--shadow-lg);
+        padding: 32px 32px 28px; margin: 0 0 20px;
+      }
+      @media (min-width: 900px) {
+        .masthead { padding: 40px 44px 36px; display: grid; grid-template-columns: 1.35fr .85fr; gap: 12px 40px; align-items: start; }
+        .masthead .mast-main { grid-column: 1; }
+        .masthead .howto { grid-column: 2; grid-row: 1 / span 2; margin-top: 6px; }
+      }
+      @media (max-width: 520px) { .masthead { padding: 24px 20px 22px; } }
+      .howto {
+        background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+        border-radius: 14px; padding: 18px 18px 14px; margin-top: 20px;
+      }
+      @media (min-width: 900px) { .howto { margin-top: 0; } }
+      .howto h2 { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-bright); margin: 0 0 12px; }
+      .howto ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
+      .howto li { display: flex; gap: 12px; align-items: flex-start; color: #dbe6f2; font-size: 15px; line-height: 1.5; }
+      .howto li::before {
+        counter-increment: step; content: counter(step);
+        flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--gold-bright); color: #131c28; font-weight: 800; font-size: 14px;
+        display: grid; place-items: center; margin-top: 1px;
+      }
+      .howto li strong { color: #fff; display: block; font-size: 15.5px; }
+      .howto .note-line { margin: 14px 0 2px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14); color: #9fb3c8; font-size: 13.5px; line-height: 1.5; }
+      .wordmark {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px; letter-spacing: .26em; text-transform: uppercase;
+        color: var(--gold-bright); font-weight: 500; margin: 0 0 12px;
+      }
+      .wordmark::after { content: ""; display: block; width: 44px; height: 3px; background: var(--gold-bright); border-radius: 99px; margin-top: 12px; }
+      h1 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: clamp(30px, 6.5vw, 42px);
+        line-height: 1.14; font-weight: 700; margin: 0 0 12px; color: #f5f8fc;
+      }
+      .lede { margin: 0; color: #bccadd; font-size: 17.5px; line-height: 1.55; max-width: 34em; }
+      .lede strong { color: #ffffff; font-weight: 600; }
+
+      /* Panels */
+      .panel {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: var(--shadow);
+        padding: 24px; margin: 0 0 18px;
+      }
+      @media (min-width: 900px) { .panel { padding: 28px 30px; } }
+      @media (max-width: 520px) { .panel { padding: 20px 17px; } }
+      /* Laptop: results cards in a comfortable 2-column grid, glance + humanizer stay full-width */
+      @media (min-width: 1024px) {
+        .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+        .cards-grid .card { margin: 0; }
+        textarea { min-height: 300px; }
+        textarea.small { min-height: 160px; }
+      }
+      @media (min-width: 720px) and (max-width: 1023px) {
+        textarea { min-height: 280px; }
+      }
+      /* Action bar — sticky on phones so Check is always in thumb reach, static row on laptop */
+      .action-bar { display: grid; gap: 10px; }
+      @media (max-width: 719px) {
+        .action-bar {
+          position: sticky; bottom: 0; z-index: 20;
+          padding: 10px 0 calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          background: linear-gradient(to bottom, transparent, var(--bg) 22%);
+        }
+        .action-bar #checkBtn, .action-bar #humanizeBtn, .action-bar #grammarBtn { margin: 0; box-shadow: var(--shadow-lg); }
+      }
+      @media (min-width: 720px) {
+        .action-bar { grid-template-columns: 1.25fr .82fr .82fr; gap: 12px; margin-bottom: 22px; }
+        .action-bar #checkBtn, .action-bar #humanizeBtn, .action-bar #grammarBtn { margin: 0; height: 100%; }
+      }
+      @media (max-width: 719px) {
+        .action-bar { grid-template-columns: 1fr 1fr; }
+        .action-bar #checkBtn { grid-column: 1 / -1; }
+        .action-bar #humanizeBtn, .action-bar #grammarBtn { min-height: 56px; font-size: 16.5px; padding: 10px 8px; }
+      }
+      #grammarBtn {
+        width: 100%; min-height: 60px; font-size: 18.5px; font-weight: 700;
+        background: var(--panel); border: 2px solid var(--gold-bright); color: var(--ink);
+        border-radius: 16px; margin: 0 0 22px; box-shadow: var(--shadow-lg);
+      }
+      #grammarBtn:hover { border-color: var(--gold); background: var(--warn-bg); }
+      @media (prefers-color-scheme: dark) { #grammarBtn:hover { background: var(--panel-2); } }
+      .lang-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .lang-row label { font-weight: 600; font-size: 15px; }
+      .lang-row select {
+        font-family: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink);
+        background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 10px 12px; min-height: 48px; cursor: pointer;
+      }
+      .lang-row .hint { font-size: 13.5px; color: var(--ink-soft); }
+      .gram-sentence { font-size: 15.5px; line-height: 1.55; background: var(--panel-2); border-radius: 10px; padding: 11px 13px; margin: 0 0 10px; overflow-wrap: anywhere; }
+      .gram-wrong { background: var(--bad-bg); color: var(--bad); font-weight: 700; padding: 1px 4px; border-radius: 5px; text-decoration: underline wavy var(--bad) 1.5px; text-underline-offset: 3px; }
+      .gram-fix { background: var(--good-bg); color: var(--good); font-weight: 700; padding: 1px 4px; border-radius: 5px; }
+      .gram-what { font-size: 15px; margin: 0 0 6px; }
+      .gram-what strong { color: var(--ink); }
+      .gram-corr { font-size: 15px; margin: 0 0 10px; color: var(--ink-soft); }
+      .repl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .repl-row button { min-height: 44px; font-size: 14.5px; padding: 8px 14px; border-radius: 99px; }
+      .repl-row button.applied { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+      .kbd-hint { display: none; }
+      @media (min-width: 720px) and (hover: hover) and (pointer: fine) {
+        .kbd-hint { display: block; text-align: right; font-size: 13px; color: var(--ink-soft); margin: -10px 2px 14px; }
+        .kbd-hint kbd { font-family: "IBM Plex Mono", monospace; font-size: 12px; background: var(--chip); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 6px; }
+      }
+      .panel h2 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: 22px; margin: 0 0 6px; font-weight: 600;
+      }
+      .panel .sub { color: var(--ink-soft); font-size: 15px; margin: 0 0 14px; }
+
+      textarea {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--panel-2); color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 16.5px; line-height: 1.65;
+        padding: 16px; resize: vertical; min-height: 240px;
+      }
+      textarea:focus { outline: 3px solid var(--gold-bright); outline-offset: 1px; border-color: transparent; }
+      textarea.small { min-height: 130px; }
+      .counts { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+
+      .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      button, .filebtn {
+        font-family: inherit; font-size: 16px; font-weight: 600;
+        border-radius: 12px; border: 1.5px solid var(--line);
+        background: var(--panel); color: var(--ink);
+        padding: 11px 18px; min-height: 52px; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: background .15s ease, border-color .15s ease, transform .05s ease;
+      }
+      button:hover, .filebtn:hover { background: var(--panel-2); border-color: var(--gold); }
+      .btn-gold:hover { background: var(--gold-bright); filter: brightness(1.06); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .55; cursor: default; }
+      button:focus-visible, .filebtn:focus-visible, summary:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .filebtn input { display: none; }
+      .btn-gold { background: var(--gold-bright); border-color: var(--gold-bright); color: #131c28; }
+      .btn-quiet { font-weight: 500; color: var(--ink-soft); }
+
+      #checkBtn {
+        width: 100%; min-height: 66px; font-size: 20px; font-weight: 700;
+        background: var(--navy); color: #fff; border-color: var(--navy);
+        border-radius: 16px; letter-spacing: .01em; margin: 6px 0 12px;
+        box-shadow: var(--shadow-lg);
+      }
+      #checkBtn:hover { background: var(--navy); filter: brightness(1.18); }
+      @media (prefers-color-scheme: dark) {
+        #checkBtn { background: var(--gold-bright); border-color: var(--gold-bright); color: #131c28; }
+      }
+      #checkBtn:disabled { opacity: .6; }
+
+      details.compare { margin: 14px 0 0; }
+      details.compare summary {
+        cursor: pointer; font-weight: 600; font-size: 15.5px; padding: 10px 2px; min-height: 44px;
+        display: flex; align-items: center; color: var(--ink);
+      }
+      details.compare summary::marker { color: var(--gold); }
+      details.compare .sub { margin-top: 2px; }
+
+      /* Score cards */
+      #results { display: none; }
+      #results.on { display: block; }
+      .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 2px 14px; }
+      .results-head h2 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 25px; margin: 0; }
+      .results-head button { min-height: 48px; font-size: 15px; padding: 9px 16px; }
+
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); margin: 0 0 14px; overflow: hidden;
+      }
+      .card-head {
+        width: 100%; border: 0; background: none; box-shadow: none;
+        display: grid; grid-template-columns: 1fr auto; gap: 5px 16px;
+        text-align: left; padding: 20px 22px; min-height: 60px; align-items: center;
+      }
+      .card-head:hover { background: var(--panel-2); }
+      @media (max-width: 520px) { .card-head { padding: 18px 17px; } }
+      .card-head .t { font-family: "IBM Plex Serif", Georgia, serif; font-size: 20.5px; font-weight: 600; color: var(--ink); }
+      .card-head .d { grid-column: 1; color: var(--ink-soft); font-size: 15px; font-weight: 400; line-height: 1.5; }
+      .scorebox { grid-row: 1 / span 2; text-align: right; min-width: 92px; }
+      .scorebox .num { font-family: "IBM Plex Serif", Georgia, serif; font-size: 38px; font-weight: 700; line-height: 1; }
+      .scorebox .lbl { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-top: 5px; }
+      .chev { grid-column: 1 / -1; font-size: 13.5px; color: var(--gold); font-weight: 700; margin-top: 4px; }
+      .good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+      .card-body { display: none; border-top: 1px solid var(--line); padding: 18px 22px 20px; }
+      @media (max-width: 520px) { .card-body { padding: 16px 17px 18px; } }
+      .card.open .card-body { display: block; }
+      .note {
+        background: var(--panel-2); border-radius: 12px; padding: 13px 15px;
+        font-size: 14.5px; color: var(--ink-soft); margin: 0 0 16px;
+      }
+      .note strong { color: var(--ink); }
+
+      /* Signal rows */
+      .signal { padding: 14px 0; border-bottom: 1px dashed var(--line); }
+      .signal:last-child { border-bottom: 0; }
+      .signal .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .signal .name { font-weight: 600; font-size: 16px; }
+      .signal .val { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; white-space: nowrap; }
+      .signal .why { color: var(--ink-soft); font-size: 14.5px; margin: 3px 0 9px; }
+      .bar { height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+      .bar i { display: block; height: 100%; border-radius: 99px; background: var(--gold-bright); }
+      .bar i.good { background: var(--good); } .bar i.warn { background: var(--warn); } .bar i.bad { background: var(--bad); }
+      ul.hits { margin: 10px 0 0; padding: 0; list-style: none; }
+      ul.hits li { font-size: 14px; padding: 7px 0 7px 14px; border-left: 3px solid var(--chip); margin-bottom: 6px; color: var(--ink-soft); }
+      ul.hits li b { color: var(--ink); font-weight: 600; }
+      ul.hits li .q { color: var(--ink); }
+
+      /* Evidence items */
+      .ev { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin: 0 0 10px; }
+      .ev .txt { font-size: 15px; }
+      .ev .meta { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+      .chip {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em;
+        padding: 3px 9px; border-radius: 99px; vertical-align: 1px; white-space: nowrap;
+      }
+      .chip.good { background: var(--good-bg); color: var(--good); }
+      .chip.warn { background: var(--warn-bg); color: var(--warn); }
+      .chip.bad { background: var(--bad-bg); color: var(--bad); }
+      .chip.idle { background: var(--chip); color: var(--ink-soft); }
+      .ev a { color: var(--gold); font-weight: 600; }
+      .pair { display: grid; gap: 8px; }
+      .pair .side { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; }
+      .pair .side .who { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 4px; }
+      @media (min-width: 640px) { .pair { grid-template-columns: 1fr 1fr; } }
+
+      /* Humanizer */
+      .sugg { border: 1.5px solid var(--line); border-radius: 16px; padding: 18px; margin: 0 0 14px; background: var(--panel); box-shadow: var(--shadow); }
+      .sugg .kind { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+      .sugg .ba { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin: 12px 0 5px; }
+      .sugg .before { font-size: 15.5px; background: var(--bad-bg); border-radius: 12px; padding: 12px 14px; }
+      .sugg .before s { text-decoration-color: var(--bad); }
+      .sugg textarea.after { min-height: 84px; background: var(--good-bg); font-size: 15.5px; }
+      .sugg .acts { display: flex; gap: 10px; margin-top: 14px; }
+      .sugg .acts button { flex: 1; min-height: 54px; font-size: 16.5px; }
+      .sugg.done { opacity: .62; }
+      .sugg .state { font-weight: 700; font-size: 14px; margin-top: 10px; }
+      #workingText { min-height: 180px; }
+      .empty { color: var(--ink-soft); font-size: 15px; padding: 6px 0; }
+      .spinner { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+      .filestatus {
+        display: none; margin-top: 12px; font-size: 14.5px; line-height: 1.45;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink-soft);
+      }
+      .filestatus.on { display: block; }
+      .filestatus strong { color: var(--ink); }
+      .filestatus.err { background: var(--bad-bg); border-color: var(--bad); color: var(--ink); }
+      .filestatus.busy { border-color: var(--gold-bright); }
+      textarea.dragover, .panel.dragover { outline: 2px dashed var(--gold-bright); outline-offset: 3px; }
+      .formats { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; }
+      .formats b { color: var(--ink); font-weight: 600; }
+
+      /* Humanizer button + simple at-a-glance report */
+      #humanizeBtn {
+        width: 100%; min-height: 60px; font-size: 18.5px; font-weight: 700;
+        background: var(--gold-bright); border-color: var(--gold-bright); color: #131c28;
+        border-radius: 16px; margin: 0 0 22px; box-shadow: var(--shadow-lg);
+      }
+      #humanizeBtn:hover { background: var(--gold-bright); filter: brightness(1.07); }
+      .glance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; }
+      @media (max-width: 520px) { .glance-grid { grid-template-columns: 1fr; } }
+      .tile { border: 1.5px solid var(--line); border-radius: 16px; padding: 20px; background: var(--panel-2); }
+      .tile .cap { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px; }
+      .tile .big { font-family: "IBM Plex Serif", Georgia, serif; font-size: 54px; font-weight: 700; line-height: 1; }
+      .tile .big small { font-size: 21px; font-weight: 600; color: var(--ink-soft); }
+      .tile .verdict { font-weight: 700; font-size: 18px; margin: 10px 0 3px; }
+      .tile .explain { color: var(--ink-soft); font-size: 14.5px; margin: 0; }
+      .glance-summary { font-size: 17.5px; line-height: 1.55; margin: 14px 0 4px; }
+      .glance-summary strong { font-weight: 700; }
+      .glance-cit { color: var(--ink-soft); font-size: 15px; margin: 5px 0 0; }
+      .look { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line); align-items: flex-start; }
+      .look:last-of-type { border-bottom: 0; }
+      .look .dot { width: 13px; height: 13px; border-radius: 50%; margin-top: 5px; flex: none; background: var(--line); }
+      .look .dot.good { background: var(--good); } .look .dot.warn { background: var(--warn); } .look .dot.bad { background: var(--bad); }
+      .look .what { font-weight: 600; font-size: 15.5px; }
+      .look .detail { color: var(--ink-soft); font-size: 14.5px; display: block; }
+      #humanizerPanel { transition: outline-color .3s; }
+      #humanizerPanel.flash { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        button, .filebtn, #humanizerPanel { transition: none; }
+      }
+
+      /* Friend-friendly finishing touches */
+      .results-head { flex-wrap: wrap; }
+      @media (max-width: 520px) {
+        .btnrow { gap: 8px; }
+        .btnrow button, .btnrow .filebtn { flex: 1 1 auto; text-align: center; }
+        .sugg .acts { flex-direction: column; }
+        .sugg .acts button { width: 100%; }
+        .scorebox { min-width: 72px; }
+        .scorebox .num { font-size: 32px; }
+        .tile .big { font-size: 46px; }
+      }
+      @media (min-width: 900px) {
+        .sugg { padding: 22px; }
+        #workingText { min-height: 220px; }
+      }
+      /* Drop zone emphasis — clearer on laptop where drag-and-drop is natural */
+      .drop-hint { display: none; }
+      @media (min-width: 720px) and (hover: hover) {
+        .drop-hint { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-soft); border: 1.5px dashed var(--line); border-radius: 10px; padding: 9px 12px; text-align: center; background: var(--panel-2); }
+      }
+      .book-progress { display: none; margin-top: 14px; }
+      .book-progress.on { display: block; }
+      .book-progress .bar { height: 12px; }
+      .book-progress p { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-soft); margin: 8px 0 0; }
+      #bookBtn { width: 100%; min-height: 60px; font-size: 18.5px; font-weight: 700; border-radius: 16px; margin-top: 14px; }
+      details.book-part { border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; margin: 0 0 10px; background: var(--panel); }
+      details.book-part summary { cursor: pointer; font-weight: 600; font-size: 15.5px; padding: 12px 2px; min-height: 48px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      details.book-part summary::marker { color: var(--gold); }
+      details.book-part .part-body { border-top: 1px dashed var(--line); padding: 12px 2px 14px; font-size: 15px; }
+      details.book-part .part-body p { margin: 0 0 8px; }
+      .book-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+      .book-stats .tile { padding: 16px; }
+      .book-stats .tile .big { font-size: 38px; }
+      footer { margin-top: 30px; padding: 20px 2px 6px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+      footer .rights { font-weight: 600; color: var(--ink); }
+      footer .copyright {
+        margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+        text-align: center; font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: .01em;
+      }
+      footer .share-tip { margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+      footer .share-tip strong { color: var(--ink); }
+      @media print {
+        .masthead, .action-bar, .btnrow, #checkBtn, #humanizeBtn, .howto, .kbd-hint { display: none !important; }
+        body { background: #fff; color: #000; font-size: 12pt; }
+        .wrap { max-width: none; padding: 0; }
+        .panel, .card { box-shadow: none; break-inside: avoid; }
+        #results { display: block !important; }
+        .card-body { display: block !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to checker</a>
+    <div class="wrap" id="main">
+
+      <header class="masthead">
+        <div class="mast-main">
+          <p class="wordmark">Esnak Verity</p>
+          <h1>Check your writing before the world does.</h1>
+          <p class="lede">Paste a draft below and press one button. Verity checks <strong>your references</strong>, <strong>AI-style signals</strong>, <strong>overlap with another text</strong>, and <strong>full grammar</strong> — and shows the evidence behind every score.</p>
+        </div>
+        <aside class="howto" aria-label="How to use Verity">
+          <h2>How it works — 30 seconds</h2>
+          <ol>
+            <li><span><strong>Paste or upload</strong>Your essay, chapter, or paper — PDF, Word, PowerPoint or plain text.</span></li>
+            <li><span><strong>Tap Check my writing</strong>One button runs all four checks. No account, no sign-up.</span></li>
+            <li><span><strong>Read the simple report, then fix</strong>Tap any score for evidence, and use the Humanizer to accept fixes one by one.</span></li>
+          </ol>
+          <p class="note-line">Works the same on phone and laptop. Your text is checked on this device — only citation lookups go to the public scholarly record.</p>
+        </aside>
+      </header>
+
+      <section class="panel" aria-label="Your writing">
+        <h2>Your writing</h2>
+        <p class="sub">Paste your text, or upload a document — Verity pulls the words out for you. Nothing is uploaded anywhere — the file is read on this device. Only reference lookups leave the page, to the public scholarly record — Crossref, OpenAlex, arXiv and Open Library.</p>
+        <textarea id="manuscript" placeholder="Paste your draft here — or upload a PDF, Word or PowerPoint file below. Include the reference list at the end if you want the citations checked…" aria-label="Your writing"></textarea>
+        <div class="counts" id="msCounts">0 words</div>
+        <div class="lang-row">
+          <label for="langSelect">Grammar language</label>
+          <select id="langSelect" aria-label="Grammar language">
+            <option value="en-GB" selected>British English</option>
+            <option value="en-US">American English</option>
+            <option value="en-CA">Canadian English</option>
+            <option value="en-AU">Australian English</option>
+          </select>
+          <span class="hint">Used by the full grammar check (LanguageTool).</span>
+        </div>
+        <div class="btnrow">
+          <label class="filebtn">Upload a file<input type="file" id="msFile" accept=".txt,.md,.text,.pdf,.docx,.doc,.pptx,.ppt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint" /></label>
+          <button type="button" id="proofBtn">Try the proof test</button>
+          <button type="button" id="clearBtn" class="btn-quiet">Clear</button>
+        </div>
+        <p class="formats">Works with <b>PDF</b> (.pdf) · <b>Word</b> (.docx, .doc) · <b>PowerPoint</b> (.pptx, .ppt) · <b>Text</b> (.txt, .md). You can also drag a file onto the box above.</p>
+        <div class="drop-hint" aria-hidden="true">On a laptop, drag &amp; drop a file onto the box above — or click inside and press Ctrl+V to paste</div>
+        <div class="filestatus" id="msFileStatus" role="status" aria-live="polite"></div>
+        <p class="sub" style="margin-top:12px;">The proof test loads a short passage with three references — a real paper, a real book with its ISBN, and one invented paper with a fake DOI — so you can watch the stronger check verify the real ones on different shelves and still catch the fake.</p>
+
+        <details class="compare" id="compareBox">
+          <summary>Add a text to compare against (for the plagiarism check)</summary>
+          <p class="sub">Paste a source, an earlier draft, or a paper you want to compare with — or upload it (PDF, Word, PowerPoint, .txt or .md). The plagiarism score measures overlap with this text only.</p>
+          <textarea id="comparison" class="small" placeholder="Paste the comparison text here — or upload a PDF, Word or PowerPoint file…" aria-label="Comparison text"></textarea>
+          <div class="btnrow">
+            <label class="filebtn">Upload comparison file<input type="file" id="cmpFile" accept=".txt,.md,.text,.pdf,.docx,.doc,.pptx,.ppt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint" /></label>
+          </div>
+          <div class="filestatus" id="cmpFileStatus" role="status" aria-live="polite"></div>
+        </details>
+      </section>
+
+      <section class="panel" id="bookPanel" aria-label="Book mode">
+        <h2>Book mode — check a whole book</h2>
+        <p class="sub">Upload one whole book file and Verity works through it <strong>part by part</strong> instead of asking you to paste it in pieces. It splits the book into chapters where it can find chapter headings (“Chapter 1”, markdown headings like <b># Title</b>) — and where it can’t, it falls back to numbered sections and says so. Then it runs the checks on each part and gives you <strong>one combined book report</strong>.</p>
+        <p class="sub">Be ready: a very large book is processed part by part on this device and <strong>may take a while</strong> — keep this page open while it works. Chapter detection from PDFs is heading-based and imperfect, so a “section” may not line up exactly with a printed chapter. Full LanguageTool grammar is not run over a whole book (the service reads chapter-sized texts best) — book mode covers citations, AI-style signals and mechanics per part; paste a single chapter above for its full grammar check.</p>
+        <div class="btnrow">
+          <label class="filebtn">Upload a book file<input type="file" id="bookFile" accept=".txt,.md,.text,.pdf,.docx,.doc,.pptx,.ppt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint" /></label>
+        </div>
+        <p class="formats">Works with <b>PDF</b> (.pdf) · <b>Word</b> (.docx, .doc) · <b>PowerPoint</b> (.pptx, .ppt) · <b>Text</b> (.txt, .md) — the same readers as the single-text check.</p>
+        <div class="filestatus" id="bookFileStatus" role="status" aria-live="polite"></div>
+        <button type="button" id="bookBtn" class="btn-gold">Check whole book</button>
+        <div class="book-progress" id="bookProgress" aria-live="polite">
+          <div class="bar"><i id="bookBar" style="width:2%"></i></div>
+          <p id="bookProgressText">Starting…</p>
+        </div>
+        <div id="bookReport" style="display:none; margin-top:18px;"></div>
+      </section>
+
+      <div class="action-bar" role="group" aria-label="Main actions">
+        <button type="button" id="checkBtn">Check my writing</button>
+        <button type="button" id="humanizeBtn">Humanize my writing</button>
+        <button type="button" id="grammarBtn">Check grammar</button>
+      </div>
+      <p class="kbd-hint">On a laptop: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to check &nbsp;·&nbsp; <kbd>Cmd</kbd> + <kbd>Enter</kbd> on Mac</p>
+
+      <section id="results" aria-live="polite">
+        <div class="results-head">
+          <h2>Your report</h2>
+          <button type="button" id="reportBtn">Download report</button>
+        </div>
+
+        <section class="panel" id="glancePanel" aria-label="Your report in plain words">
+          <h2>The simple report</h2>
+          <p class="sub">The two scores that matter, in plain words. Tap the detailed cards below any score to see the evidence behind it.</p>
+          <div class="glance-grid">
+            <div class="tile">
+              <p class="cap">AI detector score</p>
+              <div class="big" id="glAiNum">—</div>
+              <p class="verdict" id="glAiVerdict"></p>
+              <p class="explain" id="glAiExplain"></p>
+            </div>
+            <div class="tile">
+              <p class="cap">Plagiarism score</p>
+              <div class="big" id="glPlaNum">—</div>
+              <p class="verdict" id="glPlaVerdict"></p>
+              <p class="explain" id="glPlaExplain"></p>
+            </div>
+          </div>
+          <p class="glance-summary" id="glanceSummary"></p>
+          <p class="glance-cit" id="glanceCit"></p>
+          <p class="glance-cit" id="glanceGram"></p>
+          <h3 style="font-family:'IBM Plex Serif',Georgia,serif;font-size:17px;margin:18px 0 4px;">What detectors look for — and what yours shows</h3>
+          <div id="glanceLooks"></div>
+          <div class="btnrow" style="margin-top:14px;">
+            <button type="button" id="glanceHumanizeBtn" class="btn-gold" style="flex:1;">Fix it with the Humanizer</button>
+          </div>
+        </section>
+
+        <div class="cards-grid">
+        <div class="card" id="cardCitations">
+          <button type="button" class="card-head" aria-expanded="false">
+            <span class="t">Citations</span>
+            <span class="scorebox"><span class="num" id="citNum">—</span><div class="lbl" id="citLbl">Not run</div></span>
+            <span class="d" id="citDesc">Are your references real? Each one is checked across Crossref, OpenAlex, arXiv and Open Library — DOI and arXiv IDs resolve first, everything else is searched in parallel.</span>
+            <span class="chev">Tap to see the evidence</span>
+          </button>
+          <div class="card-body" id="citBody"></div>
+        </div>
+
+        <div class="card" id="cardDetector">
+          <button type="button" class="card-head" aria-expanded="false">
+            <span class="t">AI Detector Score</span>
+            <span class="scorebox"><span class="num" id="detNum">—</span><div class="lbl" id="detLbl">Not run</div></span>
+            <span class="d" id="detDesc">How strongly your text shows the statistical patterns AI detectors look for.</span>
+            <span class="chev">Tap to see the evidence</span>
+          </button>
+          <div class="card-body" id="detBody"></div>
+        </div>
+
+        <div class="card" id="cardPlagiarism">
+          <button type="button" class="card-head" aria-expanded="false">
+            <span class="t">Plagiarism Score</span>
+            <span class="scorebox"><span class="num" id="plaNum">—</span><div class="lbl" id="plaLbl">Not run</div></span>
+            <span class="d" id="plaDesc">How much of your text matches the comparison text, word for word.</span>
+            <span class="chev">Tap to see the evidence</span>
+          </button>
+          <div class="card-body" id="plaBody"></div>
+        </div>
+
+        <div class="card" id="cardGrammar">
+          <button type="button" class="card-head" aria-expanded="false">
+            <span class="t">Grammar Check</span>
+            <span class="scorebox"><span class="num" id="gramNum">—</span><div class="lbl" id="gramLbl">Not run</div></span>
+            <span class="d" id="gramDesc">Full grammar, spelling and punctuation — checked by LanguageTool, the same engine as the toolkit. Every finding shows the sentence, what is wrong in plain words, and the suggested correction.</span>
+            <span class="chev">Tap to see the evidence</span>
+          </button>
+          <div class="card-body" id="gramBody"></div>
+        </div>
+
+        <div class="card" id="cardStyle">
+          <button type="button" class="card-head" aria-expanded="false">
+            <span class="t">Style &amp; Mechanics</span>
+            <span class="scorebox"><span class="num" id="styNum">—</span><div class="lbl" id="styLbl">Not run</div></span>
+            <span class="d" id="styDesc">Repeated words, spacing slips, over-long sentences — the small things readers notice.</span>
+            <span class="chev">Tap to see the evidence</span>
+          </button>
+          <div class="card-body" id="styBody"></div>
+        </div>
+        </div><!-- /cards-grid -->
+
+        <section class="panel" id="humanizerPanel" style="margin-top:18px;">
+          <h2>Humanizer — fix it yourself, one change at a time</h2>
+          <p class="sub">Every suggestion below comes from a flag in your report. Read the before and after, edit the after if you like, then Accept or Skip. Nothing changes unless you accept it — Verity never rewrites your text on its own.</p>
+          <div class="btnrow" style="margin:0 0 12px;"><button type="button" id="acceptAllBtn" class="btn-gold" style="display:none;">Accept all fixes</button></div>
+          <div id="suggList"></div>
+        </section>
+
+        <section class="panel" id="workingPanel">
+          <h2>Your edited text</h2>
+          <p class="sub">Your draft with every accepted fix applied. Copy it back into your document when you're done.</p>
+          <textarea id="workingText" aria-label="Your edited text"></textarea>
+          <div class="btnrow">
+            <button type="button" id="copyBtn" class="btn-gold">Copy edited text</button>
+            <button type="button" id="dlTextBtn">Download as .txt</button>
+          </div>
+          <p class="sub" id="copyMsg" style="margin-top:10px;"></p>
+        </section>
+      </section>
+
+      <footer>
+        <p>Citation checks query the public scholarly record — Crossref, DataCite, OpenAlex, arXiv and Open Library. The full grammar check sends your text to LanguageTool's public service to be checked and returns the findings here. Detector and similarity scores are estimates computed on this device from the text you provide — signals with evidence, never a verdict on authorship.</p>
+        <div class="share-tip"><strong>Using Verity on another device?</strong> Open this same link on your phone or laptop — it works in any modern browser, no install or account needed. On a phone you can add it to your Home Screen from your browser menu for one-tap access.</div>
+        <p class="copyright">Copyright © 2026 Obed Mireku · Esnak Verity — All Rights Reserved.</p>
+      </footer>
+    </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function wordsOf(s){ return (String(s).toLowerCase().match(/[a-z0-9]+(?:'[a-z]+)?/g) || []); }
+function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function mean(a){ return a.length ? a.reduce(function(x,y){return x+y;},0)/a.length : 0; }
+function sd(a){ if(a.length<2) return 0; var m=mean(a); return Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m);},0)/a.length); }
+
+function splitSentences(text){
+  var clean = String(text).replace(/\s+/g, " ").trim();
+  if(!clean) return [];
+  var parts = clean.match(/[^.!?]+[.!?]*["'”’)]*\s*/g) || [];
+  return parts.map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 1; });
+}
+/* Split a manuscript into body prose and its reference list. */
+function splitRefs(text){
+  var m = String(text).match(/\n\s*(references|bibliography|works cited)\s*\n/i);
+  if(!m) return { body: String(text), refsText: "" };
+  return { body: String(text).slice(0, m.index), refsText: String(text).slice(m.index + m[0].length) };
+}
+function band(score){ return score < 25 ? "good" : (score < 55 ? "warn" : "bad"); }
+function bandWord(score){ return score < 25 ? "Low" : (score < 55 ? "Moderate" : "High"); }
+
+/* ---------- the maintained flag lists ---------- */
+/* Multi-word phrases: throat-clearing and filler constructions. r = plain replacement ("" = cut). */
+var PHRASES = [
+  { p: "it is important to note that", r: "", kind: "Throat-clearing opener" },
+  { p: "it is worth noting that", r: "", kind: "Throat-clearing opener" },
+  { p: "it should be noted that", r: "", kind: "Throat-clearing opener" },
+  { p: "in today's fast-paced world", r: "", kind: "Throat-clearing opener" },
+  { p: "in today's digital age", r: "", kind: "Throat-clearing opener" },
+  { p: "in the ever-evolving world of", r: "in", kind: "Throat-clearing opener" },
+  { p: "plays a pivotal role in", r: "shapes", kind: "Filler phrase" },
+  { p: "plays a crucial role in", r: "shapes", kind: "Filler phrase" },
+  { p: "a testament to", r: "a sign of", kind: "Filler phrase" },
+  { p: "when it comes to", r: "for", kind: "Filler phrase" },
+  { p: "due to the fact that", r: "because", kind: "Filler phrase" },
+  { p: "in order to", r: "to", kind: "Filler phrase" },
+  { p: "a wide range of", r: "many", kind: "Filler phrase" }
+];
+/* Single AI-ism words with plain replacements. */
+var AIISMS = [
+  { w: "delve", r: "examine" }, { w: "delves", r: "examines" }, { w: "delving", r: "examining" },
+  { w: "tapestry", r: "mix" },
+  { w: "pivotal", r: "key" },
+  { w: "testament", r: "sign" },
+  { w: "underscore", r: "show" }, { w: "underscores", r: "shows" }, { w: "underscored", r: "showed" },
+  { w: "intricate", r: "complex" }, { w: "intricately", r: "in complex ways" },
+  { w: "foster", r: "build" }, { w: "fosters", r: "builds" }, { w: "fostering", r: "building" },
+  { w: "landscape", r: "field" },
+  { w: "leverage", r: "use" }, { w: "leverages", r: "uses" },
+  { w: "utilize", r: "use" }, { w: "utilizes", r: "uses" },
+  { w: "robust", r: "strong" },
+  { w: "seamless", r: "smooth" }, { w: "seamlessly", r: "smoothly" },
+  { w: "furthermore", r: "also" }, { w: "moreover", r: "also" },
+  { w: "additionally", r: "also" }, { w: "consequently", r: "so" },
+  { w: "nevertheless", r: "still" }, { w: "nonetheless", r: "still" }
+];
+/* Sentence openers detectors count as formulaic. */
+var OPENERS = ["furthermore", "moreover", "additionally", "in conclusion", "to conclude", "in summary",
+  "overall", "indeed", "notably", "importantly", "on the other hand", "it is important to note",
+  "in today's", "as we can see", "it goes without saying"];
+var HEDGES = ["may", "might", "could", "perhaps", "possibly", "potentially", "generally",
+  "typically", "arguably", "somewhat", "likely", "tends to", "tend to"];
+var STOPWORDS = {};
+("the of and a an in to is are was were be been being it its this that these those as at by for with on from or not but have has had have their they them then than so such can could will would should may might must do does did done i you he she we his her our your my me him us if when while which who whom what where why how all any each other more most many much own same only over under again further once here there about into through during before after above below between out off up down").split(" ").forEach(function(w){ STOPWORDS[w]=1; });
+
+function findPhrase(sentence, phrase){
+  var idx = sentence.toLowerCase().indexOf(phrase);
+  return idx;
+}
+function findWord(sentence, word){
+  var re = new RegExp("\\b" + escRe(word) + "\\b", "i");
+  var m = re.exec(sentence);
+  return m ? m.index : -1;
+}
+function openerOf(sentence){
+  var low = sentence.toLowerCase().replace(/^["'“”‘’\s]+/, "");
+  for (var i = 0; i < OPENERS.length; i++){
+    if (low.indexOf(OPENERS[i]) === 0) return OPENERS[i];
+  }
+  return null;
+}
+function hedgesIn(sentence){
+  var low = " " + sentence.toLowerCase() + " ";
+  var found = [];
+  HEDGES.forEach(function(h){
+    if (h.indexOf(" ") >= 0) { if (low.indexOf(" " + h + " ") >= 0 || low.indexOf(" " + h + ",") >= 0) found.push(h); }
+    else if (new RegExp("\\b" + h + "\\b").test(sentence.toLowerCase())) found.push(h);
+  });
+  return found;
+}
+
+/* ---------- detector + style analysis ---------- */
+function analyzeProse(bodyText){
+  var sentences = splitSentences(bodyText);
+  var sentObjs = sentences.map(function(s){ return { text: s, words: wordsOf(s), len: wordsOf(s).length }; }).filter(function(o){ return o.len > 0; });
+  var allWords = wordsOf(bodyText);
+  var totalWords = allWords.length;
+
+  /* burstiness */
+  var lens = sentObjs.map(function(o){ return o.len; });
+  var cv = lens.length > 1 && mean(lens) > 0 ? sd(lens) / mean(lens) : 0;
+  var burstScore = sentObjs.length >= 4 ? clamp(Math.round(112 - cv * 165), 0, 100) : 0;
+
+  /* AI-isms + phrases */
+  var hits = []; /* {sentIdx, match, kind, repl, phrase?} */
+  sentObjs.forEach(function(o, si){
+    PHRASES.forEach(function(ph){
+      var idx = findPhrase(o.text, ph.p);
+      if (idx >= 0) hits.push({ sentIdx: si, match: o.text.substr(idx, ph.p.length), kind: ph.kind, repl: ph.r, phrase: ph.p });
+    });
+    AIISMS.forEach(function(a){
+      var idx = findWord(o.text, a.w);
+      if (idx >= 0) hits.push({ sentIdx: si, match: o.text.substr(idx, a.w.length), kind: "AI-ism word", repl: a.r, word: a.w });
+    });
+  });
+  var density = totalWords ? (hits.length / totalWords) * 1000 : 0;
+  var aiismScore = clamp(Math.round(density * 11), 0, 100);
+
+  /* formulaic openers */
+  var openerHits = [];
+  sentObjs.forEach(function(o, si){ var op = openerOf(o.text); if (op) openerHits.push({ sentIdx: si, opener: op }); });
+  var openerPct = sentObjs.length ? (openerHits.length / sentObjs.length) * 100 : 0;
+  var openerScore = clamp(Math.round(openerPct * 4), 0, 100);
+
+  /* doubled hedges */
+  var hedgeHits = [];
+  sentObjs.forEach(function(o, si){ var h = hedgesIn(o.text); if (h.length >= 2) hedgeHits.push({ sentIdx: si, hedges: h }); });
+  var hedgePct = sentObjs.length ? (hedgeHits.length / sentObjs.length) * 100 : 0;
+  var hedgeScore = clamp(Math.round(hedgePct * 5), 0, 100);
+
+  /* vocabulary repetition */
+  var content = allWords.filter(function(w){ return !STOPWORDS[w] && w.length >= 4; });
+  var freq = {};
+  content.forEach(function(w){ freq[w] = (freq[w] || 0) + 1; });
+  var uniq = Object.keys(freq).length;
+  var ttr = content.length ? uniq / content.length : 1;
+  var repScore = content.length >= 60 ? clamp(Math.round((0.78 - ttr) * 190), 0, 100) : 0;
+  var topWords = Object.keys(freq).map(function(w){ return { w: w, n: freq[w] }; })
+    .filter(function(x){ return x.n >= 3; }).sort(function(a,b){ return b.n - a.n; }).slice(0, 6);
+
+  /* even structure: paragraphs all the same size look machine-planned */
+  var paraLens = String(bodyText).split(/\n\s*\n/).map(function(pg){ return wordsOf(pg).length; }).filter(function(n){ return n >= 8; });
+  if (paraLens.length < 3){
+    var lineLens = String(bodyText).split(/\n/).map(function(pg){ return wordsOf(pg).length; }).filter(function(n){ return n >= 8; });
+    if (lineLens.length > paraLens.length) paraLens = lineLens;
+  }
+  var paraCv = paraLens.length > 1 && mean(paraLens) > 0 ? sd(paraLens) / mean(paraLens) : 0;
+  var structScore = paraLens.length >= 3 ? clamp(Math.round(108 - paraCv * 175), 0, 100) : 0;
+
+  var overall;
+  if (paraLens.length >= 3) overall = Math.round(burstScore * 0.27 + aiismScore * 0.27 + openerScore * 0.14 + hedgeScore * 0.09 + repScore * 0.14 + structScore * 0.09);
+  else overall = Math.round(burstScore * 0.30 + aiismScore * 0.30 + openerScore * 0.15 + hedgeScore * 0.10 + repScore * 0.15);
+  if (totalWords < 40) overall = Math.round(overall * 0.6); /* too little text to judge rhythm */
+
+  return {
+    sentences: sentObjs, totalWords: totalWords, cv: cv, burstScore: burstScore,
+    hits: hits, density: density, aiismScore: aiismScore,
+    openerHits: openerHits, openerPct: openerPct, openerScore: openerScore,
+    hedgeHits: hedgeHits, hedgePct: hedgePct, hedgeScore: hedgeScore,
+    ttr: ttr, repScore: repScore, topWords: topWords, overall: overall,
+    paraCount: paraLens.length, paraCv: paraCv, structScore: structScore
+  };
+}
+
+/* ---------- mechanics ---------- */
+function analyzeMechanics(text, prose){
+  var issues = [];
+  var rep = text.match(/\b([A-Za-z]+)\s+\1\b/gi) || [];
+  if (rep.length) issues.push({ name: "Repeated word", n: rep.length, why: "The same word twice in a row — usually a typing slip.", examples: rep.slice(0, 4) });
+  var dbl = (text.match(/[^ \n]  +[^ ]/g) || []).length;
+  if (dbl) issues.push({ name: "Double spaces", n: dbl, why: "Two or more spaces in a row inside the text.", examples: [] });
+  var sp = text.match(/\s+[,.!?;:](?=\s|$)/g) || [];
+  if (sp.length) issues.push({ name: "Space before punctuation", n: sp.length, why: "A space typed before a comma or full stop.", examples: sp.slice(0, 4).map(function(s){ return "… " + s.trim() + " …"; }) });
+  var lower = prose.sentences.filter(function(o){ return /^[a-z]/.test(o.text); });
+  if (lower.length) issues.push({ name: "Sentence starts lowercase", n: lower.length, why: "A sentence that begins with a small letter.", examples: lower.slice(0, 3).map(function(o){ return o.text.slice(0, 60) + "…"; }) });
+  var longS = prose.sentences.filter(function(o){ return o.len > 45; });
+  if (longS.length) issues.push({ name: "Very long sentences (45+ words)", n: longS.length, why: "Long sentences tire readers and hide the point. Consider splitting.", examples: longS.slice(0, 3).map(function(o){ return o.len + " words: “" + o.text.slice(0, 90) + "…”"; }) });
+  var total = issues.reduce(function(x, i){ return x + i.n; }, 0);
+  return { issues: issues, total: total };
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- citations ---------- */
+function parseReferences(refsText, fullText){
+  var refs = [];
+  var lines = refsText.split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean);
+  lines.forEach(function(l){ if (l.length > 25) refs.push(l); });
+  if (!refs.length){
+    fullText.split(/\n+/).forEach(function(l){
+      l = l.trim();
+      if (l.length > 40 && (/10\.\d{4,9}\//.test(l) || /\(\d{4}[a-z]?\)/.test(l))) refs.push(l);
+    });
+  }
+  return refs.map(function(raw, i){
+    var doiM = raw.match(/10\.\d{4,9}\/[^\s"<>]+/);
+    var doi = doiM ? doiM[0].replace(/[.,;)\]]+$/, "") : null;
+    var yearM = raw.match(/\((\d{4})[a-z]?\)/) || raw.match(/\b(19|20)\d{2}\b/);
+    var year = "";
+    if (yearM) year = yearM[1] && yearM[1].length === 4 ? yearM[1] : (raw.match(/\b(19|20)\d{2}\b/) || [])[0] || "";
+    var authorM = raw.match(/^([A-Z][A-Za-zÀ-ÿ'’-]+)/);
+    var arxivM = raw.match(/arXiv[:\s]*([0-9]{4}\.[0-9]{4,5}(?:v\d+)?|[a-z-]+\/[0-9]{7})/i);
+    var isbnM = raw.match(/(?:ISBN(?:-1[03])?[:\s]*)?((?:97[89][-\s]?)?\d[-\s]?\d[-\s]?\d[-\s]?\d[-\s]?\d[-\s]?\d[-\s]?\d[-\s]?\d[-\s]?\d[-\s]?[\dXx])/);
+    var isbn = null;
+    if (isbnM){
+      var digits = isbnM[1].replace(/[-\s]/g, "");
+      if (digits.length === 10 || digits.length === 13) isbn = digits;
+    }
+    var title = "";
+    var yearParen = raw.match(/\((\d{4})[a-z]?\)/);
+    if (yearParen){
+      var after = raw.slice(raw.indexOf(yearParen[0]) + yearParen[0].length).replace(/^\.\s*/, "");
+      var cut = after.search(/\.\s+[A-Z*]|,\s*\d|https?:\/\//);
+      title = (cut > 10 ? after.slice(0, cut) : after).replace(/\.$/, "").trim();
+    }
+    if (!title && !yearParen){
+      /* No (Year) anchor — take the longest sentence-like chunk as a probable title. */
+      var chunks = raw.split(/\.\s+/).map(function(c){ return c.trim(); }).filter(function(c){ return c.length > 12; });
+      chunks.sort(function(a, b){ return b.length - a.length; });
+      if (chunks.length) title = chunks[0].replace(/\.$/, "").trim();
+    }
+    var looksBook = !!isbn || /\b(press|publisher|publishing|university press|routledge|springer|wiley|penguin|isbn)\b/i.test(raw);
+    return { n: i + 1, raw: raw, doi: doi, arxiv: arxivM ? arxivM[1] : null, isbn: isbn, looksBook: looksBook, year: year, author: authorM ? authorM[1] : "", title: title, status: "pending", detail: "", source: "" };
+  });
+}
+/* ---------- live citation verification ----------
+   Each reference is checked against the public scholarly record:
+   Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books.
+   DOI and arXiv IDs resolve first (the fast path); everything else is
+   searched across the sources in parallel and the best title match
+   wins. Up to six references are checked at a time, and every verdict
+   names the source that produced it. All state lives in memory for
+   this session only — nothing is stored anywhere. */
+var CIT_NET = { reached: false };
+function fetchJson(url, timeoutMs){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 12000) : null;
+  return fetch(url, { headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r){
+      if (timer) clearTimeout(timer);
+      CIT_NET.reached = true;
+      if (!r.ok){ var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+      return r.json();
+    }).catch(function(e){ if (timer) clearTimeout(timer); if (e && e.status) CIT_NET.reached = true; throw e; });
+}
+function fetchText(url, timeoutMs){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 12000) : null;
+  return fetch(url, { signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r){
+      if (timer) clearTimeout(timer);
+      CIT_NET.reached = true;
+      if (!r.ok){ var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+      return r.text();
+    }).catch(function(e){ if (timer) clearTimeout(timer); if (e && e.status) CIT_NET.reached = true; throw e; });
+}
+function normTitle(t){
+  return String(t || "").toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function titleSim(a, b){
+  var na = normTitle(a), nb = normTitle(b);
+  if (!na || !nb) return 0;
+  if (na === nb) return 1;
+  if (na.length > 12 && nb.length > 12 && (na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0)) return 0.95;
+  var wa = {}, wb = {};
+  na.split(" ").forEach(function(x){ wa[x] = 1; });
+  nb.split(" ").forEach(function(x){ wb[x] = 1; });
+  var inter = 0, ka = Object.keys(wa), kb = Object.keys(wb);
+  ka.forEach(function(x){ if (wb[x]) inter++; });
+  return inter / Math.min(ka.length, kb.length);
+}
+function surnameOf(name){
+  var s = String(name || "").trim();
+  if (!s) return "";
+  if (s.indexOf(",") >= 0) return s.split(",")[0].trim().toLowerCase();
+  var parts = s.split(/\s+/);
+  return parts[parts.length - 1].toLowerCase();
+}
+function crossrefYear(m){
+  var dp = (m.issued && m.issued["date-parts"]) || (m.published && m.published["date-parts"]) || (m["published-print"] && m["published-print"]["date-parts"]) || (m["published-online"] && m["published-online"]["date-parts"]);
+  if (dp && dp[0] && dp[0][0]) return String(dp[0][0]);
+  return "";
+}
+function crossrefCand(m, source){
+  return {
+    title: (m.title && m.title[0]) || "",
+    year: crossrefYear(m),
+    authors: (m.author || []).map(function(a){ return a.family || a.name || ""; }).filter(Boolean),
+    source: source || "Crossref",
+    link: m.DOI ? "https://doi.org/" + m.DOI : (m.URL || "")
+  };
+}
+function crossrefWork(doi){
+  return fetchJson("https://api.crossref.org/works/" + encodeURIComponent(doi)).then(function(j){
+    return crossrefCand(j.message || {}, "Crossref");
+  });
+}
+function dataciteWork(doi){
+  return fetchJson("https://api.datacite.org/dois/" + encodeURIComponent(doi)).then(function(j){
+    var a = (j.data && j.data.attributes) || {};
+    return {
+      title: (a.titles && a.titles[0] && a.titles[0].title) || "",
+      year: a.published ? String(a.published) : "",
+      authors: (a.creators || []).map(function(c){ return c.familyName || c.name || ""; }).filter(Boolean),
+      source: "DataCite",
+      link: "https://doi.org/" + doi
+    };
+  });
+}
+function arxivEntryCand(e){
+  function txt(tag){ var n = e.getElementsByTagName(tag); return n.length ? n[0].textContent.trim().replace(/\s+/g, " ") : ""; }
+  var title = txt("title");
+  if (!title || /^error$/i.test(title)) return null;
+  var authors = [];
+  var an = e.getElementsByTagName("author");
+  for (var i = 0; i < an.length; i++){ var nm = an[i].getElementsByTagName("name"); if (nm.length) authors.push(nm[0].textContent.trim()); }
+  var idn = e.getElementsByTagName("id");
+  return { title: title, year: txt("published").slice(0, 4), authors: authors, source: "arXiv", link: idn.length ? idn[0].textContent.trim() : "" };
+}
+function arxivLookup(id){
+  return fetchText("https://export.arxiv.org/api/query?id_list=" + encodeURIComponent(id)).then(function(xml){
+    var doc = new DOMParser().parseFromString(xml, "text/xml");
+    var entries = doc.getElementsByTagName("entry");
+    if (!entries.length) return null;
+    var cand = arxivEntryCand(entries[0]);
+    if (cand && !cand.link) cand.link = "https://arxiv.org/abs/" + id;
+    return cand;
+  });
+}
+function arxivSearch(ref){
+  if (!ref.title) return Promise.resolve([]);
+  var url = "https://export.arxiv.org/api/query?search_query=" + encodeURIComponent('ti:"' + ref.title + '"') + "&max_results=3";
+  return fetchText(url).then(function(xml){
+    var doc = new DOMParser().parseFromString(xml, "text/xml");
+    var entries = doc.getElementsByTagName("entry"), out = [];
+    for (var i = 0; i < entries.length; i++){ var c = arxivEntryCand(entries[i]); if (c) out.push(c); }
+    return out;
+  }).catch(function(){ return []; });
+}
+function openLibraryIsbn(isbn){
+  return fetchJson("https://openlibrary.org/isbn/" + encodeURIComponent(isbn) + ".json").then(function(j){
+    return {
+      title: j.title || "",
+      year: (String(j.publish_date || "").match(/\d{4}/) || [""])[0],
+      authors: [],
+      source: "Open Library",
+      link: "https://openlibrary.org/isbn/" + isbn
+    };
+  });
+}
+function googleBooksCand(item){
+  var v = (item && item.volumeInfo) || {};
+  return {
+    title: v.title || "",
+    year: (String(v.publishedDate || "").match(/\d{4}/) || [""])[0],
+    authors: v.authors || [],
+    source: "Google Books",
+    link: v.infoLink || ""
+  };
+}
+function googleBooksIsbn(isbn){
+  return fetchJson("https://www.googleapis.com/books/v1/volumes?q=isbn:" + encodeURIComponent(isbn)).then(function(j){
+    if (!j.items || !j.items.length) return null;
+    return googleBooksCand(j.items[0]);
+  });
+}
+function crossrefSearch(ref){
+  var q = encodeURIComponent(((ref.title || "") + " " + (ref.author || "") + " " + (ref.year || "")).trim() || ref.raw.slice(0, 120));
+  return fetchJson("https://api.crossref.org/works?query.bibliographic=" + q + "&rows=3").then(function(j){
+    var items = (j.message && j.message.items) || [];
+    return items.map(function(m){ return crossrefCand(m, "Crossref"); });
+  }).catch(function(){ return []; });
+}
+function openAlexSearch(ref){
+  var q = encodeURIComponent(ref.title || ref.raw.slice(0, 120));
+  return fetchJson("https://api.openalex.org/works?search=" + q + "&per-page=3").then(function(j){
+    return (j.results || []).map(function(w){
+      return {
+        title: w.title || w.display_name || "",
+        year: w.publication_year ? String(w.publication_year) : "",
+        authors: (w.authorships || []).map(function(a){ return (a.author && a.author.display_name) || ""; }).filter(Boolean),
+        source: "OpenAlex",
+        link: w.doi || w.id || ""
+      };
+    });
+  }).catch(function(){ return []; });
+}
+function openLibrarySearch(ref){
+  var url = "https://openlibrary.org/search.json?limit=3&title=" + encodeURIComponent(ref.title || "") + (ref.author ? "&author=" + encodeURIComponent(ref.author) : "");
+  return fetchJson(url).then(function(j){
+    return (j.docs || []).map(function(d){
+      return {
+        title: d.title || "",
+        year: d.first_publish_year ? String(d.first_publish_year) : "",
+        authors: d.author_name || [],
+        source: "Open Library",
+        link: d.key ? "https://openlibrary.org" + d.key : ""
+      };
+    });
+  }).catch(function(){ return []; });
+}
+function googleBooksSearch(ref){
+  var q = ref.title ? 'intitle:"' + ref.title + '"' + (ref.author ? " inauthor:" + ref.author : "") : ref.raw.slice(0, 100);
+  return fetchJson("https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(q) + "&maxResults=3").then(function(j){
+    return (j.items || []).map(googleBooksCand);
+  }).catch(function(){ return []; });
+}
+function searchAllSources(ref){
+  var jobs = [crossrefSearch(ref), openAlexSearch(ref), arxivSearch(ref)];
+  if (ref.looksBook || ref.isbn || !ref.doi) jobs.push(openLibrarySearch(ref), googleBooksSearch(ref));
+  return Promise.all(jobs).then(function(groups){
+    var all = [];
+    groups.forEach(function(g){ (g || []).forEach(function(c){ all.push(c); }); });
+    var best = null, bestSim = 0;
+    all.forEach(function(c){
+      var s = ref.title ? titleSim(ref.title, c.title) : 0;
+      if (s > bestSim){ bestSim = s; best = c; }
+    });
+    if (best && bestSim >= 0.6) return best;
+    return null;
+  });
+}
+function orNull(p){ return p.then(function(v){ return v || null; }, function(){ return null; }); }
+function checkOneReference(ref){
+  if (ref.doi){
+    return orNull(crossrefWork(ref.doi)).then(function(c){
+      if (c) return { cand: c, viaId: true };
+      return orNull(dataciteWork(ref.doi));
+    }).then(function(c){
+      if (c && c.cand) return c;
+      if (c) return { cand: c, viaId: true };
+      return searchAllSources(ref).then(function(best){ return best ? { cand: best, viaId: false } : null; });
+    });
+  }
+  if (ref.arxiv){
+    return orNull(arxivLookup(ref.arxiv)).then(function(c){
+      if (c) return { cand: c, viaId: true };
+      return searchAllSources(ref).then(function(best){ return best ? { cand: best, viaId: false } : null; });
+    });
+  }
+  if (ref.isbn){
+    return orNull(openLibraryIsbn(ref.isbn)).then(function(c){
+      if (c) return { cand: c, viaId: true };
+      return orNull(googleBooksIsbn(ref.isbn));
+    }).then(function(c){
+      if (c && c.cand) return c;
+      if (c) return { cand: c, viaId: true };
+      return searchAllSources(ref).then(function(best){ return best ? { cand: best, viaId: false } : null; });
+    });
+  }
+  return searchAllSources(ref).then(function(best){ return best ? { cand: best, viaId: false } : null; });
+}
+function applyFound(ref, found){
+  if (!found || !found.cand){
+    if (!CIT_NET.reached){
+      ref.status = "warn";
+      ref.detail = "Could not be checked — the scholarly record could not be reached (a connection problem). This reference is unverified, not condemned; run the check again when you are back online.";
+      ref.source = "";
+    } else {
+      ref.status = "bad";
+      ref.detail = "Not found — no matching record turned up in Crossref, DataCite, OpenAlex, arXiv, Open Library or Google Books. The reference may be misspelled, incomplete, or invented.";
+      ref.source = "";
+    }
+    return ref;
+  }
+  var cand = found.cand;
+  ref.source = cand.source;
+  if (cand.link) ref.link = cand.link;
+  var sim = (ref.title && cand.title) ? titleSim(ref.title, cand.title) : 0;
+  var diffs = [];
+  if (ref.title && cand.title && sim < 0.6) diffs.push("the title on record reads \u201C" + cand.title + "\u201D");
+  if (ref.year && cand.year && Math.abs(parseInt(ref.year, 10) - parseInt(cand.year, 10)) > 1) diffs.push("the year on record is " + cand.year + ", not " + ref.year);
+  if (ref.author && cand.authors && cand.authors.length){
+    var want = ref.author.toLowerCase();
+    var has = cand.authors.some(function(a){ return surnameOf(a) === want; });
+    if (!has) diffs.push("the first author on record is " + cand.authors[0] + ", not " + ref.author);
+  }
+  if (!diffs.length){
+    ref.status = "ok";
+    ref.detail = "Verified via " + cand.source + " — the record \u201C" + (cand.title || ref.title || "this work") + "\u201D" + (cand.year ? " (" + cand.year + ")" : "") + " matches this entry.";
+  } else if (found.viaId || (ref.title && sim >= 0.6)){
+    ref.status = "warn";
+    ref.detail = "Found via " + cand.source + ", but " + diffs.join("; ") + ". Check this entry against the record before you trust it.";
+  } else {
+    ref.status = "bad";
+    ref.detail = "Not found — the closest record (via " + cand.source + ") does not match this entry: " + diffs.join("; ") + ".";
+  }
+  return ref;
+}
+function checkAllReferences(refs, onProgress){
+  CIT_NET.reached = false;
+  var cache = {}; /* in-memory only, for this run: identical references share one lookup */
+  var seen = {};
+  var done = 0;
+  var queue = refs.slice();
+  function keyOf(ref){
+    return ref.doi ? "doi:" + ref.doi.toLowerCase()
+      : ref.arxiv ? "arxiv:" + String(ref.arxiv).toLowerCase()
+      : ref.isbn ? "isbn:" + ref.isbn
+      : ref.title ? "t:" + normTitle(ref.title)
+      : "raw:" + ref.raw;
+  }
+  function next(){
+    if (!queue.length) return Promise.resolve();
+    var ref = queue.shift();
+    var key = keyOf(ref);
+    var job = cache[key];
+    if (!job){ job = checkOneReference(ref).catch(function(){ return null; }); cache[key] = job; }
+    return job.then(function(found){
+      applyFound(ref, found);
+      if (seen[key]){
+        ref.detail += " This is a duplicate of reference " + seen[key] + " — the same work is listed twice.";
+        if (ref.status === "ok") ref.status = "warn";
+      } else seen[key] = ref.n;
+      done++;
+      if (onProgress) onProgress(done, refs.length);
+    }).then(next);
+  }
+  var workers = [];
+  var n = Math.min(6, refs.length); /* six at a time */
+  for (var i = 0; i < n; i++) workers.push(next());
+  return Promise.all(workers).then(function(){ return refs; });
+}
+function crossCheck(body, refs){
+  var cited = {};
+  var re = /\(([A-Z][A-Za-zÀ-ÿ'’-]+)(?:\s*(?:&|and)\s*[A-Z][A-Za-zÀ-ÿ'’-]+)?(?:\s+et al\.)?,\s*(\d{4})\)/g, m;
+  while ((m = re.exec(body)) !== null) cited[m[1].toLowerCase() + "|" + m[2]] = m[1] + ", " + m[2];
+  var listed = {};
+  refs.forEach(function(r){ if (r.author && r.year) listed[r.author.toLowerCase() + "|" + r.year] = r.author + ", " + r.year; });
+  var missing = Object.keys(cited).filter(function(k){ return !listed[k]; }).map(function(k){ return cited[k]; });
+  var uncited = Object.keys(listed).filter(function(k){ return !cited[k]; }).map(function(k){ return listed[k]; });
+  return { missing: missing, uncited: uncited };
+}
+
+/* ---------- plagiarism / similarity ---------- */
+function wordTokens(text){
+  var out = [], re = /\S+/g, m;
+  while ((m = re.exec(text)) !== null){
+    out.push({ raw: m[0], norm: m[0].toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""), start: m.index, end: m.index + m[0].length });
+  }
+  return out;
+}
+function quoteSpans(text){
+  var spans = [], open = -1, openCh = "";
+  for (var i = 0; i < text.length; i++){
+    var c = text[i];
+    if (c === '"' || c === "“" || c === "”"){
+      if (open < 0){ open = i; openCh = c; }
+      else if (c === '"' || c === "”" || openCh === "“"){ spans.push([open, i]); open = -1; }
+    }
+  }
+  return spans;
+}
+function paragraphAt(text, offset){
+  var before = text.slice(0, offset);
+  var parts = before.split(/\n\s*\n/);
+  return parts.length;
+}
+function similarity(msText, cmpText){
+  var A = wordTokens(msText), B = wordTokens(cmpText);
+  var N = 5;
+  if (A.length < N || B.length < N) return { pct: 0, passages: [], tooShort: true, total: A.length };
+  var bIndex = {};
+  for (var j = 0; j + N <= B.length; j++){
+    var keyB = B.slice(j, j + N).map(function(t){ return t.norm; }).join(" ");
+    if (!(keyB in bIndex)) bIndex[keyB] = j;
+  }
+  var covered = new Array(A.length).fill(false), matchStart = {};
+  for (var i = 0; i + N <= A.length; i++){
+    var key = A.slice(i, i + N).map(function(t){ return t.norm; }).join(" ");
+    if (key in bIndex){
+      matchStart[i] = bIndex[key];
+      for (var k = i; k < i + N; k++) covered[k] = true;
+    }
+  }
+  var coveredCount = covered.filter(Boolean).length;
+  var pct = Math.round((coveredCount / A.length) * 1000) / 10;
+  var spansQ = quoteSpans(msText);
+  var passages = [], run = null;
+  for (var x = 0; x <= A.length; x++){
+    if (x < A.length && covered[x]){ if (!run) run = { s: x, e: x }; else run.e = x; }
+    else if (run){
+      if (run.e - run.s + 1 >= N){
+        var startOff = A[run.s].start, endOff = A[run.e].end;
+        var quoted = spansQ.some(function(sp){ return startOff > sp[0] && startOff < sp[1]; });
+        var bStart = matchStart[run.s];
+        var cmpSlice = (typeof bStart === "number") ? cmpText.slice(B[bStart].start, B[Math.min(bStart + (run.e - run.s), B.length - 1)].end) : "";
+        passages.push({
+          text: msText.slice(startOff, endOff), cmp: cmpSlice, quoted: quoted,
+          para: paragraphAt(msText, startOff), words: run.e - run.s + 1
+        });
+      }
+      run = null;
+    }
+  }
+  passages.sort(function(a, b){ return b.words - a.words; });
+  return { pct: pct, passages: passages, tooShort: false, total: A.length };
+}
+
+/* ---------- humanizer suggestions ---------- */
+function capFirst(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function replaceWordCI(sentence, word, repl){
+  var re = new RegExp("\\b" + escRe(word) + "\\b", "i");
+  return sentence.replace(re, function(m){
+    if (!repl) return m;
+    return /^[A-Z]/.test(m) ? capFirst(repl) : repl;
+  });
+}
+function buildSuggestions(prose){
+  var sugg = [], usedSent = {};
+  function push(kind, title, before, after){
+    if (before === after) return;
+    sugg.push({ id: sugg.length, kind: kind, title: title, before: before, after: after, state: "open" });
+  }
+  /* 1. throat-clearing / filler phrases */
+  prose.hits.filter(function(h){ return h.kind !== "AI-ism word"; }).forEach(function(h){
+    if (sugg.length >= 14) return;
+    var s = prose.sentences[h.sentIdx].text;
+    if (usedSent["p" + h.sentIdx + h.phrase]) return;
+    usedSent["p" + h.sentIdx + h.phrase] = 1;
+    var after;
+    if (!h.repl){
+      var idx = s.toLowerCase().indexOf(h.phrase);
+      after = (s.slice(0, idx) + s.slice(idx + h.phrase.length)).replace(/^[\s,]+/, "").replace(/\s+([,.!?;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+      after = capFirst(after);
+    } else {
+      after = s.replace(new RegExp(escRe(h.phrase), "i"), function(m){ return /^[A-Z]/.test(m) ? capFirst(h.repl) : h.repl; });
+    }
+    push("Cut the filler", "“" + h.match + "” says nothing — " + (h.repl ? "say it plainly." : "the sentence stands without it."), s, after);
+  });
+  /* 2. formulaic openers not already covered */
+  prose.openerHits.forEach(function(h){
+    if (sugg.length >= 14) return;
+    var s = prose.sentences[h.sentIdx].text;
+    if (prose.hits.some(function(x){ return x.sentIdx === h.sentIdx; })) return;
+    var after = s.replace(new RegExp("^([\"'“”‘’\\s]*)" + escRe(h.opener) + ",?\\s*", "i"), "$1").trim();
+    after = capFirst(after);
+    push("Formulaic opener", "Sentences that open with “" + h.opener + "” are a pattern detectors count. Start with the point instead.", s, after);
+  });
+  /* 3. AI-ism words */
+  prose.hits.filter(function(h){ return h.kind === "AI-ism word"; }).forEach(function(h){
+    if (sugg.length >= 14) return;
+    var s = prose.sentences[h.sentIdx].text;
+    if (usedSent["w" + h.sentIdx + h.word]) return;
+    usedSent["w" + h.sentIdx + h.word] = 1;
+    push("Plain word swap", "“" + h.match + "” is on every detector's filler list. “" + capFirst(h.repl) + "” says the same thing plainly.", s, replaceWordCI(s, h.word, h.repl));
+  });
+  /* 4. doubled hedges */
+  prose.hedgeHits.forEach(function(h){
+    if (sugg.length >= 14) return;
+    var s = prose.sentences[h.sentIdx].text;
+    if (sugg.some(function(x){ return x.before === s; })) return;
+    var after = s;
+    var first = h.hedges[0];
+    after = after.replace(new RegExp("\\b" + escRe(first) + "\\b\\s*", "i"), "").replace(/\s{2,}/g, " ").trim();
+    after = capFirst(after);
+    push("One hedge is enough", "Two hedges in one sentence (“" + h.hedges.join("”, “") + "”) reads as fence-sitting. Keep the claim, drop one hedge.", s, after);
+  });
+  /* 5. rhythm: uniform runs */
+  var S = prose.sentences;
+  for (var i = 0; i + 2 < S.length && sugg.length < 14; i++){
+    var a = S[i].len, b = S[i + 1].len, c = S[i + 2].len;
+    if (a >= 8 && Math.abs(a - b) <= 3 && Math.abs(b - c) <= 3){
+      var target = [S[i], S[i + 1], S[i + 2]].sort(function(p, q){ return q.len - p.len; })[0];
+      if (sugg.some(function(x){ return x.before === target.text; })) continue;
+      var t = target.text, after = null;
+      var cut = t.search(/,\s+(and|but|which|while)\s+/i);
+      if (cut > 12){
+        var head = t.slice(0, cut).replace(/,$/, "") + ".";
+        var tail = t.slice(cut).replace(/^,\s+(and|but)\s+/i, "").replace(/^,\s+which\s+/i, "It ").replace(/^,\s+while\s+/i, "Meanwhile, ");
+        after = head + " " + capFirst(tail.trim());
+      } else if (t.length > 90){
+        var mid = t.lastIndexOf(", ", Math.floor(t.length * 0.6));
+        if (mid > 30) after = t.slice(0, mid) + ". " + capFirst(t.slice(mid + 2));
+      }
+      if (after) push("Vary the rhythm", "Three sentences in a row run about " + a + "–" + c + " words each — that steady beat is what 'low burstiness' means. Splitting the longest one breaks the pattern.", t, after);
+      i += 2;
+    }
+  }
+  return sugg;
+}
+
+
+/* ---------- grammar check state ---------- */
+var GRAMMAR = { status: "idle", matches: [], language: "en-GB", forText: "", error: "", applied: {} };
+function langName(code){ return { "en-GB": "British English", "en-US": "American English", "en-CA": "Canadian English", "en-AU": "Australian English" }[code] || code; }
+/* ---------- full grammar check (LanguageTool) ----------
+   The Check grammar button sends the text to LanguageTool's public
+   service — the same engine as the Verity toolkit — and renders its
+   findings here: the sentence, what is wrong in plain words, and the
+   suggested correction, tap to apply. The chosen English variant
+   (en-GB by default, with en-US / en-CA / en-AU respected) is passed
+   through so spelling and usage are judged against the right
+   standard. Findings live in memory for the session only. */
+function getSentenceSpans(text){
+  var spans = [], re = /[^.!?]+(?:[.!?]+["'”’)]*)?\s*/g, m;
+  while ((m = re.exec(text)) !== null){
+    if (!m[0].length){ re.lastIndex++; continue; }
+    spans.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+    if (re.lastIndex >= text.length) break;
+  }
+  if (!spans.length && text.trim()) spans.push({ start: 0, end: text.length, text: text });
+  return spans;
+}
+function ltCheckChunk(text, language, offsetBase){
+  var params = new URLSearchParams();
+  params.set("text", text);
+  params.set("language", language);
+  params.set("enabledOnly", "false");
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
+  return fetch("https://api.languagetool.org/v2/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+    body: params.toString(),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error("LanguageTool answered HTTP " + r.status);
+    return r.json();
+  }).then(function(j){
+    return (j.matches || []).map(function(m){
+      var ctx = m.context || { text: "", offset: 0, length: m.length || 0 };
+      return {
+        message: m.message || "",
+        shortMessage: m.shortMessage || "",
+        rule: (m.rule && m.rule.id) || "",
+        category: (m.rule && m.rule.category && (m.rule.category.name || m.rule.category.id)) || "",
+        sentence: (m.sentence || "").trim().slice(0, 320),
+        offset: offsetBase + (m.offset || 0),
+        length: m.length || 0,
+        wrong: text.substr(m.offset || 0, m.length || 0),
+        contextText: ctx.text || "",
+        contextOffset: ctx.offset || 0,
+        replacements: (m.replacements || []).map(function(r){ return r.value; }).filter(function(v){ return typeof v === "string"; }).slice(0, 6)
+      };
+    });
+  }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+}
+function runGrammarCheck(fullText, language){
+  /* LanguageTool reads chapter-sized texts best: split long texts at
+     sentence boundaries into ~15,000-character chunks, check each in
+     turn, and merge the findings with their true offsets. */
+  var chunks = [];
+  if (fullText.length <= 15000){
+    chunks.push({ text: fullText, base: 0 });
+  } else {
+    var spans = getSentenceSpans(fullText);
+    var cur = "", curBase = 0;
+    spans.forEach(function(sp){
+      if (cur && cur.length + sp.text.length > 15000){ chunks.push({ text: cur, base: curBase }); cur = ""; }
+      if (!cur) curBase = sp.start;
+      cur += sp.text;
+    });
+    if (cur) chunks.push({ text: cur, base: curBase });
+    if (!chunks.length) chunks.push({ text: fullText, base: 0 });
+  }
+  var chain = Promise.resolve([]);
+  chunks.forEach(function(ch){
+    chain = chain.then(function(acc){
+      return ltCheckChunk(ch.text, language, ch.base).then(function(ms){ return acc.concat(ms); });
+    });
+  });
+  return chain.then(function(all){
+    all.sort(function(a, b){ return a.offset - b.offset; });
+    return all.slice(0, 200);
+  });
+}
+function correctedSnippet(m, repl){
+  if (!m.contextText) return repl;
+  var before = m.contextText.slice(0, m.contextOffset), bad = m.contextText.substr(m.contextOffset, m.length), after = m.contextText.slice(m.contextOffset + m.length);
+  return { before: before, bad: bad, fix: repl, after: after };
+}
+function renderGrammar(){
+  var body = $("gramBody"); if (!body) return;
+  var gg = $("glanceGram");
+  if (GRAMMAR.status === "idle"){
+    scoreHead("gramNum", "gramLbl", "—", "Not run", "");
+    $("gramDesc").textContent = "Full grammar, spelling and punctuation — checked by LanguageTool, the same engine as the toolkit. Press Check grammar to run it.";
+    body.innerHTML = '<p class="empty">Not run yet. Press <strong>Check grammar</strong> above — every finding will show the sentence, what is wrong in plain words, and the suggested correction.</p>';
+    if (gg) gg.textContent = "";
+    return;
+  }
+  if (GRAMMAR.status === "checking"){
+    scoreHead("gramNum", "gramLbl", "…", "Checking", "warn");
+    $("gramDesc").textContent = "Sending your text to LanguageTool (" + langName(GRAMMAR.language) + ")…";
+    body.innerHTML = '<p class="spinner">Checking grammar with LanguageTool (' + esc(langName(GRAMMAR.language)) + ') …</p>';
+    if (gg) gg.textContent = "Grammar: checking with LanguageTool…";
+    return;
+  }
+  if (GRAMMAR.status === "error"){
+    scoreHead("gramNum", "gramLbl", "—", "Could not check", "warn");
+    $("gramDesc").textContent = "The grammar check could not reach LanguageTool — your grammar stays unchecked, not condemned.";
+    body.innerHTML = '<p class="note"><strong>The grammar check did not run.</strong> ' + esc(GRAMMAR.error || "Check your connection and press Check grammar again.") + '</p>';
+    if (gg) gg.textContent = "Grammar: could not be checked — press Check grammar to try again.";
+    return;
+  }
+  var n = GRAMMAR.matches.length;
+  var words = R && R.prose ? R.prose.totalWords : wordsOf($("manuscript").value).length;
+  var cls = n === 0 ? "good" : (words && n / (words / 1000) < 8 ? "warn" : "bad");
+  if (n === 0) cls = "good";
+  scoreHead("gramNum", "gramLbl", n + "", n === 0 ? "Clean" : (n === 1 ? "1 finding" : n + " findings"), cls);
+  $("gramDesc").textContent = n === 0 ? "LanguageTool found nothing to correct in " + langName(GRAMMAR.language) + ". Clean grammar."
+    : n + (n === 1 ? " finding" : " findings") + " from LanguageTool (" + langName(GRAMMAR.language) + ") — each one below shows the sentence, what is wrong, and the suggested correction.";
+  if (gg) gg.textContent = "Grammar (" + langName(GRAMMAR.language) + "): " + (n === 0 ? "no findings — clean." : n + (n === 1 ? " finding" : " findings") + " — see the Grammar Check card for each sentence and its suggested correction.");
+  var html = '<p class="note"><strong>How to read this:</strong> each finding shows <strong>the sentence</strong>, <strong>what is wrong</strong> in plain words, and <strong>the suggested correction</strong>. Tap a correction to apply it to your edited text below — nothing changes unless you tap.</p>';
+  if (!n) html += '<p class="empty">Nothing flagged. No grammar, spelling or punctuation corrections suggested for this text.</p>';
+  GRAMMAR.matches.slice(0, 60).forEach(function(m, idx){
+    var applied = GRAMMAR.applied[idx];
+    html += '<div class="ev"><p class="gram-what"><strong>What\u2019s wrong:</strong> ' + esc(m.shortMessage ? m.shortMessage + " — " : "") + esc(m.message) + (m.category ? ' <span class="chip idle">' + esc(m.category) + '</span>' : "") + '</p>';
+    if (m.sentence) html += '<div class="gram-sentence">' + esc(m.sentence) + '</div>';
+    if (m.replacements.length){
+      var sn = correctedSnippet(m, m.replacements[0]);
+      if (sn && typeof sn === "object") html += '<p class="gram-corr">Suggested correction: \u2026' + esc(sn.before) + ' <span class="gram-wrong">' + esc(sn.bad || m.wrong) + '</span> \u2192 <span class="gram-fix">' + esc(sn.fix) + '</span>' + esc(sn.after) + '\u2026</p>';
+      else html += '<p class="gram-corr">Suggested correction: <span class="gram-fix">' + esc(m.replacements[0]) + '</span></p>';
+      html += '<div class="repl-row">' + m.replacements.map(function(r, ri){
+        return '<button type="button" data-gram="' + idx + '" data-repl="' + ri + '"' + (applied === ri ? ' class="applied"' : "") + '>' + (applied === ri ? "\u2713 Applied: " : "Use: ") + esc(r) + '</button>';
+      }).join("") + '</div>';
+      if (applied !== undefined) html += '<p class="state good" style="font-weight:700;font-size:14px;margin-top:8px;">Applied to your edited text below.</p>';
+    } else {
+      html += '<p class="gram-corr">No automatic correction suggested — this one needs your judgment.</p>';
+    }
+    html += '</div>';
+  });
+  if (n > 60) html += '<p class="empty">Showing the first 60 of ' + n + ' findings. Fix those, then press Check grammar again for the rest.</p>';
+  body.innerHTML = html;
+  body.querySelectorAll("button[data-gram]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = parseInt(btn.getAttribute("data-gram"), 10), ri = parseInt(btn.getAttribute("data-repl"), 10);
+      applyGrammarFix(idx, ri);
+    });
+  });
+}
+function applyGrammarFix(idx, ri){
+  var m = GRAMMAR.matches[idx]; if (!m) return;
+  var repl = m.replacements[ri]; if (repl === undefined) return;
+  var wtEl = $("workingText");
+  var target = (wtEl && wtEl.value && $("results").classList.contains("on")) ? wtEl : $("manuscript");
+  var text = target.value;
+  var pos = -1;
+  if (GRAMMAR.forText === text && m.offset >= 0 && text.substr(m.offset, m.length) === m.wrong) pos = m.offset;
+  if (pos < 0 && m.sentence){ var si = text.indexOf(m.sentence); if (si >= 0){ var wi = text.indexOf(m.wrong, si); if (wi >= 0 && wi < si + m.sentence.length) pos = wi; } }
+  if (pos < 0 && m.wrong) pos = text.indexOf(m.wrong);
+  if (pos < 0) return;
+  target.value = text.slice(0, pos) + repl + text.slice(pos + m.length);
+  if (target === wtEl && $("manuscript").value === GRAMMAR.forText){ /* keep snapshot honest for later offsets */ }
+  GRAMMAR.applied[idx] = ri;
+  renderGrammar();
+}
+function startGrammar(scrollTo){
+  var text = $("manuscript").value;
+  if (!text.trim()){ $("manuscript").focus(); $("msCounts").textContent = "Paste some writing first — the box above is empty."; return Promise.resolve(); }
+  if (!R || R.sourceText !== text) runCheck();
+  var language = $("langSelect") ? $("langSelect").value : "en-GB";
+  var card = $("cardGrammar");
+  if (card && !card.classList.contains("open")){ card.classList.add("open"); var h = card.querySelector(".card-head"); if (h) h.setAttribute("aria-expanded", "true"); }
+  if (scrollTo && card) card.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  if (GRAMMAR.status === "checking") return Promise.resolve();
+  if (GRAMMAR.forText === text && GRAMMAR.language === language && GRAMMAR.status === "done") { renderGrammar(); return Promise.resolve(); }
+  GRAMMAR = { status: "checking", matches: [], language: language, forText: text, error: "", applied: {} };
+  renderGrammar();
+  var btn = $("grammarBtn"); if (btn){ btn.disabled = true; btn.textContent = "Checking grammar…"; }
+  return runGrammarCheck(text, language).then(function(matches){
+    GRAMMAR.matches = matches;
+    GRAMMAR.status = "done";
+    renderGrammar();
+  }).catch(function(e){
+    GRAMMAR.status = "error"; GRAMMAR.error = "LanguageTool could not be reached (" + (e && e.message ? e.message : "network error") + "). Check your connection and press Check grammar again — nothing was marked wrong; the check simply did not happen.";
+    renderGrammar();
+  }).then(function(){
+    if (btn){ btn.disabled = false; btn.textContent = "Check grammar"; }
+  });
+}
+
+/* ---------- state + rendering ---------- */
+var R = null; /* last report */
+function scoreHead(numEl, lblEl, num, lbl, cls){
+  var n = $(numEl), l = $(lblEl);
+  n.textContent = num; n.className = "num " + cls;
+  l.textContent = lbl; l.className = "lbl " + cls;
+}
+function signalRow(name, why, score, valText, hitsHtml){
+  return '<div class="signal"><div class="row"><span class="name">' + esc(name) + '</span><span class="val">' + esc(valText) + '</span></div>' +
+    '<p class="why">' + esc(why) + '</p><div class="bar"><i class="' + band(score) + '" style="width:' + clamp(score, 2, 100) + '%"></i></div>' +
+    (hitsHtml || "") + '</div>';
+}
+function sentenceQuote(prose, idx){ return "“" + esc(prose.sentences[idx].text.slice(0, 110)) + (prose.sentences[idx].text.length > 110 ? "…" : "") + "”"; }
+
+function renderDetector(p){
+  var b = band(p.overall);
+  scoreHead("detNum", "detLbl", p.overall + "", bandWord(p.overall) + " signals", b);
+  $("detDesc").textContent = p.overall < 25 ? "Few of the patterns detectors look for. The evidence is below."
+    : p.overall < 55 ? "Some detector patterns are present. The evidence below shows exactly where."
+    : "Several detector patterns show up often. The evidence below shows exactly where — the Humanizer can help you fix them.";
+  var html = '<p class="note"><strong>Read this honestly:</strong> detectors give probabilities, not proof. They flag formal, careful writing too — including work by non-native English speakers. This report shows <strong>signals and their locations</strong>, never a verdict on who wrote your text.</p>';
+  html += signalRow("Sentence burstiness", "Do your sentences vary in length? A steady, same-length beat is the strongest statistical tell.", p.burstScore,
+    "variation " + p.cv.toFixed(2), "");
+  var aiHits = p.hits.slice(0, 10).map(function(h){
+    return '<li><b>' + esc(h.match) + '</b> — ' + esc(h.kind.toLowerCase()) + ' · <span class="q">' + sentenceQuote(p, h.sentIdx) + '</span></li>';
+  }).join("");
+  html += signalRow("AI-ism density", "Words and phrases detectors keep on filler lists — delve, tapestry, pivotal, throat-clearing openers and kin.", p.aiismScore,
+    p.hits.length + " found · " + p.density.toFixed(1) + " per 1,000 words",
+    p.hits.length ? '<ul class="hits">' + aiHits + '</ul>' : "");
+  var opHits = p.openerHits.slice(0, 6).map(function(h){
+    return '<li><b>' + esc(h.opener) + '</b> opens a sentence · <span class="q">' + sentenceQuote(p, h.sentIdx) + '</span></li>';
+  }).join("");
+  html += signalRow("Formulaic openers", "How many sentences start with a stock transition — Furthermore, Moreover, In conclusion…", p.openerScore,
+    p.openerHits.length + " of " + p.sentences.length + " sentences", p.openerHits.length ? '<ul class="hits">' + opHits + '</ul>' : "");
+  var hgHits = p.hedgeHits.slice(0, 6).map(function(h){
+    return '<li><b>' + esc(h.hedges.join(" + ")) + '</b> in one sentence · <span class="q">' + sentenceQuote(p, h.sentIdx) + '</span></li>';
+  }).join("");
+  html += signalRow("Doubled hedges", "Two or more hedges (may, might, perhaps…) in a single sentence reads as fence-sitting.", p.hedgeScore,
+    p.hedgeHits.length + " sentences", p.hedgeHits.length ? '<ul class="hits">' + hgHits + '</ul>' : "");
+  var tw = p.topWords.map(function(x){ return '<li><b>' + esc(x.w) + '</b> × ' + x.n + '</li>'; }).join("");
+  html += signalRow("Vocabulary repetition", "How much your word choice repeats. Fresh vocabulary is a human habit; loops are a machine habit.", p.repScore,
+    "variety " + Math.round(p.ttr * 100) + "%", p.topWords.length ? '<ul class="hits">' + tw + '</ul>' : "");
+  html += signalRow("Even structure", "Paragraphs all the same size look machine-planned — the neat intro, three even points, tidy summary pattern. Human writing mixes short and long paragraphs.", p.structScore,
+    p.paraCount >= 3 ? p.paraCount + " paragraphs" : "needs 3+ paragraphs", "");
+  $("detBody").innerHTML = html;
+}
+
+/* ---------- the simple report: two scores in plain words ---------- */
+function lookRow(cls, what, detail){
+  return '<div class="look"><span class="dot ' + cls + '"></span><span><span class="what">' + esc(what) + '</span><span class="detail">' + esc(detail) + '</span></span></div>';
+}
+function renderGlance(p, sim, hasCmp){
+  var aiCls = band(p.overall);
+  $("glAiNum").innerHTML = p.overall + '<small> / 100</small>';
+  $("glAiNum").className = "big " + aiCls;
+  var aiV = $("glAiVerdict"), aiE = $("glAiExplain");
+  aiV.className = "verdict " + aiCls;
+  if (p.overall < 25){ aiV.textContent = "Reads naturally"; aiE.textContent = "Few of the patterns AI detectors hunt for showed up in this writing."; }
+  else if (p.overall < 55){ aiV.textContent = "Some AI-style patterns"; aiE.textContent = "A few patterns detectors count are present. The Humanizer below can smooth them out, one fix at a time."; }
+  else { aiV.textContent = "Strong AI-style patterns"; aiE.textContent = "Several patterns detectors count show up often. Work through the Humanizer fixes below, then check again."; }
+
+  var plaV = $("glPlaVerdict"), plaE = $("glPlaExplain"), plaN = $("glPlaNum");
+  if (!hasCmp){
+    plaN.textContent = "—"; plaN.className = "big";
+    plaV.textContent = "Not checked"; plaV.className = "verdict";
+    plaE.textContent = "Add a comparison text above the Check button, then check again — the score measures overlap with that text only.";
+  } else if (!sim || sim.tooShort){
+    plaN.textContent = "—"; plaN.className = "big";
+    plaV.textContent = "Too short to compare"; plaV.className = "verdict warn";
+    plaE.textContent = "Both texts need at least a few sentences for a meaningful overlap check.";
+  } else {
+    var pCls = sim.pct < 2 ? "good" : (sim.pct < 12 ? "warn" : "bad");
+    plaN.innerHTML = sim.pct + '<small>%</small>'; plaN.className = "big " + pCls;
+    plaV.className = "verdict " + pCls;
+    if (sim.pct < 2){ plaV.textContent = "Essentially original"; plaE.textContent = "Almost none of your words match the comparison text in the same order."; }
+    else if (sim.pct < 12){ plaV.textContent = "Some overlap"; plaE.textContent = "Some passages match the comparison text. They are listed in the Plagiarism card below — quoted matches are fine."; }
+    else { plaV.textContent = "Heavy overlap"; plaE.textContent = "A large share of your words match the comparison text word for word. Review the passages in the Plagiarism card below."; }
+  }
+
+  var bottom = p.overall < 25 ? "your writing reads naturally" : p.overall < 55 ? "your writing has a few AI-style habits worth smoothing" : "your writing shows strong AI-style patterns worth fixing";
+  var plagPart = !hasCmp ? " Plagiarism wasn't checked — no comparison text was given."
+    : (sim && !sim.tooShort) ? (sim.pct < 2 ? " and it barely overlaps the comparison text." : sim.pct < 12 ? " and some of it overlaps the comparison text." : " and a large share overlaps the comparison text.") : "";
+  $("glanceSummary").innerHTML = "<strong>Bottom line:</strong> " + esc(bottom) + esc(plagPart);
+
+  var looks = "";
+  looks += lookRow(band(p.aiismScore), "Predictable filler words", p.hits.length ? p.hits.length + " found (" + p.density.toFixed(1) + " per 1,000 words) — words like delve, pivotal and tapestry that AI reaches for and detectors count." : "None found — no delve, tapestry, pivotal or throat-clearing openers in this text.");
+  looks += lookRow(band(p.burstScore), "Same-length sentences (low burstiness)", p.sentences.length >= 4 ? "Your sentence-length variation is " + p.cv.toFixed(2) + ". Humans mix short punches with long sentences; a steady beat is the classic AI tell." : "Too few sentences to judge the rhythm.");
+  looks += lookRow(band(p.openerScore), "Stock transitions", p.openerHits.length ? p.openerHits.length + " sentence(s) open with Furthermore / Moreover / In conclusion-style transitions." : "No sentences open with a stock transition like Furthermore or In conclusion.");
+  looks += lookRow(band(p.hedgeScore), "Fence-sitting hedges", p.hedgeHits.length ? p.hedgeHits.length + " sentence(s) stack two or more hedges (may, might, perhaps…) instead of taking a position." : "No sentence stacks hedges — claims are stated plainly.");
+  looks += lookRow(band(p.repScore), "Repeated vocabulary", "Your word variety is " + Math.round(p.ttr * 100) + "%. Fresh word choices read human; the same words looping reads machine-made.");
+  looks += lookRow(p.paraCount >= 3 ? band(p.structScore) : "", "Too-neat structure", p.paraCount >= 3 ? p.paraCount + " paragraphs, size variation " + p.paraCv.toFixed(2) + ". Evenly sized paragraphs look planned by a template." : "Fewer than three paragraphs, so structure can't be judged here.");
+  $("glanceLooks").innerHTML = looks;
+}
+
+function renderStyle(p, mech){
+  var per1k = p.totalWords ? mech.total / (p.totalWords / 1000) : 0;
+  var score = mech.total === 0 ? 0 : clamp(Math.round(per1k * 6), 4, 100);
+  var cls = mech.total === 0 ? "good" : band(score);
+  scoreHead("styNum", "styLbl", mech.total + "", mech.total === 0 ? "Clean" : (mech.total === 1 ? "1 slip" : mech.total + " slips"), cls);
+  $("styDesc").textContent = mech.total === 0 ? "No mechanical slips found. Sentence lengths and rhythm are in the evidence."
+    : "Found " + mech.total + " small mechanical slip" + (mech.total === 1 ? "" : "s") + " — listed below with examples.";
+  var html = '<p class="note">Plain rule checks run on this device — repeated words, spacing, capitalisation, sentence length. For grammar, spelling and punctuation, see the <strong>Grammar Check</strong> card above (checked by LanguageTool).</p>';
+  if (!mech.issues.length) html += '<p class="empty">Nothing flagged. No repeated words, no spacing slips, no lowercase sentence starts, no sentences over 45 words.</p>';
+  mech.issues.forEach(function(i){
+    html += '<div class="signal"><div class="row"><span class="name">' + esc(i.name) + '</span><span class="val">× ' + i.n + '</span></div><p class="why">' + esc(i.why) + '</p>' +
+      (i.examples.length ? '<ul class="hits">' + i.examples.map(function(e){ return '<li><span class="q">' + esc(e) + '</span></li>'; }).join("") + '</ul>' : "") + '</div>';
+  });
+  var lens = p.sentences.map(function(o){ return o.len; });
+  html += '<div class="signal"><div class="row"><span class="name">Your sentences</span><span class="val">' + p.sentences.length + ' sentences · ' + p.totalWords + ' words</span></div>' +
+    '<p class="why">Average length ' + (lens.length ? mean(lens).toFixed(1) : "0") + ' words; shortest ' + (lens.length ? Math.min.apply(null, lens) : 0) + ', longest ' + (lens.length ? Math.max.apply(null, lens) : 0) + '. A wide spread is the natural human rhythm.</p></div>';
+  $("styBody").innerHTML = html;
+}
+
+function renderPlagiarism(sim, hasCmp){
+  if (!hasCmp){
+    scoreHead("plaNum", "plaLbl", "—", "Needs a text", "");
+    $("plaDesc").textContent = "Add a comparison text above your Check button, then run the check again.";
+    $("plaBody").innerHTML = '<p class="note">This check compares your writing against <strong>one text you provide</strong> — a source, an earlier draft, anything. Verity has no hidden database: the score covers only the texts you give it, and it shows every matching passage so you can judge for yourself.</p><p class="empty">No comparison text was provided, so no overlap was measured.</p>';
+    return;
+  }
+  if (sim.tooShort){
+    scoreHead("plaNum", "plaLbl", "—", "Too short", "warn");
+    $("plaDesc").textContent = "One of the texts is under five words — too short to compare.";
+    $("plaBody").innerHTML = '<p class="empty">Both texts need at least a few sentences for a meaningful overlap check.</p>';
+    return;
+  }
+  var cls = sim.pct < 2 ? "good" : (sim.pct < 12 ? "warn" : "bad");
+  scoreHead("plaNum", "plaLbl", sim.pct + "%", sim.pct < 2 ? "Little overlap" : (sim.pct < 12 ? "Some overlap" : "Heavy overlap"), cls);
+  $("plaDesc").textContent = sim.pct < 2 ? "Almost none of your text matches the comparison text word for word."
+    : "About " + sim.pct + "% of your words appear in the comparison text in the same order. Passages are listed below — quoted matches are marked.";
+  var html = '<p class="note">This score covers <strong>only the comparison text you provided</strong> — Verity has no proprietary corpus like Turnitin\'s. Overlap is not automatically plagiarism: quoted, cited material is legitimate, and it is marked as quoted below.</p>';
+  if (!sim.passages.length) html += '<p class="empty">No matching passages of five or more words were found.</p>';
+  sim.passages.slice(0, 8).forEach(function(ps){
+    html += '<div class="ev"><div class="pair"><div class="side"><span class="who">Your text</span>' + esc(ps.text) + '</div>' +
+      '<div class="side"><span class="who">Comparison text</span>' + esc(ps.cmp || "—") + '</div></div>' +
+      '<p class="meta">Paragraph ' + ps.para + ' · ' + ps.words + ' matching words · ' +
+      (ps.quoted ? '<span class="chip good">Inside quotation marks</span>' : '<span class="chip warn">Not in quotation marks</span>') + '</p></div>';
+  });
+  if (sim.passages.length > 8) html += '<p class="meta" style="color:var(--ink-soft);font-size:13px;">Showing the 8 longest of ' + sim.passages.length + ' matching passages.</p>';
+  $("plaBody").innerHTML = html;
+}
+
+function renderCitations(refs, cross){
+  var body = $("citBody");
+  var gc = $("glanceCit");
+  var pending = refs.filter(function(r){ return r.status === "pending"; }).length;
+  if (gc){
+    if (!refs.length) gc.textContent = "Citations: no reference list was found in this text.";
+    else if (pending) gc.textContent = "Citations: checking " + refs.length + " reference" + (refs.length === 1 ? "" : "s") + " against the scholarly record…";
+    else {
+      var gv = refs.filter(function(r){ return r.status === "ok"; }).length;
+      var gb = refs.filter(function(r){ return r.status === "bad"; }).length;
+      var gw = refs.filter(function(r){ return r.status === "warn"; }).length;
+      gc.textContent = "Citations: " + gv + " of " + refs.length + " verified" + (gb ? " · " + gb + " not found — check those first" : "") + (gw ? " · " + gw + " with details that differ" : "") + ". Details in the Citations card below.";
+    }
+  }
+  if (!refs.length){
+    scoreHead("citNum", "citLbl", "—", "None found", "warn");
+    $("citDesc").textContent = "No reference list was found in your text. Add one at the end, under a \u201CReferences\u201D heading.";
+    body.innerHTML = '<p class="empty">Verity looks for a reference list (a \u201CReferences\u201D heading, or entries with a year in brackets or a DOI). None was found in this text, so there was nothing to check.</p>';
+    return;
+  }
+  if (pending){
+    scoreHead("citNum", "citLbl", "…", "Checking", "warn");
+    $("citDesc").textContent = "Checking each reference against Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books — six at a time. Verdicts appear below as they land.";
+  } else {
+    var ok = refs.filter(function(r){ return r.status === "ok"; }).length;
+    var bad = refs.filter(function(r){ return r.status === "bad"; }).length;
+    var warnN = refs.filter(function(r){ return r.status === "warn"; }).length;
+    var cls = bad ? "bad" : (warnN ? "warn" : "good");
+    scoreHead("citNum", "citLbl", ok + "/" + refs.length, bad ? bad + " not found" : (warnN ? warnN + " to review" : "All verified"), cls);
+    $("citDesc").textContent = bad ? ok + " of " + refs.length + " references verified against the scholarly record. " + bad + (bad === 1 ? " was" : " were") + " not found anywhere — look at those first."
+      : warnN ? ok + " of " + refs.length + " references verified outright; " + warnN + " found with details that differ from the record — review those below."
+      : "Every reference was found in the scholarly record and matches it. Nicely kept list.";
+  }
+  var html = '<p class="note"><strong>How this check works:</strong> each reference is looked up in the public scholarly record — Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books. DOI and arXiv IDs resolve directly first; everything else is searched by title, author and year. Every verdict names the source it came from, and the record link on each entry opens that source so you can see for yourself.</p>';
+  refs.forEach(function(r){
+    var chip = r.status === "ok" ? '<span class="chip good">Verified</span>'
+      : r.status === "bad" ? '<span class="chip bad">Not found</span>'
+      : r.status === "pending" ? '<span class="chip idle">Checking…</span>'
+      : '<span class="chip warn">Details differ</span>';
+    html += '<div class="ev"><div class="txt">' + chip + " " + esc(r.raw) + '</div>' +
+      (r.detail ? '<p class="meta">' + esc(r.detail) + (r.link ? ' <a href="' + esc(r.link) + '" target="_blank" rel="noopener">Open the record</a>' : "") + '</p>' : "") + '</div>';
+  });
+  if (cross && (cross.missing.length || cross.uncited.length)){
+    html += '<div class="signal"><div class="row"><span class="name">Citations vs. reference list</span></div><p class="why">Every in-text citation should have a reference entry, and every entry should be cited.</p>';
+    if (cross.missing.length) html += '<ul class="hits">' + cross.missing.map(function(x){ return '<li><b>Cited in text, missing from the list:</b> <span class="q">' + esc(x) + '</span></li>'; }).join("") + '</ul>';
+    if (cross.uncited.length) html += '<ul class="hits">' + cross.uncited.map(function(x){ return '<li><b>In the list, never cited:</b> <span class="q">' + esc(x) + '</span></li>'; }).join("") + '</ul>';
+    html += '</div>';
+  }
+  body.innerHTML = html;
+}
+/* ---------- humanizer UI ---------- */
+var SUGG = [];
+function renderSuggestions(){
+  var list = $("suggList");
+  var aab = $("acceptAllBtn");
+  if (aab) aab.style.display = SUGG.some(function(s){ return s.state === "open"; }) ? "" : "none";
+  if (!SUGG.length){ list.innerHTML = '<p class="empty">No fixes to suggest — the checks found no filler, no formulaic openers, no doubled hedges, and no flat stretches of rhythm. That is a clean draft.</p>'; return; }
+  list.innerHTML = "";
+  SUGG.forEach(function(s){
+    var div = document.createElement("div");
+    div.className = "sugg" + (s.state !== "open" ? " done" : "");
+    div.innerHTML = '<p class="kind">' + esc(s.kind) + '</p><p style="margin:0;font-size:15px;">' + esc(s.title) + '</p>' +
+      '<p class="ba">Before</p><div class="before">' + esc(s.before) + '</div>' +
+      '<p class="ba">After — yours to edit</p>' +
+      '<textarea class="after" aria-label="Suggested rewrite">' + esc(s.after) + '</textarea>' +
+      (s.state === "open"
+        ? '<div class="acts"><button type="button" class="btn-gold" data-act="accept">Accept</button><button type="button" data-act="skip">Skip</button></div>'
+        : '<p class="state ' + (s.state === "accepted" ? "good" : "") + '">' + (s.state === "accepted" ? "✓ Accepted — applied to your edited text below." : s.state === "skipped" ? "Skipped." : "That sentence was already changed — this suggestion no longer applies.") + '</p>');
+    if (s.state === "open"){
+      var ta = div.querySelector("textarea.after");
+      ta.addEventListener("input", function(){ s.after = ta.value; });
+      div.querySelector('[data-act="accept"]').addEventListener("click", function(){ acceptSuggestion(s, div); });
+      div.querySelector('[data-act="skip"]').addEventListener("click", function(){ s.state = "skipped"; renderSuggestions(); });
+    } else {
+      div.querySelector("textarea.after").disabled = true;
+    }
+    list.appendChild(div);
+  });
+}
+function applyOne(s){
+  var wt = $("workingText").value;
+  var pattern = new RegExp(escRe(s.before).replace(/\s+/g, "\\s+"), "");
+  var m = pattern.exec(wt);
+  if (!m){ s.state = "stale"; return false; }
+  $("workingText").value = wt.slice(0, m.index) + s.after + wt.slice(m.index + m[0].length);
+  s.state = "accepted";
+  return true;
+}
+function acceptSuggestion(s, div){
+  applyOne(s);
+  renderSuggestions();
+}
+
+/* ---------- the one big Check ---------- */
+function runCheck(){
+  var text = $("manuscript").value;
+  if (!text.trim()){ $("manuscript").focus(); $("msCounts").textContent = "Paste some writing first — the box above is empty."; return; }
+  var btn = $("checkBtn");
+  btn.disabled = true; btn.textContent = "Checking…";
+  var parts = splitRefs(text);
+  var prose = analyzeProse(parts.body);
+  var mech = analyzeMechanics(text, prose);
+  var refs = parseReferences(parts.refsText, text);
+  var cross = crossCheck(parts.body, refs);
+  var cmp = $("comparison").value;
+  var sim = cmp.trim() ? similarity(text, cmp) : null;
+
+  if (GRAMMAR.forText !== text) GRAMMAR = { status: "idle", matches: [], language: $("langSelect") ? $("langSelect").value : "en-GB", forText: "", error: "", applied: {} };
+  R = { prose: prose, mech: mech, refs: refs, cross: cross, sim: sim, hasCmp: !!cmp.trim(), when: new Date(), sourceText: text };
+  $("results").classList.add("on");
+  renderGlance(prose, sim, !!cmp.trim());
+  renderDetector(prose);
+  renderStyle(prose, mech);
+  renderPlagiarism(sim, !!cmp.trim());
+  renderCitations(refs, cross);
+  renderGrammar();
+  SUGG = buildSuggestions(prose);
+  renderSuggestions();
+  $("workingText").value = text;
+  $("copyMsg").textContent = "";
+  document.querySelectorAll(".card").forEach(function(c, i){ if (i === 0) c.classList.add("open"); });
+
+  /* Citations verify live against the scholarly record — six at a time —
+     and the Citations card updates as each verdict lands. */
+  btn.disabled = false; btn.textContent = "Check my writing";
+  $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  checkAllReferences(refs, function(){ if (R && R.refs === refs) renderCitations(refs, cross); })
+    .then(function(){ if (R && R.refs === refs) renderCitations(refs, cross); });
+  /* Grammar runs alongside — the full LanguageTool check, without blocking the rest of the report. */
+  setTimeout(function(){ if (R && R.sourceText === $("manuscript").value) startGrammar(false); }, 60);
+}
+
+/* ---------- report download ---------- */
+function buildReport(){
+  if (!R) return "";
+  var p = R.prose, L = [];
+  L.push("ESNAK VERITY — REPORT");
+  L.push("Checked: " + R.when.toLocaleString());
+  L.push("");
+  L.push("THE SIMPLE VERSION");
+  L.push("AI detector score: " + p.overall + "/100 — " + (p.overall < 25 ? "reads naturally; few AI-style patterns found." : p.overall < 55 ? "some AI-style patterns present; see the Humanizer fixes." : "strong AI-style patterns; work through the Humanizer fixes, then check again."));
+  if (R.hasCmp && R.sim && !R.sim.tooShort) L.push("Plagiarism score: " + R.sim.pct + "% of your words match the comparison text provided — " + (R.sim.pct < 2 ? "essentially original." : R.sim.pct < 12 ? "some overlap; quoted passages are legitimate." : "heavy overlap; review the matching passages."));
+  else L.push("Plagiarism score: not run (no comparison text provided).");
+  L.push("Citations: " + R.refs.filter(function(r){ return r.status === "ok"; }).length + " of " + R.refs.length + " verified against the scholarly record.");
+  L.push("Text: " + p.totalWords + " words, " + p.sentences.length + " sentences (reference list excluded from style counts)");
+  L.push("");
+  L.push("CITATIONS: " + R.refs.filter(function(r){ return r.status === "ok"; }).length + " of " + R.refs.length + " verified against the scholarly record (Crossref, DataCite, OpenAlex, arXiv, Open Library, Google Books)");
+  R.refs.forEach(function(r){ L.push("  [" + r.status.toUpperCase() + "] " + r.raw + (r.detail ? "\n      " + r.detail : "")); });
+  if (R.cross.missing.length) L.push("  Cited in text but missing from list: " + R.cross.missing.join("; "));
+  if (R.cross.uncited.length) L.push("  In list but never cited: " + R.cross.uncited.join("; "));
+  L.push("");
+  L.push("AI DETECTOR SCORE: " + p.overall + "/100 (" + bandWord(p.overall) + " signals) — an estimate of detector-style signals, not proof of authorship.");
+  L.push("  Burstiness " + p.burstScore + " (sentence-length variation " + p.cv.toFixed(2) + ")");
+  L.push("  AI-ism density " + p.aiismScore + " (" + p.hits.length + " hits, " + p.density.toFixed(1) + " per 1,000 words)");
+  p.hits.forEach(function(h){ L.push("    - " + h.match + " (" + h.kind + ")"); });
+  L.push("  Formulaic openers " + p.openerScore + " (" + p.openerHits.length + " of " + p.sentences.length + " sentences)");
+  L.push("  Doubled hedges " + p.hedgeScore + " (" + p.hedgeHits.length + " sentences)");
+  L.push("  Vocabulary repetition " + p.repScore + " (variety " + Math.round(p.ttr * 100) + "%)");
+  L.push("  Even structure " + p.structScore + " (" + p.paraCount + " paragraphs, size variation " + p.paraCv.toFixed(2) + ")");
+  L.push("");
+  if (R.hasCmp && R.sim && !R.sim.tooShort){
+    L.push("PLAGIARISM SCORE: " + R.sim.pct + "% of your words match the comparison text (only that text was compared).");
+    R.sim.passages.slice(0, 8).forEach(function(ps){ L.push("  - (" + ps.words + " words, paragraph " + ps.para + (ps.quoted ? ", quoted" : ", not quoted") + ") " + ps.text); });
+  } else L.push("PLAGIARISM SCORE: not run (no comparison text provided).");
+  L.push("");
+  if (GRAMMAR.status === "done" && GRAMMAR.forText === R.sourceText){
+    L.push("GRAMMAR CHECK (LanguageTool, " + langName(GRAMMAR.language) + "): " + GRAMMAR.matches.length + " findings");
+    GRAMMAR.matches.slice(0, 60).forEach(function(m){ L.push("  - " + (m.shortMessage || m.message) + (m.replacements.length ? " -> " + m.replacements[0] : "") + (m.sentence ? "\n      " + m.sentence : "")); });
+    L.push("");
+  } else { L.push("GRAMMAR CHECK: not completed in this report (press Check grammar in the app)."); L.push(""); }
+  L.push("STYLE & MECHANICS: " + R.mech.total + " slips");
+  R.mech.issues.forEach(function(i){ L.push("  - " + i.name + " × " + i.n); });
+  L.push("");
+  L.push("Copyright © 2026 Obed Mireku · Esnak Verity — All Rights Reserved.");
+  return L.join("\n");
+}
+function download(name, content, type){
+  var blob = new Blob([content], { type: type || "text/plain" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+/* ---------- wiring ---------- */
+var PROOF_TEXT = [
+  "In today's fast-paced world, it is important to note that attention mechanisms have reshaped the landscape of modern machine learning (Vaswani et al., 2017). Furthermore, the transformer stands as a pivotal testament to the power of self-attention, and researchers continue to delve into its intricate design. The model may perhaps possibly foster further gains in translation, and it might generally tend to improve results across tasks. Every sentence here runs at a similar steady length. The rhythm of the prose stays even and smooth throughout. Nothing in the cadence rises or falls very much at all. The standard textbook treatment of the field remains a useful grounding for all of this work (Goodfellow et al., 2016). A newer framework claims the same machinery can even audit citations themselves (Castellan & Okafor, 2023).",
+  "",
+  "References",
+  "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998-6008. arXiv:1706.03762",
+  "Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep learning. MIT Press. ISBN 9780262035613",
+  "Castellan, R. J., & Okafor, M. T. (2023). Quantum lattice heuristics for autonomous citation forensics. Journal of Computational Veracity, 18(4), 221-249. https://doi.org/10.5281-jcv.2023.88412"
+].join("\n");
+
+function updateCounts(){
+  var t = $("manuscript").value;
+  var w = wordsOf(t).length;
+  $("msCounts").textContent = w + (w === 1 ? " word" : " words") + (t.trim() ? " — ready when you are." : "");
+}
+$("manuscript").addEventListener("input", updateCounts);
+$("checkBtn").addEventListener("click", runCheck);
+/* Laptop keyboard shortcut: Ctrl/Cmd + Enter anywhere checks the writing */
+document.addEventListener("keydown", function(e){
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){
+    e.preventDefault();
+    if (!$("checkBtn").disabled) runCheck();
+  }
+});
+/* Make the manuscript box taller on large screens as you type — keeps laptop editing comfortable */
+(function(){
+  var ta = $("manuscript");
+  if (!ta || !window.matchMedia("(min-width: 1024px)").matches) return;
+  ta.style.minHeight = "320px";
+})();
+function goHumanize(){
+  var text = $("manuscript").value;
+  if (!text.trim()){ $("manuscript").focus(); $("msCounts").textContent = "Paste some writing first — then the Humanizer can work on it."; return; }
+  if (!R || R.sourceText !== text) runCheck();
+  var panel = $("humanizerPanel");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  panel.classList.add("flash");
+  setTimeout(function(){ panel.classList.remove("flash"); }, 1800);
+}
+$("humanizeBtn").addEventListener("click", goHumanize);
+$("grammarBtn").addEventListener("click", function(){ startGrammar(true); });
+$("langSelect").addEventListener("change", function(){ if (GRAMMAR.status === "done" || GRAMMAR.status === "error"){ GRAMMAR.status = "idle"; GRAMMAR.forText = ""; renderGrammar(); } });
+$("glanceHumanizeBtn").addEventListener("click", goHumanize);
+$("acceptAllBtn").addEventListener("click", function(){
+  SUGG.filter(function(s){ return s.state === "open"; }).forEach(function(s){ applyOne(s); });
+  renderSuggestions();
+});
+$("proofBtn").addEventListener("click", function(){
+  $("manuscript").value = PROOF_TEXT;
+  updateCounts();
+  runCheck();
+});
+$("clearBtn").addEventListener("click", function(){
+  $("manuscript").value = ""; $("comparison").value = "";
+  setFileStatus($("msFileStatus"), ""); setFileStatus($("cmpFileStatus"), "");
+  $("results").classList.remove("on"); R = null; GRAMMAR = { status: "idle", matches: [], language: "en-GB", forText: "", error: "", applied: {} }; updateCounts(); $("manuscript").focus();
+});
+/* ---------- document reading: PDF, Word, PowerPoint, text ---------- */
+function fileExt(name){ var p = String(name || "").split("."); return p.length > 1 ? p.pop().toLowerCase() : ""; }
+function setFileStatus(el, html, kind){
+  if (!el) return;
+  if (!html){ el.className = "filestatus"; el.innerHTML = ""; return; }
+  el.className = "filestatus on" + (kind ? " " + kind : "");
+  el.innerHTML = html;
+}
+function readAsArrayBuffer(file){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(r.result); };
+    r.onerror = function(){ reject(new Error("Could not read that file.")); };
+    r.readAsArrayBuffer(file);
+  });
+}
+function readAsText(file){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(String(r.result || "")); };
+    r.onerror = function(){ reject(new Error("Could not read that file.")); };
+    r.readAsText(file);
+  });
+}
+function formatLabel(ext){
+  return { pdf: "PDF", docx: "Word (.docx)", doc: "Word (.doc)", pptx: "PowerPoint (.pptx)", ppt: "PowerPoint (.ppt)", txt: "Text", md: "Text", text: "Text" }[ext] || "File";
+}
+function decodeEntities(s){
+  return String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function(m, n){ return String.fromCharCode(+n); }).replace(/&amp;/g, "&");
+}
+function extractPdfText(buf){
+  if (!window.pdfjsLib) return Promise.reject(new Error("The PDF reader could not load — check your connection and try again."));
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise.then(function(pdf){
+    var pages = [];
+    var chain = Promise.resolve();
+    for (var p = 1; p <= pdf.numPages; p++){
+      (function(pageNum){
+        chain = chain.then(function(){
+          return pdf.getPage(pageNum).then(function(page){ return page.getTextContent(); }).then(function(tc){
+            var out = "";
+            tc.items.forEach(function(it){
+              out += it.str + (it.hasEOL ? "\n" : " ");
+            });
+            pages.push(out.trim());
+          });
+        });
+      })(p);
+    }
+    return chain.then(function(){ return pages.filter(Boolean).join("\n\n"); });
+  }).catch(function(e){
+    if (e && e.name === "PasswordException") throw new Error("That PDF is password-protected. Remove the password and try again.");
+    throw new Error("That PDF could not be read. It may be scanned images with no text layer — if so, there is no text for Verity to check.");
+  });
+}
+function extractDocxText(buf){
+  if (!window.mammoth) return Promise.reject(new Error("The Word reader could not load — check your connection and try again."));
+  return window.mammoth.extractRawText({ arrayBuffer: buf }).then(function(res){
+    return String(res.value || "");
+  }).catch(function(){
+    throw new Error("That Word file could not be read. Try saving it as .docx and uploading again.");
+  });
+}
+function extractPptxText(buf){
+  if (!window.JSZip) return Promise.reject(new Error("The PowerPoint reader could not load — check your connection and try again."));
+  return window.JSZip.loadAsync(buf).then(function(zip){
+    var names = Object.keys(zip.files).filter(function(n){ return /^ppt\/slides\/slide\d+\.xml$/.test(n); });
+    names.sort(function(a, b){
+      var na = parseInt(a.replace(/\D+/g, ""), 10), nb = parseInt(b.replace(/\D+/g, ""), 10);
+      return na - nb;
+    });
+    if (!names.length) throw new Error("No slides were found in that PowerPoint file.");
+    /* Speaker notes, if present, carry real writing too — include them after each slide. */
+    var notes = {};
+    Object.keys(zip.files).filter(function(n){ return /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(n); }).forEach(function(n){ notes[n] = true; });
+    var jobs = names.map(function(n){ return zip.file(n).async("string"); });
+    return Promise.all(jobs).then(function(xmls){
+      var slides = xmls.map(function(xml, idx){
+        var texts = [];
+        try {
+          var doc = new DOMParser().parseFromString(xml, "text/xml");
+          var nodes = doc.getElementsByTagName("a:t");
+          for (var i = 0; i < nodes.length; i++) texts.push(nodes[i].textContent);
+        } catch (e) { /* fall through to regex below */ }
+        if (!texts.length){
+          var re = /<a:t[^>]*>([\s\S]*?)<\/a:t>/g, m;
+          while ((m = re.exec(xml)) !== null) texts.push(decodeEntities(m[1]));
+        }
+        return texts.join(" ").replace(/\s+/g, " ").trim();
+      });
+      /* Notes: append any notes-slide text that is not just the slide body repeated. */
+      var noteNames = Object.keys(notes).sort();
+      if (!noteNames.length) return slides.filter(Boolean).join("\n\n");
+      return Promise.all(noteNames.map(function(n){ return zip.file(n).async("string"); })).then(function(nxmls){
+        var extra = [];
+        nxmls.forEach(function(xml){
+          var ts = [], re2 = /<a:t[^>]*>([\s\S]*?)<\/a:t>/g, mm;
+          while ((mm = re2.exec(xml)) !== null) ts.push(decodeEntities(mm[1]));
+          var t = ts.join(" ").replace(/\s+/g, " ").trim();
+          if (t && slides.join(" ").indexOf(t.slice(0, 60)) < 0) extra.push(t);
+        });
+        return slides.concat(extra).filter(Boolean).join("\n\n");
+      });
+    });
+  }).catch(function(e){
+    if (e && /No slides/.test(e.message)) throw e;
+    throw new Error("That PowerPoint file could not be read. Try saving it as .pptx and uploading again.");
+  });
+}
+/* Legacy .doc / .ppt are binary formats with no open in-browser reader.
+   Best effort: pull the readable text runs out of the binary. */
+function extractLegacyText(buf){
+  function runsFromUtf16(){
+    var view = new Uint8Array(buf);
+    var s = "";
+    try { s = new TextDecoder("utf-16le").decode(view); } catch (e) { s = ""; }
+    var runs = s.match(/[\t\r\n\x20-\x7E\u00A0-\u024F\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022]{4,}/g) || [];
+    return runs.map(function(r){ return r.replace(/[\t\r]+/g, " ").replace(/\s{2,}/g, " ").trim(); }).filter(function(r){ return /[A-Za-z]{2,}/.test(r); });
+  }
+  function runsFromAscii(){
+    var view = new Uint8Array(buf);
+    var s = "";
+    for (var i = 0; i < view.length; i++) s += String.fromCharCode(view[i]);
+    var runs = s.match(/[\x20-\x7E]{6,}/g) || [];
+    return runs.filter(function(r){ return /[A-Za-z]{3,}/.test(r) && !/^[ !"#\$%&'\(\)\*\+,\-\.\/:;<=>\?@\[\\\]\^_`\{\|\}~]+$/.test(r); });
+  }
+  var a = runsFromUtf16().join(" ");
+  var b = runsFromAscii().join(" ");
+  var best = wordsOf(a).length >= wordsOf(b).length ? a : b;
+  return best.replace(/\s+/g, " ").trim();
+}
+function extractTextFromFile(file){
+  var ext = fileExt(file.name);
+  if (ext === "txt" || ext === "md" || ext === "text" || /^text\//.test(file.type || "")){
+    return readAsText(file).then(function(t){ return { text: t, label: "Text" }; });
+  }
+  return readAsArrayBuffer(file).then(function(buf){
+    var head = new Uint8Array(buf.slice(0, 5));
+    var headStr = String.fromCharCode(head[0] || 0, head[1] || 0, head[2] || 0, head[3] || 0, head[4] || 0);
+    var isPdf = headStr.indexOf("%PDF") === 0;
+    var isZip = head[0] === 0x50 && head[1] === 0x4B; /* PK — docx / pptx are zip files */
+    if (isPdf || ext === "pdf") return extractPdfText(buf).then(function(t){ return { text: t, label: "PDF" }; });
+    if (isZip){
+      if (!window.JSZip) return Promise.reject(new Error("The document reader could not load — check your connection and try again."));
+      return window.JSZip.loadAsync(buf).then(function(zip){
+        var names = Object.keys(zip.files);
+        var isDocx = names.some(function(n){ return n === "word/document.xml"; });
+        var isPptx = names.some(function(n){ return /^ppt\/slides\/slide\d+\.xml$/.test(n); });
+        if (isPptx) return extractPptxText(buf).then(function(t){ return { text: t, label: "PowerPoint (.pptx)" }; });
+        if (isDocx) return extractDocxText(buf).then(function(t){ return { text: t, label: "Word (.docx)" }; });
+        throw new Error("That file is a zip-style document Verity does not recognise. Upload a .docx or .pptx instead.");
+      });
+    }
+    if (ext === "docx") return extractDocxText(buf).then(function(t){ return { text: t, label: "Word (.docx)" }; });
+    if (ext === "pptx") return extractPptxText(buf).then(function(t){ return { text: t, label: "PowerPoint (.pptx)" }; });
+    if (ext === "doc" || ext === "ppt"){
+      var legacy = extractLegacyText(buf);
+      if (wordsOf(legacy).length >= 15) return { text: legacy, label: formatLabel(ext) + " — older format, best effort" };
+      throw new Error("This is an older " + (ext === "doc" ? ".doc" : ".ppt") + " file and its text could not be pulled out reliably. Open it in Word or PowerPoint, save it as " + (ext === "doc" ? ".docx" : ".pptx") + " (or PDF), and upload that instead.");
+    }
+    if (ext === "rtf"){
+      return readAsText(file).then(function(t){
+        var plain = t.replace(/\\par[d]?\b/g, "\n").replace(/\\'[0-9a-fA-F]{2}/g, " ").replace(/\\[a-zA-Z]+-?\d*\s?/g, "").replace(/[{}]/g, "").replace(/\n{3,}/g, "\n\n").trim();
+        return { text: plain, label: "Rich Text" };
+      });
+    }
+    throw new Error("Verity cannot read “." + (ext || "?") + "” files. Upload a PDF, Word (.docx / .doc), PowerPoint (.pptx / .ppt), .txt or .md file.");
+  });
+}
+function handleFile(file, target, statusEl){
+  if (!file) return;
+  if (file.size > 30 * 1024 * 1024){
+    setFileStatus(statusEl, "<strong>That file is too large</strong> (" + Math.round(file.size / 1048576) + " MB). Verity reads files up to 30 MB on this device — try a smaller export or split the document.", "err");
+    return;
+  }
+  setFileStatus(statusEl, "Reading <strong>" + esc(file.name) + "</strong> — pulling the text out…", "busy");
+  extractTextFromFile(file).then(function(res){
+    var text = String(res.text || "").trim();
+    if (!text || wordsOf(text).length < 3){
+      setFileStatus(statusEl, "<strong>No readable text was found in " + esc(file.name) + ".</strong> If it is a scanned PDF, it holds pictures of pages rather than text — run it through OCR or export a text-based PDF, then try again.", "err");
+      return;
+    }
+    target.value = res.text;
+    target.dispatchEvent(new Event("input"));
+    var w = wordsOf(res.text).length;
+    setFileStatus(statusEl, "Loaded <strong>" + esc(file.name) + "</strong> · " + esc(res.label) + " · <strong>" + w.toLocaleString() + " words</strong> pulled out and placed in the box above. Now press <strong>Check my writing</strong>.", "");
+  }).catch(function(err){
+    setFileStatus(statusEl, "<strong>Could not read " + esc(file.name) + ".</strong> " + esc(err && err.message ? err.message : "Something went wrong reading that file."), "err");
+  });
+}
+function loadFile(input, target, statusEl){
+  var f = input.files && input.files[0];
+  if (!f) return;
+  handleFile(f, target, statusEl);
+}
+function wireDrop(el, target, statusEl){
+  if (!el) return;
+  el.addEventListener("dragover", function(e){ e.preventDefault(); el.classList.add("dragover"); });
+  el.addEventListener("dragleave", function(){ el.classList.remove("dragover"); });
+  el.addEventListener("drop", function(e){
+    e.preventDefault(); el.classList.remove("dragover");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f, target, statusEl);
+  });
+}
+$("msFile").addEventListener("change", function(){ loadFile(this, $("manuscript"), $("msFileStatus")); this.value = ""; });
+$("cmpFile").addEventListener("change", function(){ loadFile(this, $("comparison"), $("cmpFileStatus")); $("compareBox").open = true; this.value = ""; });
+wireDrop($("manuscript"), $("manuscript"), $("msFileStatus"));
+wireDrop($("comparison"), $("comparison"), $("cmpFileStatus"));
+$("reportBtn").addEventListener("click", function(){ if (R) download("verity-report.txt", buildReport()); });
+$("dlTextBtn").addEventListener("click", function(){ download("verity-edited-text.txt", $("workingText").value); });
+$("copyBtn").addEventListener("click", function(){
+  var ta = $("workingText");
+  function done(){ $("copyMsg").textContent = "Copied — paste it back into your document."; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+  } else { ta.select(); document.execCommand("copy"); done(); }
+});
+document.querySelectorAll(".card-head").forEach(function(h){
+  h.addEventListener("click", function(){
+    var card = h.parentElement;
+    var open = card.classList.toggle("open");
+    h.setAttribute("aria-expanded", open ? "true" : "false");
+    h.querySelector(".chev").textContent = open ? "Tap to hide the evidence" : "Tap to see the evidence";
+  });
+});
+
+/* ---------- Book mode: whole-book batch ---------- */
+var BOOK = null;
+function splitLongText(text, title, targetWords){
+  var paras = String(text).split(/\n\s*\n/).filter(function(x){ return x.trim().length; });
+  var out = [], cur = [], curWords = 0;
+  paras.forEach(function(pg){
+    var w = wordsOf(pg).length;
+    if (cur.length && curWords + w > targetWords){ out.push(cur.join("\n\n")); cur = []; curWords = 0; }
+    cur.push(pg); curWords += w;
+  });
+  if (cur.length) out.push(cur.join("\n\n"));
+  if (!out.length) out = [String(text)];
+  return out.map(function(chunk, i){ return { title: out.length > 1 ? title + " — part " + (i + 1) + " of " + out.length : title, text: chunk }; });
+}
+function splitBook(fullText){
+  var lines = String(fullText).split("\n");
+  var headingRe = /^\s{0,3}(#{1,4}\s+\S.*|chapter\s+(\d+|[ivxlcdm]+)\b.*|part\s+(\d+|[ivxlcdm]+)\s*[:.\-—].*|book\s+(\d+|[ivxlcdm]+)\b.*)$/i;
+  var raw = [], cur = { title: "Opening", lines: [] }, headings = 0;
+  lines.forEach(function(line){
+    var trimmed = line.trim();
+    if (trimmed && headingRe.test(trimmed) && wordsOf(cur.lines.join(" ")).length > 20){
+      raw.push(cur); headings++;
+      cur = { title: trimmed.replace(/^#{1,4}\s+/, ""), lines: [line] };
+    } else if (trimmed && headingRe.test(trimmed) && headings === 0 && raw.length === 0 && wordsOf(cur.lines.join(" ")).length <= 20){
+      cur.title = trimmed.replace(/^#{1,4}\s+/, ""); cur.lines.push(line); headings++;
+    } else cur.lines.push(line);
+  });
+  raw.push(cur);
+  raw = raw.filter(function(pt){ return wordsOf(pt.lines.join(" ")).length >= 20; });
+  var detected = headings > 0 && raw.length > 1;
+  var parts = [];
+  if (!detected){
+    splitLongText(fullText, "Section", 3000).forEach(function(s, i){ parts.push({ title: "Section " + (i + 1), text: s.text }); });
+    return { parts: parts, detected: false, headingCount: 0 };
+  }
+  raw.forEach(function(pt){
+    var text = pt.lines.join("\n").trim();
+    if (wordsOf(text).length > 6500) splitLongText(text, pt.title, 3000).forEach(function(s){ parts.push(s); });
+    else parts.push({ title: pt.title, text: text });
+  });
+  return { parts: parts, detected: true, headingCount: headings };
+}
+function partFlags(pr, mech){
+  var reasons = [];
+  if (pr.overall >= 55) reasons.push("Strong AI-style patterns (detector score " + pr.overall + "/100)");
+  else if (pr.overall >= 40) reasons.push("AI-style patterns worth a look (detector score " + pr.overall + "/100)");
+  if (pr.hits.length >= 4) reasons.push(pr.hits.length + " AI-ism / filler hits (e.g. “" + pr.hits[0].match + "”)");
+  var per1k = pr.totalWords ? mech.total / (pr.totalWords / 1000) : 0;
+  if (mech.total >= 6 && per1k > 2) reasons.push(mech.total + " mechanical slips (" + mech.issues.map(function(i){ return i.name; }).join(", ") + ")");
+  var longS = pr.sentences.filter(function(o){ return o.len > 45; }).length;
+  if (longS >= 3) reasons.push(longS + " sentences over 45 words");
+  return reasons;
+}
+function renderBookReport(){
+  var el = $("bookReport"); if (!el || !BOOK) return;
+  el.style.display = "block";
+  var totalWords = BOOK.parts.reduce(function(x, pt){ return x + pt.prose.totalWords; }, 0);
+  var wAvg = totalWords ? Math.round(BOOK.parts.reduce(function(x, pt){ return x + pt.prose.overall * pt.prose.totalWords; }, 0) / totalWords) : 0;
+  var mechTotal = BOOK.parts.reduce(function(x, pt){ return x + pt.mech.total; }, 0);
+  var flagged = BOOK.parts.filter(function(pt){ return pt.reasons.length; });
+  var refs = BOOK.refs || [];
+  var ver = refs.filter(function(r){ return r.status === "ok"; }).length;
+  var nf = refs.filter(function(r){ return r.status === "bad"; }).length;
+  var pend = refs.filter(function(r){ return r.status === "pending"; }).length;
+  var html = '<h3 style="font-family:\'IBM Plex Serif\',Georgia,serif;font-size:20px;margin:4px 0 6px;">Your book report — ' + esc(BOOK.fileName) + '</h3>';
+  html += '<p class="sub">' + (BOOK.detected
+    ? "Split by chapter headings: <strong>" + BOOK.parts.length + " parts</strong> from " + BOOK.headingCount + " detected heading(s). Heading detection is imperfect — check the part titles below against your book."
+    : "No chapter headings were detected, so the book was split into <strong>" + BOOK.parts.length + " numbered sections</strong> of about 3,000 words each. Section boundaries will not line up exactly with printed chapters.") + '</p>';
+  html += '<div class="book-stats">'
+    + '<div class="tile"><p class="cap">Total words</p><div class="big">' + totalWords.toLocaleString() + '</div><p class="explain">Across all parts checked.</p></div>'
+    + '<div class="tile"><p class="cap">Parts checked</p><div class="big">' + BOOK.parts.length + '</div><p class="explain">' + (BOOK.detected ? "Chapters / chapter parts." : "Numbered sections (no headings found).") + '</p></div>'
+    + '<div class="tile"><p class="cap">AI detector — whole book</p><div class="big ' + band(wAvg) + '">' + wAvg + '<small> / 100</small></div><p class="explain">Word-weighted average of the per-part scores. ' + (wAvg < 25 ? "Reads naturally overall." : wAvg < 55 ? "Some AI-style patterns overall." : "Strong AI-style patterns overall.") + '</p></div>'
+    + '<div class="tile"><p class="cap">Citations</p><div class="big">' + (refs.length ? ver + '<small> / ' + refs.length + '</small>' : "—") + '</div><p class="explain">' + (refs.length ? (ver + " verified against the scholarly record" + (nf ? " · " + nf + " not found — check those first" : "") + (pend ? " · still checking…" : "") + ".") : "No reference list found in the book.") + '</p></div>'
+    + '<div class="tile"><p class="cap">Mechanical slips</p><div class="big">' + mechTotal + '</div><p class="explain">Repeated words, spacing, capitalisation and over-long sentences, all parts combined.</p></div>'
+    + '<div class="tile"><p class="cap">Parts needing attention</p><div class="big ' + (flagged.length ? "warn" : "good") + '">' + flagged.length + '</div><p class="explain">' + (flagged.length ? "Flagged below with the reason for each." : "No part crossed a flag threshold.") + '</p></div>'
+    + '</div>';
+  if (flagged.length){
+    html += '<p style="font-size:16px;"><strong>Needs attention first:</strong> ' + flagged.map(function(pt){ return esc(pt.title) + " — " + esc(pt.reasons[0].toLowerCase()); }).join("; ") + '.</p>';
+  } else {
+    html += '<p style="font-size:16px;"><strong>Bottom line:</strong> no part of this book crossed a flag threshold. The per-part detail is below if you want it.</p>';
+  }
+  html += '<div class="btnrow"><button type="button" id="bookDlBtn">Download book report</button></div>';
+  BOOK.parts.forEach(function(pt, i){
+    var cls = pt.prose.overall < 25 ? "good" : (pt.prose.overall < 55 ? "warn" : "bad");
+    html += '<details class="book-part"' + (pt.reasons.length ? " open" : "") + '><summary><span>' + (i + 1) + ". " + esc(pt.title) + '</span> <span class="chip ' + cls + '">AI ' + pt.prose.overall + '/100</span> ' + (pt.reasons.length ? '<span class="chip warn">Needs attention</span>' : '<span class="chip good">No flags</span>') + '</summary><div class="part-body">'
+      + '<p><strong>' + pt.prose.totalWords.toLocaleString() + ' words · ' + pt.prose.sentences.length + ' sentences</strong> · AI detector score <strong>' + pt.prose.overall + '/100</strong> (burstiness ' + pt.prose.burstScore + ', AI-isms ' + pt.prose.hits.length + ', vocabulary variety ' + Math.round(pt.prose.ttr * 100) + '%) · Mechanical slips: <strong>' + pt.mech.total + '</strong>' + (pt.mech.issues.length ? " (" + pt.mech.issues.map(function(x){ return esc(x.name) + " × " + x.n; }).join(", ") + ")" : "") + '.</p>'
+      + (pt.reasons.length ? '<p><strong>Why flagged:</strong> ' + pt.reasons.map(function(r){ return esc(r); }).join("; ") + '.</p>' : '<p>Nothing in this part crossed a flag threshold.</p>')
+      + (pt.prose.hits.length ? '<p><strong>AI-ism / filler hits:</strong> ' + pt.prose.hits.slice(0, 8).map(function(h){ return esc(h.match); }).join(", ") + (pt.prose.hits.length > 8 ? " … (" + pt.prose.hits.length + " total)" : "") + '</p>' : "")
+      + '</div></details>';
+  });
+  if (refs.length){
+    html += '<h3 style="font-family:\'IBM Plex Serif\',Georgia,serif;font-size:18px;margin:16px 0 6px;">Book citations</h3>';
+    refs.forEach(function(r){
+      var chip = r.status === "ok" ? '<span class="chip good">Verified</span>' : r.status === "bad" ? '<span class="chip bad">Not found</span>' : r.status === "pending" ? '<span class="chip idle">Checking…</span>' : '<span class="chip warn">Details differ</span>';
+      html += '<div class="ev"><div class="txt">' + chip + " " + esc(r.raw) + '</div>' + (r.detail ? '<p class="meta">' + esc(r.detail) + (r.link ? ' <a href="' + esc(r.link) + '" target="_blank" rel="noopener">Open the record</a>' : "") + '</p>' : "") + '</div>';
+    });
+  }
+  el.innerHTML = html;
+  var dl = $("bookDlBtn");
+  if (dl) dl.addEventListener("click", function(){ download("verity-book-report.txt", buildBookReportText()); });
+}
+function buildBookReportText(){
+  if (!BOOK) return "";
+  var L = ["ESNAK VERITY — BOOK REPORT", "Book: " + BOOK.fileName, "Checked: " + BOOK.when.toLocaleString(), "Split: " + (BOOK.detected ? "chapter headings (" + BOOK.headingCount + " detected)" : "numbered sections (no chapter headings detected)"), ""];
+  BOOK.parts.forEach(function(pt, i){
+    L.push((i + 1) + ". " + pt.title + " — " + pt.prose.totalWords + " words, AI " + pt.prose.overall + "/100, mechanics " + pt.mech.total + " slips" + (pt.reasons.length ? " — FLAGGED: " + pt.reasons.join("; ") : ""));
+  });
+  L.push("");
+  L.push("CITATIONS: " + (BOOK.refs || []).filter(function(r){ return r.status === "ok"; }).length + " of " + (BOOK.refs || []).length + " verified against the scholarly record");
+  (BOOK.refs || []).forEach(function(r){ L.push("  [" + r.status.toUpperCase() + "] " + r.raw + (r.detail ? "\n      " + r.detail : "")); });
+  L.push("", "Copyright © 2026 Obed Mireku · Esnak Verity — All Rights Reserved.");
+  return L.join("\n");
+}
+function setBookProgress(pct, text){
+  var wrap = $("bookProgress"); wrap.classList.add("on");
+  $("bookBar").style.width = clamp(pct, 2, 100) + "%";
+  $("bookProgressText").textContent = text;
+}
+function runBook(){
+  var input = $("bookFile");
+  var file = input.files && input.files[0];
+  if (!file){ setFileStatus($("bookFileStatus"), "<strong>No book file chosen yet.</strong> Tap “Upload a book file” first, then press Check whole book.", "err"); return; }
+  if (file.size > 30 * 1024 * 1024){ setFileStatus($("bookFileStatus"), "<strong>That file is too large</strong> (" + Math.round(file.size / 1048576) + " MB). Verity reads files up to 30 MB on this device.", "err"); return; }
+  var btn = $("bookBtn"); btn.disabled = true; btn.textContent = "Reading your book…";
+  setFileStatus($("bookFileStatus"), "Reading <strong>" + esc(file.name) + "</strong> — pulling the text out…", "busy");
+  setBookProgress(3, "Reading " + file.name + "…");
+  extractTextFromFile(file).then(function(res){
+    var fullText = String(res.text || "").trim();
+    if (!fullText || wordsOf(fullText).length < 50) throw new Error("No readable text was found in that file. If it is a scanned PDF, it holds pictures of pages rather than text.");
+    var split = splitBook(fullText);
+    BOOK = { fileName: file.name, when: new Date(), detected: split.detected, headingCount: split.headingCount, parts: [], refs: [] };
+    setFileStatus($("bookFileStatus"), "Loaded <strong>" + esc(file.name) + "</strong> · " + esc(res.label) + " · <strong>" + wordsOf(fullText).length.toLocaleString() + " words</strong> · split into <strong>" + split.parts.length + " part(s)</strong>. Checking part by part — a large book may take a while; keep this page open.", "");
+    var chain = Promise.resolve();
+    split.parts.forEach(function(part, i){
+      chain = chain.then(function(){
+        setBookProgress(Math.round(((i) / split.parts.length) * 85) + 3, "Checking part " + (i + 1) + " of " + split.parts.length + " — " + part.title);
+        return new Promise(function(resolve){ setTimeout(resolve, 10); }).then(function(){
+          var pr = splitRefs(part.text);
+          var prose = analyzeProse(pr.body);
+          var mech = analyzeMechanics(part.text, prose);
+          BOOK.parts.push({ title: part.title, text: part.text, prose: prose, mech: mech, reasons: partFlags(prose, mech) });
+          setBookProgress(Math.round(((i + 1) / split.parts.length) * 85) + 3, "Checked part " + (i + 1) + " of " + split.parts.length + " — " + part.title);
+          renderBookReport();
+        });
+      });
+    });
+    return chain.then(function(){
+      var partsAll = splitRefs(fullText);
+      BOOK.refs = parseReferences(partsAll.refsText, fullText);
+      renderBookReport();
+      if (!BOOK.refs.length){ setBookProgress(100, "Done — " + split.parts.length + " part(s) checked. No reference list was found in the book."); btn.disabled = false; btn.textContent = "Check whole book"; return; }
+      setBookProgress(90, "Parts done. Now checking " + BOOK.refs.length + " citation(s) against the scholarly record…");
+      return checkAllReferences(BOOK.refs, function(doneCount, total){
+        setBookProgress(90 + Math.round((doneCount / total) * 10), "Checking citations… " + doneCount + " of " + total);
+        renderBookReport();
+      }).then(function(){
+        setBookProgress(100, "Done — " + split.parts.length + " part(s) checked and citations verified against the scholarly record. Your combined book report is below.");
+        renderBookReport();
+      });
+    });
+  }).catch(function(err){
+    setFileStatus($("bookFileStatus"), "<strong>Could not check that book.</strong> " + esc(err && err.message ? err.message : "Something went wrong reading that file."), "err");
+    setBookProgress(100, "Stopped — see the message above.");
+  }).then(function(){ btn.disabled = false; btn.textContent = "Check whole book"; });
+}
+$("bookBtn").addEventListener("click", runBook);
+$("bookFile").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if (f) setFileStatus($("bookFileStatus"), "Selected <strong>" + esc(f.name) + "</strong> (" + Math.round(f.size / 1024).toLocaleString() + " KB). Now press <strong>Check whole book</strong>.", "");
+});
+
+
+updateCounts();
+</script>
+</body>
+</html>

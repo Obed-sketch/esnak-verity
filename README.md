@@ -293,3 +293,7 @@ README does not pretend otherwise.
 
 © 2026 Obed Mireku. **All Rights Reserved.** Published for reference;
 no license is granted to copy, use, or redistribute. See `LICENSE`.
+
+## The app
+
+The Esnak Verity web app (single self-contained page) lives in [`app/index.html`](app/index.html) in this repo and is kept in sync with the hosted app: every app improvement is exported and committed here alongside the toolkit code. © 2026 Obed Mireku — All Rights Reserved.
