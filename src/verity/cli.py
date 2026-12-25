@@ -5,6 +5,9 @@
   verity style   MANUSCRIPT                 style & voice audit (flags, never rewrites)
   verity grammar MANUSCRIPT                 LanguageTool grammar check
   verity audit   MANUSCRIPT [--corpus DIR]  all modules, one report
+  verity book    SOURCE [--corpus DIR]      whole-book batch audit: a folder
+                                            of chapter files, or one book file
+                                            in any supported format
 
 Reports print to stdout as Markdown; --json PATH also writes JSON,
 --out PATH writes the Markdown report to a file.
@@ -18,6 +21,7 @@ import sys
 from pathlib import Path
 
 from .audit import run_audit, to_markdown
+from .book import book_markdown, run_book
 from .cite import CitationChecker, run_cite
 from .grammar import run_grammar
 from .similar import run_similar
@@ -25,8 +29,8 @@ from .style import run_style
 from .textio import load_text, UnsupportedFileError
 
 
-def _emit(report: dict, args) -> int:
-    md = to_markdown(report)
+def _emit(report: dict, args, renderer=to_markdown) -> int:
+    md = renderer(report)
     if getattr(args, "out", None):
         Path(args.out).write_text(md, encoding="utf-8")
         print(f"Report written to {args.out}")
@@ -82,7 +86,43 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--lt-url", default=None)
     p_audit.add_argument("--language", default="en-US")
 
+    p_book = sub.add_parser(
+        "book", help="Batch-audit a whole book (folder of chapters, or one "
+                     "book file in any supported format)")
+    p_book.add_argument("source", help="Chapter folder, or a book file "
+                                       "(.pdf/.docx/.pptx/.md/.txt/.doc)")
+    p_book.add_argument("--out")
+    p_book.add_argument("--json")
+    p_book.add_argument("--corpus", default=None,
+                        help="External corpus directory for per-chapter "
+                             "similarity checks")
+    p_book.add_argument("--offline", action="store_true")
+    p_book.add_argument("--no-cache", action="store_true")
+    p_book.add_argument("--lt-url", default=None)
+    p_book.add_argument("--language", default="en-US")
+    p_book.add_argument("--no-grammar", action="store_true",
+                        help="Skip the LanguageTool grammar module")
+    p_book.add_argument("--fresh", action="store_true",
+                        help="Ignore per-chapter checkpoints and re-audit "
+                             "every chapter")
+
     args = parser.parse_args(argv)
+
+    if args.command == "book":
+        def _progress(msg: str) -> None:
+            print(msg, file=sys.stderr, flush=True)
+
+        try:
+            report = run_book(
+                args.source, corpus_dir=args.corpus, offline=args.offline,
+                use_cache=not args.no_cache, lt_url=args.lt_url,
+                language=args.language, grammar_enabled=not args.no_grammar,
+                use_checkpoints=not args.fresh, progress=_progress)
+        except (UnsupportedFileError, OSError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        return _emit(report, args, renderer=book_markdown)
+
     try:
         text = load_text(args.manuscript)
     except (UnsupportedFileError, OSError) as exc:

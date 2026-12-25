@@ -62,16 +62,23 @@ def _missing(package: str, fmt: str) -> UnsupportedFileError:
     )
 
 
-def _load_pdf(p: Path) -> str:
+def load_pdf_pages(path: str | Path) -> list[str]:
+    """Extract a PDF's text page by page (list index 0 = page 1).
+
+    Used by the book splitter, which needs page boundaries both for
+    mapping detected chapter headings to page numbers and for its
+    fixed-size page-section fallback.
+    """
     try:
         from pypdf import PdfReader
     except ImportError as exc:
         raise _missing("pypdf", "PDF") from exc
-    reader = PdfReader(str(p))
-    pages = []
-    for page in reader.pages:
-        pages.append(page.extract_text() or "")
-    return "\n".join(pages)
+    reader = PdfReader(str(path))
+    return [page.extract_text() or "" for page in reader.pages]
+
+
+def _load_pdf(p: Path) -> str:
+    return "\n".join(load_pdf_pages(p))
 
 
 def _load_docx(p: Path) -> str:

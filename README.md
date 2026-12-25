@@ -15,6 +15,8 @@ verity similar manuscript.md --corpus books/  # overlap vs. your own corpus
 verity style   manuscript.md                  # style & voice audit
 verity grammar manuscript.md                  # grammar check (LanguageTool)
 verity audit   manuscript.md --corpus books/  # all of it, one report
+verity book    chapters/  --corpus books/     # a whole book, chapter by chapter
+verity book    book.pdf                       # …or one book file, split automatically
 ```
 
 Reports come out as Markdown (stdout or `--out report.md`) and JSON
@@ -111,6 +113,48 @@ module reports itself UNAVAILABLE and the rest of the audit still runs.
 
 Runs cite + similar + style + grammar and emits one combined report.
 
+### `verity book` — whole-book batch mode
+
+Audits a whole book chapter by chapter and rolls the chapters into
+one report: a summary page (totals, a per-chapter score table, and the
+chapters needing attention, each with its reasons), a **deduplicated
+master reference table** (a reference cited in five chapters is
+verified once and listed once, with its chapters named), a book-wide
+style profile, and an **internal-duplication check** — every chapter
+fingerprinted against every other chapter of the same book. With
+`--corpus DIR`, each chapter also gets the external-corpus similarity
+check. Progress prints per chapter (`Chapter 3 of 17: …`) while the
+book runs.
+
+Input is a **folder of chapter files** (one chapter per file, any
+supported format) or a **single book file**. A single file is split by
+heading detection: markdown ATX headings, or lines that name a chapter
+("Chapter 3: Causation"). For PDFs each detected chapter is mapped to
+its starting page. Small fragments merge into their neighbours, prose
+that merely *mentions* a chapter ("Chapter 2's four states…") is
+rejected as a boundary, and small backwards-numbered or repeated
+headings (tables of contents, back-matter group headers) are dropped
+as artifacts. When no chapter headings are detectable, the splitter
+falls back to fixed-size sections — word-count sections for text,
+page-range sections for PDFs — and the report states which method
+fired.
+
+All chapters share one citation checker, so the on-disk API cache is
+shared across the whole book: a reference verified in Chapter 1 is
+never looked up again in Chapter 9. Each chapter's results are also
+**checkpointed** on disk (keyed by the chapter's text plus the run
+options), so an interrupted book run resumes where it stopped —
+re-running the same command reuses finished chapters and says how
+many it resumed. `--fresh` ignores checkpoints; `--no-grammar` skips
+the LanguageTool module (the rest of the audit still runs per
+chapter).
+
+Attention thresholds (a chapter is flagged when any is crossed):
+a NOT FOUND or MISMATCH reference; an in-text citation with no
+reference-list entry; ≥2% of the chapter duplicated elsewhere in the
+book; ≥5% external-corpus overlap (or ≥1% with unattributed passages);
+≥5 AI-ism hits; or the grammar service being unavailable.
+
 ## Copied strengths, improved weaknesses
 
 Verity was designed by studying what the incumbents do well and where
@@ -180,6 +224,22 @@ they fail their users:
 - **PDF text is extracted as-is.** Page headers/footers are not
   stripped; scanned-image PDFs contain no text layer for any extractor
   to read (OCR is out of scope).
+- **PDF chapter detection is heading-based and imperfect.** `verity
+  book` finds chapters by the heading lines in the extracted text.
+  Running heads, display type that extracts out of order, and
+  back-matter apparatus that re-uses chapter titles as group headers
+  can all mislead it; the report's per-chapter table (titles + page
+  ranges) makes a bad split visible at a glance, and no text is ever
+  lost by a bad split — only grouped differently. A folder of chapter
+  files is always exact.
+- **Reference extraction expects an APA-shaped list.** The cite module
+  reads a section headed "References" (or APA-shaped paragraphs). A
+  law book whose apparatus is case citations in the text, with
+  bibliographies under other headings ("Psychology References",
+  "Screen References"), yields few extractable references — its
+  in-text citations are then reported as orphans, which means "no
+  matching APA list entry was found", not "this case does not exist".
+  Legal citations are not verified against any legal database.
 
 ## Install
 
@@ -212,6 +272,16 @@ The acceptance audits for the AI Bible's Chapter 1 are committed as
 FOUND) and `examples/ch01-audit-v2.md` (v0.2.0: 24 VERIFIED / 3
 MISMATCH / 3 NOT FOUND — the three NOT FOUNDs are a film, an essay, and
 a web analysis, each noted as not-a-scholarly-record).
+
+The v0.3.0 book-mode acceptance run — the AI Bible's first three
+chapters treated as one book (31,090 words) — is committed as
+`examples/book-aibible-vol1.md` / `.json`: 82 reference instances
+deduplicated to 80 unique (54 VERIFIED / 18 MISMATCH / 8 NOT FOUND),
+internal duplication 0.63% mean (shared series boilerplate), 0 AI-isms
+book-wide, 599 grammar findings. A full re-run with all chapters
+checkpointed completed in ~1 s against 261 s cold, with identical
+content. Google Books and OpenAlex were rate-limited (HTTP 429) for
+that run and are named as unavailable in the report, as designed.
 
 ## House note
 

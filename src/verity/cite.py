@@ -52,7 +52,7 @@ ARXIV_URL = "https://export.arxiv.org/api/query"
 GOOGLE_BOOKS_URL = "https://www.googleapis.com/books/v1/volumes"
 OPENLIBRARY_URL = "https://openlibrary.org/search.json"
 DATACITE_URL = "https://api.datacite.org/dois"
-USER_AGENT = "EsnakVerity/0.2 (personal manuscript-integrity tool)"
+USER_AGENT = "EsnakVerity/0.3 (personal manuscript-integrity tool)"
 TITLE_VERIFIED = 0.82
 TITLE_CLOSE = 0.55
 
