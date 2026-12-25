@@ -435,7 +435,7 @@
         <div class="mast-main">
           <p class="wordmark">Esnak Verity</p>
           <h1>Check your writing before the world does.</h1>
-          <p class="lede">Paste a draft below and press one button. Verity checks <strong>your references</strong>, <strong>AI-style signals</strong>, <strong>overlap with another text</strong>, and <strong>full grammar</strong> — and shows the evidence behind every score.</p>
+          <p class="lede">Paste a draft below and press one button. Verity checks <strong>your references</strong> — scholarly <em>and</em> legal, cases and statutes included — <strong>AI-style signals</strong>, <strong>overlap with another text</strong>, and <strong>full grammar</strong> — and shows the evidence behind every score.</p>
         </div>
         <aside class="howto" aria-label="How to use Verity">
           <h2>How it works — 30 seconds</h2>
@@ -444,13 +444,13 @@
             <li><span><strong>Tap Check my writing</strong>One button runs all four checks. No account, no sign-up.</span></li>
             <li><span><strong>Read the simple report, then fix</strong>Tap any score for evidence, and use the Humanizer to accept fixes one by one.</span></li>
           </ol>
-          <p class="note-line">Works the same on phone and laptop. Your text is checked on this device — only citation lookups go to the public scholarly record.</p>
+          <p class="note-line">Works the same on phone and laptop. Your text is checked on this device — only citation lookups go out, to the public scholarly and legal record.</p>
         </aside>
       </header>
 
       <section class="panel" aria-label="Your writing">
         <h2>Your writing</h2>
-        <p class="sub">Paste your text, or upload a document — Verity pulls the words out for you. Nothing is uploaded anywhere — the file is read on this device. Only reference lookups leave the page, to the public scholarly record — Crossref, OpenAlex, arXiv and Open Library.</p>
+        <p class="sub">Paste your text, or upload a document — Verity pulls the words out for you. Nothing is uploaded anywhere — the file is read on this device. Only reference lookups leave the page, to the public record — Crossref, OpenAlex, arXiv and Open Library for scholarly works; the eCFR and Wikipedia's case record for legal citations (cases, U.S. Code, C.F.R., Federal Register, Statutes at Large and Public Laws).</p>
         <textarea id="manuscript" placeholder="Paste your draft here — or upload a PDF, Word or PowerPoint file below. Include the reference list at the end if you want the citations checked…" aria-label="Your writing"></textarea>
         <div class="counts" id="msCounts">0 words</div>
         <div class="lang-row">
@@ -471,7 +471,7 @@
         <p class="formats">Works with <b>PDF</b> (.pdf) · <b>Word</b> (.docx, .doc) · <b>PowerPoint</b> (.pptx, .ppt) · <b>Text</b> (.txt, .md). You can also drag a file onto the box above.</p>
         <div class="drop-hint" aria-hidden="true">On a laptop, drag &amp; drop a file onto the box above — or click inside and press Ctrl+V to paste</div>
         <div class="filestatus" id="msFileStatus" role="status" aria-live="polite"></div>
-        <p class="sub" style="margin-top:12px;">The proof test loads a short passage with three references — a real paper, a real book with its ISBN, and one invented paper with a fake DOI — so you can watch the stronger check verify the real ones on different shelves and still catch the fake.</p>
+        <p class="sub" style="margin-top:12px;">The proof test loads a short passage with three scholarly references — a real paper, a real book with its ISBN, and one invented paper with a fake DOI — plus four legal citations: a real Supreme Court case (<em>Brown v. Board of Education</em>, 347 U.S. 483), a real statute (42 U.S.C. § 1983), a real regulation (40 C.F.R. § 61.141), and one invented case in a U.S. Reports volume that does not exist — so you can watch the check verify the real ones on different shelves and still catch the fakes.</p>
 
         <details class="compare" id="compareBox">
           <summary>Add a text to compare against (for the plagiarism check)</summary>
@@ -487,7 +487,7 @@
       <section class="panel" id="bookPanel" aria-label="Book mode">
         <h2>Book mode — check a whole book</h2>
         <p class="sub">Upload one whole book file and Verity works through it <strong>part by part</strong> instead of asking you to paste it in pieces. It splits the book into chapters where it can find chapter headings (“Chapter 1”, markdown headings like <b># Title</b>) — and where it can’t, it falls back to numbered sections and says so. Then it runs the checks on each part and gives you <strong>one combined book report</strong>.</p>
-        <p class="sub">Be ready: a very large book is processed part by part on this device and <strong>may take a while</strong> — keep this page open while it works. Chapter detection from PDFs is heading-based and imperfect, so a “section” may not line up exactly with a printed chapter. Full LanguageTool grammar is not run over a whole book (the service reads chapter-sized texts best) — book mode covers citations, AI-style signals and mechanics per part; paste a single chapter above for its full grammar check.</p>
+        <p class="sub">Be ready: a very large book is processed part by part on this device and <strong>may take a while</strong> — keep this page open while it works. Chapter detection from PDFs is heading-based and imperfect, so a “section” may not line up exactly with a printed chapter. Full LanguageTool grammar is not run over a whole book (the service reads chapter-sized texts best) — book mode covers citations — scholarly and legal (cases, U.S. Code, C.F.R., Federal Register) — AI-style signals and mechanics per part; paste a single chapter above for its full grammar check.</p>
         <div class="btnrow">
           <label class="filebtn">Upload a book file<input type="file" id="bookFile" accept=".txt,.md,.text,.pdf,.docx,.doc,.pptx,.ppt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint" /></label>
         </div>
@@ -546,7 +546,7 @@
           <button type="button" class="card-head" aria-expanded="false">
             <span class="t">Citations</span>
             <span class="scorebox"><span class="num" id="citNum">—</span><div class="lbl" id="citLbl">Not run</div></span>
-            <span class="d" id="citDesc">Are your references real? Each one is checked across Crossref, OpenAlex, arXiv and Open Library — DOI and arXiv IDs resolve first, everything else is searched in parallel.</span>
+            <span class="d" id="citDesc">Are your references real? Scholarly entries are checked across Crossref, OpenAlex, arXiv and Open Library; legal citations — cases, U.S. Code, C.F.R., Federal Register — are checked against the eCFR, Wikipedia's case record and the reporter tables.</span>
             <span class="chev">Tap to see the evidence</span>
           </button>
           <div class="card-body" id="citBody"></div>
@@ -613,7 +613,7 @@
       </section>
 
       <footer>
-        <p>Citation checks query the public scholarly record — Crossref, DataCite, OpenAlex, arXiv and Open Library. The full grammar check sends your text to LanguageTool's public service to be checked and returns the findings here. Detector and similarity scores are estimates computed on this device from the text you provide — signals with evidence, never a verdict on authorship.</p>
+        <p>Citation checks query the public record — Crossref, DataCite, OpenAlex, arXiv and Open Library for scholarly works; the eCFR and Wikipedia for legal citations, with reporter-era validation done on this device. One honest limit: CourtListener, the largest free case-law database, now requires an account key for its machine API, so a case that no open source corroborates is marked “not machine-verified” — never guessed at — with a one-tap search link so you can confirm it yourself. The full grammar check sends your text to LanguageTool's public service to be checked and returns the findings here. Detector and similarity scores are estimates computed on this device from the text you provide — signals with evidence, never a verdict on authorship.</p>
         <div class="share-tip"><strong>Using Verity on another device?</strong> Open this same link on your phone or laptop — it works in any modern browser, no install or account needed. On a phone you can add it to your Home Screen from your browser menu for one-tap access.</div>
         <p class="copyright">Copyright © 2026 Obed Mireku · Esnak Verity — All Rights Reserved.</p>
       </footer>
@@ -1124,7 +1124,8 @@ function checkAllReferences(refs, onProgress){
   var done = 0;
   var queue = refs.slice();
   function keyOf(ref){
-    return ref.doi ? "doi:" + ref.doi.toLowerCase()
+    return ref.kind === "legal" ? "legal:" + ref.legalType + ":" + ref.citeString.toLowerCase()
+      : ref.doi ? "doi:" + ref.doi.toLowerCase()
       : ref.arxiv ? "arxiv:" + String(ref.arxiv).toLowerCase()
       : ref.isbn ? "isbn:" + ref.isbn
       : ref.title ? "t:" + normTitle(ref.title)
@@ -1135,9 +1136,17 @@ function checkAllReferences(refs, onProgress){
     var ref = queue.shift();
     var key = keyOf(ref);
     var job = cache[key];
-    if (!job){ job = checkOneReference(ref).catch(function(){ return null; }); cache[key] = job; }
+    if (!job){
+      job = ref.kind === "legal"
+        ? checkLegalReference(ref).then(function(r){ return { legalResult: { status: r.status, detail: r.detail, source: r.source, link: r.link } }; }).catch(function(){ return { legalResult: { status: "warn", detail: "Could not be checked — the legal record could not be reached. This citation is unverified, not condemned.", source: "", link: "" } }; })
+        : checkOneReference(ref).catch(function(){ return null; });
+      cache[key] = job;
+    }
     return job.then(function(found){
-      applyFound(ref, found);
+      if (found && found.legalResult){
+        ref.status = found.legalResult.status; ref.detail = found.legalResult.detail; ref.source = found.legalResult.source;
+        if (found.legalResult.link) ref.link = found.legalResult.link;
+      } else applyFound(ref, found);
       if (seen[key]){
         ref.detail += " This is a duplicate of reference " + seen[key] + " — the same work is listed twice.";
         if (ref.status === "ok") ref.status = "warn";
@@ -1151,6 +1160,23 @@ function checkAllReferences(refs, onProgress){
   for (var i = 0; i < n; i++) workers.push(next());
   return Promise.all(workers).then(function(){ return refs; });
 }
+function mergeLegalRefs(scholarly, fullText){
+  var legal = parseLegalCitations(fullText);
+  if (!legal.length) return scholarly;
+  function coveredBy(raw){
+    return legal.some(function(l){
+      if (raw.indexOf(l.citeString) >= 0) return true;
+      if (l.legalType === "case") return raw.indexOf(l.volume + " " + l.reporter + " " + l.page) >= 0;
+      if (l.legalType === "usc") return raw.indexOf("U.S.C") >= 0 && new RegExp("§+\\s*" + escRe(String(l.section)) + "\\b").test(raw);
+      if (l.legalType === "cfr") return /C\.?F\.?R/.test(raw) && raw.indexOf(l.section) >= 0;
+      return false;
+    });
+  }
+  var kept = scholarly.filter(function(r){ return !coveredBy(r.raw); });
+  var all = kept.concat(legal);
+  all.forEach(function(r, i){ r.n = i + 1; });
+  return all;
+}
 function crossCheck(body, refs){
   var cited = {};
   var re = /\(([A-Z][A-Za-zÀ-ÿ'’-]+)(?:\s*(?:&|and)\s*[A-Z][A-Za-zÀ-ÿ'’-]+)?(?:\s+et al\.)?,\s*(\d{4})\)/g, m;
@@ -1160,6 +1186,301 @@ function crossCheck(body, refs){
   var missing = Object.keys(cited).filter(function(k){ return !listed[k]; }).map(function(k){ return cited[k]; });
   var uncited = Object.keys(listed).filter(function(k){ return !cited[k]; }).map(function(k){ return listed[k]; });
   return { missing: missing, uncited: uncited };
+}
+
+/* ---------- legal citation verification ----------
+   Legal citations live in the body and footnotes, not just the
+   reference list, so the whole text is scanned for them:
+   case citations (volume + reporter + page, with the case name and
+   year pulled from the surrounding text), U.S. Code, C.F.R.,
+   Federal Register, Statutes at Large and Public Laws.
+   Every legal citation is first validated on-device against the
+   reporter tables below (which volumes and years each reporter
+   actually covers — an F.4th case dated 1950 or a U.S. Reports
+   volume 999 cannot exist). Then it is checked live against the
+   open legal record a browser can reach: the eCFR API for C.F.R.
+   sections (a section that does not exist answers 404), Wikipedia's
+   case record plus the scholarly record for cases and statutes, and
+   volume–year validation for Federal Register cites (the Register's
+   own search does not index citation strings, so it cannot confirm
+   one — tested, and not pretended otherwise). CourtListener's API now requires an account key, so a
+   structurally sound case no open source corroborates is reported
+   as "not machine-verified" with a CourtListener search link —
+   honest about the limit instead of inventing a verdict. */
+var REPORTERS = {
+  "U.S.": { label: "United States Reports (Supreme Court)", maxVol: 660, era: [1791, 2100] },
+  "S. Ct.": { label: "Supreme Court Reporter", maxVol: 210, era: [1882, 2100] },
+  "L. Ed.": { label: "Lawyers' Edition", maxVol: 140, era: [1790, 1956] },
+  "L. Ed. 2d": { label: "Lawyers' Edition, 2d series", maxVol: 210, era: [1956, 2100] },
+  "F.": { label: "Federal Reporter", maxVol: 320, era: [1880, 1925] },
+  "F.2d": { label: "Federal Reporter, 2d series", maxVol: 1010, era: [1925, 1993] },
+  "F.3d": { label: "Federal Reporter, 3d series", maxVol: 1010, era: [1993, 2021] },
+  "F.4th": { label: "Federal Reporter, 4th series", maxVol: 400, era: [2021, 2100] },
+  "F. Supp.": { label: "Federal Supplement", maxVol: 999, era: [1932, 2014] },
+  "F. Supp. 2d": { label: "Federal Supplement, 2d series", maxVol: 999, era: [1998, 2014] },
+  "F. Supp. 3d": { label: "Federal Supplement, 3d series", maxVol: 999, era: [2014, 2100] },
+  "F.R.D.": { label: "Federal Rules Decisions", maxVol: 400, era: [1946, 2100] },
+  "B.R.": { label: "Bankruptcy Reporter", maxVol: 700, era: [1979, 2100] }
+};
+var REGIONAL_REPORTERS = ["A.", "A.2d", "A.3d", "P.", "P.2d", "P.3d", "N.E.", "N.E.2d", "N.E.3d", "N.W.", "N.W.2d", "S.E.", "S.E.2d", "S.W.", "S.W.2d", "S.W.3d", "So.", "So.2d", "So.3d"];
+var STATE_REPORTERS = ["Ala.", "Alaska", "Ariz.", "Ark.", "Cal.", "Cal.2d", "Cal.3d", "Cal.4th", "Cal.5th", "Colo.", "Conn.", "Del.", "Fla.", "Ga.", "Haw.", "Idaho", "Ill.", "Ill.2d", "Ind.", "Iowa", "Kan.", "Ky.", "La.", "Me.", "Md.", "Mass.", "Mich.", "Minn.", "Miss.", "Mo.", "Mont.", "Neb.", "Nev.", "N.H.", "N.J.", "N.M.", "N.Y.", "N.Y.2d", "N.Y.3d", "N.C.", "N.D.", "Ohio", "Ohio St.3d", "Okla.", "Or.", "Pa.", "R.I.", "S.C.", "S.D.", "Tenn.", "Tex.", "Utah", "Vt.", "Va.", "Wash.", "Wash.2d", "W. Va.", "Wis.", "Wis.2d", "Wyo."];
+var ALL_REPORTERS = Object.keys(REPORTERS).concat(REGIONAL_REPORTERS, STATE_REPORTERS);
+var USC_TITLES = { 1: "General Provisions", 2: "The Congress", 3: "The President", 4: "Flag and Seal, Seat of Government, and the States", 5: "Government Organization and Employees", 6: "Surety Bonds", 7: "Agriculture", 8: "Aliens and Nationality", 9: "Arbitration", 10: "Armed Forces", 11: "Bankruptcy", 12: "Banks and Banking", 13: "Census", 14: "Coast Guard", 15: "Commerce and Trade", 16: "Conservation", 17: "Copyrights", 18: "Crimes and Criminal Procedure", 19: "Customs Duties", 20: "Education", 21: "Food and Drugs", 22: "Foreign Relations and Intercourse", 23: "Highways", 24: "Hospitals and Asylums", 25: "Indians", 26: "Internal Revenue Code", 27: "Intoxicating Liquors", 28: "Judiciary and Judicial Procedure", 29: "Labor", 30: "Mineral Lands and Mining", 31: "Money and Finance", 32: "National Guard", 33: "Navigation and Navigable Waters", 34: "Navy (repealed in 1956 — its provisions moved to Title 10)", 35: "Patents", 36: "Patriotic Societies and Observances", 37: "Pay and Allowances of the Uniformed Services", 38: "Veterans' Benefits", 39: "Postal Service", 40: "Public Buildings, Property, and Works", 41: "Public Contracts", 42: "The Public Health and Welfare", 43: "Public Lands", 44: "Public Printing and Documents", 45: "Railroads", 46: "Shipping", 47: "Telecommunications", 48: "Territories and Insular Possessions", 49: "Transportation", 50: "War and National Defense", 51: "National and Commercial Space Programs", 52: "Voting and Elections", 53: "Small Business", 54: "National Park Service and Related Programs" };
+function reporterPattern(){
+  var parts = ALL_REPORTERS.slice().sort(function(a, b){ return b.length - a.length; }).map(function(r){ return r.replace(/\./g, "\\.").replace(/\s+/g, "\\s"); });
+  return new RegExp("\\b(\\d{1,4})\\s+(" + parts.join("|") + ")\\s+(\\d{1,5})\\b", "g");
+}
+function caseNameBefore(text, idx){
+  var before = text.slice(Math.max(0, idx - 160), idx);
+  var tail = before.split("\n").pop();
+  if (tail && tail.indexOf(" v. ") >= 0) before = tail;
+  var m = before.match(/((?:In re|Ex parte)\s+[A-Z][A-Za-z0-9&.'’\-]+(?:\s+[A-Za-z0-9&.'’\-]+){0,5})\s*,?\s*$/);
+  if (m) return m[1].trim();
+  m = before.match(/([A-Z][A-Za-z0-9&.'’\-]+(?:\s+[A-Za-z0-9&.'’\-]+){0,6}\s+v\.\s+[A-Z][A-Za-z0-9&.'’\-]+(?:\s+[A-Za-z0-9&.'’\-]+){0,6})\s*,?\s*$/);
+  if (!m) return "";
+  /* Strip lead-in words the regex swept up ("The landmark is Brown v. …",
+     or the tail of the previous citation, "Pub. L. No. 118-50. Miranda v. …"). */
+  var FILLER = { "the": 1, "a": 1, "an": 1, "see": 1, "cf": 1, "in": 1, "under": 1, "citing": 1, "pub": 1, "l": 1, "no": 1, "stat": 1, "also": 1, "and": 1, "but": 1, "as": 1, "at": 1 };
+  var tokens = m[1].trim().split(/\s+/);
+  while (tokens.length > 2){
+    var t = tokens[0], low = t.toLowerCase().replace(/[^a-z]/g, "");
+    if (/^[a-z]/.test(t) || FILLER[low] || /\d/.test(t) || (t.length <= 3 && /\.$/.test(t))) tokens.shift();
+    else break;
+  }
+  return tokens.join(" ");
+}
+function parseLegalCitations(text){
+  var out = [], seen = {};
+  function add(o){
+    var key = o.legalType + ":" + o.citeString.toLowerCase().replace(/\s+/g, " ");
+    if (seen[key]) return;
+    seen[key] = 1;
+    o.kind = "legal"; o.status = "pending"; o.detail = ""; o.source = "";
+    o.title = o.caseName || o.citeString; o.author = ""; o.doi = null; o.arxiv = null; o.isbn = null; o.looksBook = false;
+    out.push(o);
+  }
+  var re = reporterPattern(), m;
+  while ((m = re.exec(text)) !== null && out.length < 60){
+    var reporter = m[2].replace(/\s+/g, " ").replace(/\. /g, ". ").trim();
+    /* normalise reporter spacing to the table spelling */
+    var canon = null;
+    ALL_REPORTERS.forEach(function(r){ if (!canon && r.replace(/\s+/g, " ") === reporter) canon = r; });
+    if (!canon){ var squashed = reporter.replace(/\s/g, ""); ALL_REPORTERS.forEach(function(r){ if (!canon && r.replace(/\s/g, "") === squashed) canon = r; }); }
+    reporter = canon || reporter;
+    var after = text.slice(m.index + m[0].length, m.index + m[0].length + 60);
+    var yearM = after.match(/^\s*(?:,\s*\d{1,5})?\s*\((?:[^)]*?)\b((?:17|18|19|20)\d{2})\)/);
+    var name = caseNameBefore(text, m.index);
+    var cite = m[1] + " " + reporter + " " + m[3];
+    add({ legalType: "case", citeString: cite, caseName: name, volume: parseInt(m[1], 10), reporter: reporter, page: parseInt(m[3], 10), year: yearM ? yearM[1] : "", raw: (name ? name + ", " : "") + cite + (yearM ? " (" + yearM[1] + ")" : "") });
+  }
+  var uscRe = /\b(\d{1,2})\s+U\.S\.C\.(?:A\.|S\.)?\s*§+\s*([0-9][0-9A-Za-z\-]*)/g;
+  while ((m = uscRe.exec(text)) !== null && out.length < 60){
+    add({ legalType: "usc", citeString: m[1] + " U.S.C. § " + m[2], uscTitle: parseInt(m[1], 10), section: m[2], year: "", raw: m[1] + " U.S.C. § " + m[2] });
+  }
+  var cfrRe = /\b(\d{1,2})\s+C\.?F\.?R\.?\s*(?:§|pt\.|part)?\s*([0-9]+(?:\.[0-9]+)*)/g;
+  while ((m = cfrRe.exec(text)) !== null && out.length < 60){
+    add({ legalType: "cfr", citeString: m[1] + " C.F.R. § " + m[2], cfrTitle: parseInt(m[1], 10), section: m[2], year: "", raw: m[1] + " C.F.R. § " + m[2] });
+  }
+  var frRe = /\b(\d{1,3})\s+(?:Fed\.\s*Reg\.|FR)\s+([0-9]{1,3}(?:,[0-9]{3})*|[0-9]{4,6})\b/g;
+  while ((m = frRe.exec(text)) !== null && out.length < 60){
+    var page = m[2].replace(/,/g, "");
+    var frAfter = text.slice(m.index + m[0].length, m.index + m[0].length + 50);
+    var frYearM = frAfter.match(/^\s*\((?:[^)]*?)\b((?:19|20)\d{2})\)/);
+    add({ legalType: "fedreg", citeString: m[1] + " FR " + page, volume: parseInt(m[1], 10), page: parseInt(page, 10), year: frYearM ? frYearM[1] : "", raw: m[1] + " Fed. Reg. " + m[2] + (frYearM ? " (" + frYearM[1] + ")" : "") });
+  }
+  var statRe = /\b(\d{1,3})\s+Stat\.\s+([0-9]{1,3}(?:,[0-9]{3})*|[0-9]{1,5})\b/g;
+  while ((m = statRe.exec(text)) !== null && out.length < 60){
+    add({ legalType: "stat", citeString: m[1] + " Stat. " + m[2].replace(/,/g, ""), volume: parseInt(m[1], 10), page: parseInt(m[2].replace(/,/g, ""), 10), year: "", raw: m[1] + " Stat. " + m[2] });
+  }
+  var plRe = /Pub\.\s*L\.\s*(?:No\.\s*)?(\d{1,3})-(\d{1,4})\b/g;
+  while ((m = plRe.exec(text)) !== null && out.length < 60){
+    add({ legalType: "publaw", citeString: "Pub. L. No. " + m[1] + "-" + m[2], congress: parseInt(m[1], 10), lawNum: parseInt(m[2], 10), year: "", raw: "Pub. L. No. " + m[1] + "-" + m[2] });
+  }
+  return out;
+}
+function legalStructureProblem(ref){
+  if (ref.legalType === "case"){
+    var info = REPORTERS[ref.reporter];
+    if (info){
+      if (ref.volume > info.maxVol) return "Volume " + ref.volume + " of " + info.label + " does not exist — the reporter has only reached about volume " + info.maxVol + ".";
+      if (ref.year){
+        var y = parseInt(ref.year, 10);
+        if (y < info.era[0] - 1 || (info.era[1] < 2100 && y > info.era[1] + 1)) return info.label + " was published " + info.era[0] + "–" + info.era[1] + " — it carries no " + y + " case. The reporter or the year is wrong.";
+      }
+    }
+    if (ref.year && (parseInt(ref.year, 10) < 1750 || parseInt(ref.year, 10) > new Date().getFullYear() + 1)) return "The year " + ref.year + " is not possible for a decided case.";
+    return "";
+  }
+  if (ref.legalType === "usc"){
+    if (!USC_TITLES[ref.uscTitle]) return "There is no Title " + ref.uscTitle + " of the U.S. Code — titles run from 1 to 54.";
+    return "";
+  }
+  if (ref.legalType === "cfr"){
+    if (ref.cfrTitle < 1 || ref.cfrTitle > 50) return "There is no Title " + ref.cfrTitle + " of the C.F.R. — titles run from 1 to 50.";
+    return "";
+  }
+  if (ref.legalType === "fedreg"){
+    var thisYear = new Date().getFullYear();
+    if (ref.volume < 1 || ref.volume > thisYear - 1935 + 1) return "Federal Register volume " + ref.volume + " does not exist — the Register began in 1936 (volume 1) and reaches volume " + (thisYear - 1935) + " in " + thisYear + ".";
+    if (ref.year && parseInt(ref.year, 10) - 1935 !== ref.volume) return "Volume " + ref.volume + " of the Federal Register is the " + (1935 + ref.volume) + " volume, not " + ref.year + " — the Register publishes exactly one volume per year, so the volume or the year is wrong.";
+    return "";
+  }
+  if (ref.legalType === "stat"){
+    if (ref.volume < 1 || ref.volume > 150) return "Statutes at Large volume " + ref.volume + " is outside the published run (volumes 1–~140).";
+    return "";
+  }
+  if (ref.legalType === "publaw"){
+    if (ref.congress < 1 || ref.congress > 120) return "There has been no " + ref.congress + "th Congress — Public Law numbers cannot carry it.";
+    return "";
+  }
+  return "";
+}
+function wikiApi(params){
+  var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+  return fetchJson("https://en.wikipedia.org/w/api.php?" + qs + "&format=json&origin=*");
+}
+function wikiFindCitation(citeString, nameHint){
+  /* Search Wikipedia for the exact citation string; a page whose text
+     carries the string itself is real corroboration. */
+  return wikiApi({ action: "query", list: "search", srsearch: '"' + citeString + '"', srlimit: "5" }).then(function(j){
+    var results = (j.query && j.query.search) || [];
+    var strip = function(s){ return String(s || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"'); };
+    var nameHit = null;
+    for (var i = 0; i < results.length; i++){
+      var r = results[i];
+      if (strip(r.snippet).indexOf(citeString) >= 0){
+        if (nameHint && normTitle(r.title) === normTitle(nameHint)) return { title: r.title, via: "Wikipedia" };
+        if (!nameHit) nameHit = { title: r.title, via: "Wikipedia" };
+      }
+    }
+    if (nameHit) return nameHit;
+    if (nameHint){
+      return wikiApi({ action: "query", prop: "extracts", explaintext: "1", exintro: "1", titles: nameHint }).then(function(j2){
+        var pages = (j2.query && j2.query.pages) || {};
+        var keys = Object.keys(pages);
+        for (var k = 0; k < keys.length; k++){
+          var pg = pages[keys[k]];
+          if (pg && pg.extract && pg.extract.indexOf(citeString) >= 0) return { title: pg.title, via: "Wikipedia" };
+          if (pg && pg.extract && nameHint) return { title: pg.title, via: "Wikipedia", nameOnly: true };
+        }
+        return null;
+      }).catch(function(){ return null; });
+    }
+    return null;
+  }).catch(function(){ return null; });
+}
+var ECFR_TITLES_P = null;
+function ecfrTitles(){
+  if (!ECFR_TITLES_P) ECFR_TITLES_P = fetchJson("https://www.ecfr.gov/api/versioner/v1/titles.json").then(function(j){ return j.titles || []; }).catch(function(e){ ECFR_TITLES_P = null; throw e; });
+  return ECFR_TITLES_P;
+}
+function checkCfrSection(ref){
+  return ecfrTitles().then(function(titles){
+    var t = null;
+    titles.forEach(function(x){ if (x.number === ref.cfrTitle) t = x; });
+    if (!t) return { status: "bad", source: "eCFR", detail: "Title " + ref.cfrTitle + " does not appear in the eCFR's title list — the C.F.R. has no such title in force." };
+    if (t.reserved) return { status: "warn", source: "eCFR", detail: "Title " + ref.cfrTitle + " (" + t.name + ") is reserved in the current eCFR — it holds no sections to cite." };
+    var dateStr = t.latest_issue_date || t.up_to_date_as_of || "2024-01-01";
+    var part = String(ref.section).split(".")[0];
+    var url = "https://www.ecfr.gov/api/versioner/v1/full/" + dateStr + "/title-" + ref.cfrTitle + ".xml?part=" + encodeURIComponent(part) + "&section=" + encodeURIComponent(ref.section);
+    return fetchText(url).then(function(xml){
+      if (xml.indexOf('N="' + ref.section + '"') >= 0 || xml.indexOf("§ " + ref.section) >= 0){
+        return { status: "ok", source: "eCFR", link: "https://www.ecfr.gov/current/title-" + ref.cfrTitle + "/section-" + ref.section, detail: "Verified via the eCFR — § " + ref.section + " exists in Title " + ref.cfrTitle + " (" + t.name + ") in the current Code of Federal Regulations." };
+      }
+      return { status: "warn", source: "eCFR", link: "https://www.ecfr.gov/current/title-" + ref.cfrTitle + "/section-" + ref.section, detail: "Title " + ref.cfrTitle + " (" + t.name + ") is real, and the eCFR answered, but the section text it returned did not name § " + ref.section + " — open the section to confirm." };
+    }).catch(function(e){
+      if (e && e.status === 404) return { status: "bad", source: "eCFR", detail: "Not found in the eCFR — Title " + ref.cfrTitle + " (" + t.name + ") has no § " + ref.section + ". The section number may be mistyped, repealed, or invented." };
+      throw e;
+    });
+  });
+}
+function checkFedReg(ref){
+  /* The Federal Register's search API does not index citation strings
+     (a search for a real "89 FR 60724" returns nothing), so a Fed. Reg.
+     cite is verified by volume–year math (done in the structure check)
+     plus open-record corroboration — never by that empty search. */
+  var cite = ref.volume + " FR " + ref.page;
+  var searchLink = "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=" + encodeURIComponent(ref.volume + " Fed. Reg. " + ref.page);
+  return wikiFindCitation(cite, "").then(function(hit){
+    if (hit && !hit.nameOnly){
+      return { status: "ok", source: "Wikipedia", link: "https://en.wikipedia.org/wiki/" + encodeURIComponent(hit.title.replace(/\s/g, "_")), detail: "Verified — the citation " + cite + " appears in the open record at \u201C" + hit.title + "\u201D, and its volume fits its year (volume " + ref.volume + " is the " + (1935 + ref.volume) + " Register). Follow the Federal Register search link to read the document itself." };
+    }
+    return { status: "warn", source: "Citation tables (on-device)", link: searchLink, detail: "Structurally sound — volume " + ref.volume + " is the " + (1935 + ref.volume) + " Federal Register, so the volume and year agree — but the Register offers no citation lookup a browser can query, and no open record corroborated this page. Open the Federal Register search link and confirm volume and page there." };
+  }).catch(function(){ return { status: "warn", source: "", link: searchLink, detail: "Could not be checked — the open record could not be reached. " + cite + " is structurally valid but unverified." }; });
+}
+function checkLegalReference(ref){
+  var problem = legalStructureProblem(ref);
+  if (problem){
+    ref.status = "bad"; ref.source = "Reporter tables (on-device)";
+    ref.detail = "Impossible as written — " + problem;
+    if (ref.legalType === "case" && ref.reporter === "U.S.") ref.link = "";
+    return Promise.resolve(ref);
+  }
+  function offlineWarn(link, what){
+    ref.status = "warn"; ref.source = ""; if (link) ref.link = link;
+    ref.detail = CIT_NET.reached
+      ? what
+      : "Could not be checked — the legal record could not be reached (a connection problem). This citation is unverified, not condemned; run the check again when you are back online.";
+    return ref;
+  }
+  if (ref.legalType === "cfr"){
+    return checkCfrSection(ref).then(function(v){
+      ref.status = v.status; ref.source = v.source; ref.detail = v.detail; if (v.link) ref.link = v.link; return ref;
+    }).catch(function(){ return offlineWarn("https://www.ecfr.gov/current/title-" + ref.cfrTitle + "/section-" + ref.section, "The eCFR could not be reached for this section — Title " + ref.cfrTitle + " is a real C.F.R. title, but § " + ref.section + " itself is unverified. Open the eCFR link to confirm it."); });
+  }
+  if (ref.legalType === "fedreg"){
+    return checkFedReg(ref).then(function(v){
+      ref.status = v.status; ref.source = v.source; ref.detail = v.detail; if (v.link) ref.link = v.link; return ref;
+    }).catch(function(){ return offlineWarn("", "The Federal Register index could not be reached — " + ref.citeString + " is a structurally valid citation (the Register's volumes fit its year), but it is unverified."); });
+  }
+  if (ref.legalType === "usc"){
+    var cornell = "https://www.law.cornell.edu/uscode/text/" + ref.uscTitle + "/" + encodeURIComponent(String(ref.section).split("-")[0]);
+    return wikiFindCitation(ref.citeString, "").then(function(hit){
+      if (hit && !hit.nameOnly){
+        ref.status = "ok"; ref.source = "Wikipedia"; ref.link = "https://en.wikipedia.org/wiki/" + encodeURIComponent(hit.title.replace(/\s/g, "_"));
+        ref.detail = "Verified — the citation " + ref.citeString + " (Title " + ref.uscTitle + ": " + USC_TITLES[ref.uscTitle] + ") appears in the open record at \u201C" + hit.title + "\u201D. The official text is on Cornell LII, linked from that record.";
+        return ref;
+      }
+      ref.status = "warn"; ref.source = "U.S. Code tables (on-device)"; ref.link = cornell;
+      ref.detail = "Structurally sound — Title " + ref.uscTitle + " is " + USC_TITLES[ref.uscTitle] + ", and the citation is well formed — but no open, browser-reachable index could machine-confirm § " + ref.section + " itself. Open the official text on Cornell LII to confirm the section." + (ref.uscTitle === 34 ? " Note: Title 34 was repealed in 1956; a modern cite to it is a red flag." : "");
+      return ref;
+    }).catch(function(){ return offlineWarn(cornell, "Title " + ref.uscTitle + " is " + USC_TITLES[ref.uscTitle] + ", but § " + ref.section + " could not be machine-confirmed."); });
+  }
+  if (ref.legalType === "case"){
+    var clLink = "https://www.courtlistener.com/?q=" + encodeURIComponent('"' + ref.citeString + '"') + "&type=o";
+    var cornellCase = ref.reporter === "U.S." ? "https://www.law.cornell.edu/supremecourt/text/" + ref.volume + "/" + ref.page : "";
+    return wikiFindCitation(ref.citeString, ref.caseName).then(function(hit){
+      if (hit && !hit.nameOnly){
+        ref.status = "ok"; ref.source = "Wikipedia"; ref.link = "https://en.wikipedia.org/wiki/" + encodeURIComponent(hit.title.replace(/\s/g, "_"));
+        ref.detail = "Verified via Wikipedia's case record — \u201C" + hit.title + "\u201D carries this exact citation, " + ref.citeString + (ref.year ? " (" + ref.year + ")" : "") + ". For the opinion text itself, CourtListener and Cornell LII hold it free.";
+        return ref;
+      }
+      return searchAllSources({ title: ref.caseName || ref.citeString, author: "", year: ref.year || "", raw: ref.raw, looksBook: false }).then(function(best){
+        if (best && ref.caseName){
+          ref.status = "warn"; ref.source = best.source; ref.link = clLink;
+          ref.detail = "The case name \u201C" + ref.caseName + "\u201D appears in the scholarly record (via " + best.source + "), so the case is likely real — but the citation " + ref.citeString + " itself was not confirmed there. Confirm volume and page in CourtListener before you rely on it.";
+          return ref;
+        }
+        ref.status = "warn"; ref.source = ""; ref.link = cornellCase || clLink;
+        ref.detail = "Not machine-verified — " + ref.citeString + " is a structurally valid citation" + (REPORTERS[ref.reporter] ? " (" + REPORTERS[ref.reporter].label + ", a real reporter, and the volume and year fit it)" : "") + ", but no open source a browser can query confirmed it. CourtListener, the largest free case-law database, now requires an account key for its machine API — open the search link and confirm this case there before you rely on it.";
+        return ref;
+      });
+    }).catch(function(){ return offlineWarn(cornellCase || clLink, "This case could not be machine-verified — the open legal record could not be reached."); });
+  }
+  /* Statutes at Large & Public Laws: structure + Wikipedia attempt, honest warn otherwise. */
+  var wikiCite = ref.legalType === "publaw" ? "Public Law " + ref.congress + "-" + ref.lawNum : ref.citeString;
+  return wikiFindCitation(wikiCite, "").then(function(hit){
+    if (hit && !hit.nameOnly){
+      ref.status = "ok"; ref.source = "Wikipedia"; ref.link = "https://en.wikipedia.org/wiki/" + encodeURIComponent(hit.title.replace(/\s/g, "_"));
+      ref.detail = "Verified — " + ref.citeString + " appears in the open record at \u201C" + hit.title + "\u201D.";
+      return ref;
+    }
+    ref.status = "warn"; ref.source = "Citation tables (on-device)"; ref.link = "";
+    ref.detail = ref.legalType === "publaw"
+      ? "Structurally sound — the " + ref.congress + "th Congress did enact numbered public laws — but no open, browser-reachable index could machine-confirm Public Law " + ref.congress + "-" + ref.lawNum + " itself. Confirm it on GovInfo or Congress.gov before you rely on it."
+      : "Structurally sound — Statutes at Large volume " + ref.volume + " is within the published run — but no open, browser-reachable index could machine-confirm this page. Confirm it on GovInfo before you rely on it.";
+    return ref;
+  }).catch(function(){ return offlineWarn("", "This citation could not be machine-verified — the open record could not be reached."); });
 }
 
 /* ---------- plagiarism / similarity ---------- */
@@ -1661,12 +1982,12 @@ function renderCitations(refs, cross){
   if (!refs.length){
     scoreHead("citNum", "citLbl", "—", "None found", "warn");
     $("citDesc").textContent = "No reference list was found in your text. Add one at the end, under a \u201CReferences\u201D heading.";
-    body.innerHTML = '<p class="empty">Verity looks for a reference list (a \u201CReferences\u201D heading, or entries with a year in brackets or a DOI). None was found in this text, so there was nothing to check.</p>';
+    body.innerHTML = '<p class="empty">Verity looks for a reference list (a \u201CReferences\u201D heading, or entries with a year in brackets or a DOI) and scans the whole text for legal citations (cases, U.S. Code, C.F.R. and kin). Neither was found in this text, so there was nothing to check.</p>';
     return;
   }
   if (pending){
     scoreHead("citNum", "citLbl", "…", "Checking", "warn");
-    $("citDesc").textContent = "Checking each reference against Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books — six at a time. Verdicts appear below as they land.";
+    $("citDesc").textContent = "Checking each reference against the public record — Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books for scholarly works; the eCFR and Wikipedia's case record for legal citations — six at a time. Verdicts appear below as they land.";
   } else {
     var ok = refs.filter(function(r){ return r.status === "ok"; }).length;
     var bad = refs.filter(function(r){ return r.status === "bad"; }).length;
@@ -1677,14 +1998,17 @@ function renderCitations(refs, cross){
       : warnN ? ok + " of " + refs.length + " references verified outright; " + warnN + " found with details that differ from the record — review those below."
       : "Every reference was found in the scholarly record and matches it. Nicely kept list.";
   }
-  var html = '<p class="note"><strong>How this check works:</strong> each reference is looked up in the public scholarly record — Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books. DOI and arXiv IDs resolve directly first; everything else is searched by title, author and year. Every verdict names the source it came from, and the record link on each entry opens that source so you can see for yourself.</p>';
+  var html = '<p class="note"><strong>How this check works:</strong> scholarly references are looked up in the public scholarly record — Crossref, DataCite, OpenAlex, arXiv, Open Library and Google Books. DOI and arXiv IDs resolve directly first; everything else is searched by title, author and year. <strong>Legal citations</strong> — cases, U.S. Code, C.F.R., Federal Register, Statutes at Large, Public Laws — are first validated against the reporter tables (a citation to a volume or year a reporter never reached cannot be real), then checked live: Federal Register cites by volume–year validation and open-record corroboration, C.F.R. sections live against the eCFR, cases and statutes against Wikipedia\u2019s case record and the scholarly record. Every verdict names the source it came from, and the record link on each entry opens that source so you can see for yourself.</p>';
+  var LEGAL_LABELS = { "case": "Case", "usc": "U.S. Code", "cfr": "C.F.R.", "fedreg": "Federal Register", "stat": "Statutes at Large", "publaw": "Public Law" };
   refs.forEach(function(r){
     var chip = r.status === "ok" ? '<span class="chip good">Verified</span>'
       : r.status === "bad" ? '<span class="chip bad">Not found</span>'
       : r.status === "pending" ? '<span class="chip idle">Checking…</span>'
+      : r.kind === "legal" ? '<span class="chip warn">Not machine-verified</span>'
       : '<span class="chip warn">Details differ</span>';
-    html += '<div class="ev"><div class="txt">' + chip + " " + esc(r.raw) + '</div>' +
-      (r.detail ? '<p class="meta">' + esc(r.detail) + (r.link ? ' <a href="' + esc(r.link) + '" target="_blank" rel="noopener">Open the record</a>' : "") + '</p>' : "") + '</div>';
+    var typeChip = r.kind === "legal" ? ' <span class="chip idle">' + (LEGAL_LABELS[r.legalType] || "Legal") + '</span>' : "";
+    html += '<div class="ev"><div class="txt">' + chip + typeChip + " " + esc(r.raw) + '</div>' +
+      (r.detail ? '<p class="meta">' + esc(r.detail) + (r.link ? ' <a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + (r.kind === "legal" && r.status === "warn" ? "Open the record / search" : "Open the record") + '</a>' : "") + '</p>' : "") + '</div>';
   });
   if (cross && (cross.missing.length || cross.uncited.length)){
     html += '<div class="signal"><div class="row"><span class="name">Citations vs. reference list</span></div><p class="why">Every in-text citation should have a reference entry, and every entry should be cited.</p>';
@@ -1746,7 +2070,7 @@ function runCheck(){
   var parts = splitRefs(text);
   var prose = analyzeProse(parts.body);
   var mech = analyzeMechanics(text, prose);
-  var refs = parseReferences(parts.refsText, text);
+  var refs = mergeLegalRefs(parseReferences(parts.refsText, text), text);
   var cross = crossCheck(parts.body, refs);
   var cmp = $("comparison").value;
   var sim = cmp.trim() ? similarity(text, cmp) : null;
@@ -1790,7 +2114,7 @@ function buildReport(){
   L.push("Citations: " + R.refs.filter(function(r){ return r.status === "ok"; }).length + " of " + R.refs.length + " verified against the scholarly record.");
   L.push("Text: " + p.totalWords + " words, " + p.sentences.length + " sentences (reference list excluded from style counts)");
   L.push("");
-  L.push("CITATIONS: " + R.refs.filter(function(r){ return r.status === "ok"; }).length + " of " + R.refs.length + " verified against the scholarly record (Crossref, DataCite, OpenAlex, arXiv, Open Library, Google Books)");
+  L.push("CITATIONS: " + R.refs.filter(function(r){ return r.status === "ok"; }).length + " of " + R.refs.length + " verified against the public record (scholarly: Crossref, DataCite, OpenAlex, arXiv, Open Library, Google Books; legal: eCFR, Wikipedia case record, on-device reporter tables)");
   R.refs.forEach(function(r){ L.push("  [" + r.status.toUpperCase() + "] " + r.raw + (r.detail ? "\n      " + r.detail : "")); });
   if (R.cross.missing.length) L.push("  Cited in text but missing from list: " + R.cross.missing.join("; "));
   if (R.cross.uncited.length) L.push("  In list but never cited: " + R.cross.uncited.join("; "));
@@ -1830,7 +2154,7 @@ function download(name, content, type){
 
 /* ---------- wiring ---------- */
 var PROOF_TEXT = [
-  "In today's fast-paced world, it is important to note that attention mechanisms have reshaped the landscape of modern machine learning (Vaswani et al., 2017). Furthermore, the transformer stands as a pivotal testament to the power of self-attention, and researchers continue to delve into its intricate design. The model may perhaps possibly foster further gains in translation, and it might generally tend to improve results across tasks. Every sentence here runs at a similar steady length. The rhythm of the prose stays even and smooth throughout. Nothing in the cadence rises or falls very much at all. The standard textbook treatment of the field remains a useful grounding for all of this work (Goodfellow et al., 2016). A newer framework claims the same machinery can even audit citations themselves (Castellan & Okafor, 2023).",
+  "In today's fast-paced world, it is important to note that attention mechanisms have reshaped the landscape of modern machine learning (Vaswani et al., 2017). Furthermore, the transformer stands as a pivotal testament to the power of self-attention, and researchers continue to delve into its intricate design. The model may perhaps possibly foster further gains in translation, and it might generally tend to improve results across tasks. Every sentence here runs at a similar steady length. The rhythm of the prose stays even and smooth throughout. Nothing in the cadence rises or falls very much at all. The standard textbook treatment of the field remains a useful grounding for all of this work (Goodfellow et al., 2016). A newer framework claims the same machinery can even audit citations themselves (Castellan & Okafor, 2023). The law half of the test cites the equal-protection landmark Brown v. Board of Education, 347 U.S. 483 (1954), a civil-rights claim under 42 U.S.C. § 1983, an asbestos rule at 40 C.F.R. § 61.141, and a transit case, Hargrove v. Meridian Transit Authority, 999 U.S. 1234 (2019).",
   "",
   "References",
   "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998-6008. arXiv:1706.03762",
@@ -2185,7 +2509,7 @@ function renderBookReport(){
     + '<div class="tile"><p class="cap">Total words</p><div class="big">' + totalWords.toLocaleString() + '</div><p class="explain">Across all parts checked.</p></div>'
     + '<div class="tile"><p class="cap">Parts checked</p><div class="big">' + BOOK.parts.length + '</div><p class="explain">' + (BOOK.detected ? "Chapters / chapter parts." : "Numbered sections (no headings found).") + '</p></div>'
     + '<div class="tile"><p class="cap">AI detector — whole book</p><div class="big ' + band(wAvg) + '">' + wAvg + '<small> / 100</small></div><p class="explain">Word-weighted average of the per-part scores. ' + (wAvg < 25 ? "Reads naturally overall." : wAvg < 55 ? "Some AI-style patterns overall." : "Strong AI-style patterns overall.") + '</p></div>'
-    + '<div class="tile"><p class="cap">Citations</p><div class="big">' + (refs.length ? ver + '<small> / ' + refs.length + '</small>' : "—") + '</div><p class="explain">' + (refs.length ? (ver + " verified against the scholarly record" + (nf ? " · " + nf + " not found — check those first" : "") + (pend ? " · still checking…" : "") + ".") : "No reference list found in the book.") + '</p></div>'
+    + '<div class="tile"><p class="cap">Citations</p><div class="big">' + (refs.length ? ver + '<small> / ' + refs.length + '</small>' : "—") + '</div><p class="explain">' + (refs.length ? (ver + " verified against the scholarly and legal record" + (nf ? " · " + nf + " not found — check those first" : "") + (pend ? " · still checking…" : "") + ".") : "No reference list or legal citations found in the book.") + '</p></div>'
     + '<div class="tile"><p class="cap">Mechanical slips</p><div class="big">' + mechTotal + '</div><p class="explain">Repeated words, spacing, capitalisation and over-long sentences, all parts combined.</p></div>'
     + '<div class="tile"><p class="cap">Parts needing attention</p><div class="big ' + (flagged.length ? "warn" : "good") + '">' + flagged.length + '</div><p class="explain">' + (flagged.length ? "Flagged below with the reason for each." : "No part crossed a flag threshold.") + '</p></div>'
     + '</div>';
@@ -2206,7 +2530,7 @@ function renderBookReport(){
   if (refs.length){
     html += '<h3 style="font-family:\'IBM Plex Serif\',Georgia,serif;font-size:18px;margin:16px 0 6px;">Book citations</h3>';
     refs.forEach(function(r){
-      var chip = r.status === "ok" ? '<span class="chip good">Verified</span>' : r.status === "bad" ? '<span class="chip bad">Not found</span>' : r.status === "pending" ? '<span class="chip idle">Checking…</span>' : '<span class="chip warn">Details differ</span>';
+      var chip = r.status === "ok" ? '<span class="chip good">Verified</span>' : r.status === "bad" ? '<span class="chip bad">Not found</span>' : r.status === "pending" ? '<span class="chip idle">Checking…</span>' : r.kind === "legal" ? '<span class="chip warn">Not machine-verified</span>' : '<span class="chip warn">Details differ</span>';
       html += '<div class="ev"><div class="txt">' + chip + " " + esc(r.raw) + '</div>' + (r.detail ? '<p class="meta">' + esc(r.detail) + (r.link ? ' <a href="' + esc(r.link) + '" target="_blank" rel="noopener">Open the record</a>' : "") + '</p>' : "") + '</div>';
     });
   }
@@ -2221,7 +2545,7 @@ function buildBookReportText(){
     L.push((i + 1) + ". " + pt.title + " — " + pt.prose.totalWords + " words, AI " + pt.prose.overall + "/100, mechanics " + pt.mech.total + " slips" + (pt.reasons.length ? " — FLAGGED: " + pt.reasons.join("; ") : ""));
   });
   L.push("");
-  L.push("CITATIONS: " + (BOOK.refs || []).filter(function(r){ return r.status === "ok"; }).length + " of " + (BOOK.refs || []).length + " verified against the scholarly record");
+  L.push("CITATIONS: " + (BOOK.refs || []).filter(function(r){ return r.status === "ok"; }).length + " of " + (BOOK.refs || []).length + " verified against the scholarly and legal record");
   (BOOK.refs || []).forEach(function(r){ L.push("  [" + r.status.toUpperCase() + "] " + r.raw + (r.detail ? "\n      " + r.detail : "")); });
   L.push("", "Copyright © 2026 Obed Mireku · Esnak Verity — All Rights Reserved.");
   return L.join("\n");
@@ -2261,7 +2585,7 @@ function runBook(){
     });
     return chain.then(function(){
       var partsAll = splitRefs(fullText);
-      BOOK.refs = parseReferences(partsAll.refsText, fullText);
+      BOOK.refs = mergeLegalRefs(parseReferences(partsAll.refsText, fullText), fullText);
       renderBookReport();
       if (!BOOK.refs.length){ setBookProgress(100, "Done — " + split.parts.length + " part(s) checked. No reference list was found in the book."); btn.disabled = false; btn.textContent = "Check whole book"; return; }
       setBookProgress(90, "Parts done. Now checking " + BOOK.refs.length + " citation(s) against the scholarly record…");
