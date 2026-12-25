@@ -39,6 +39,7 @@ from pathlib import Path
 
 from .cite import CitationChecker, parse_reference, run_cite
 from .grammar import run_grammar
+from .legal import LegalChecker
 from .similar import (compare, fingerprints, load_corpus, tokenize,
                       _is_attributed, _spans_from_shared)
 from .style import run_style
@@ -484,6 +485,13 @@ def attention_reasons(chapter: dict) -> list[str]:
     if orphans:
         reasons.append(f"{len(orphans)} in-text citation(s) with no "
                        "reference-list entry")
+    legal_counts = (cite.get("legal") or {}).get("counts") or {}
+    if legal_counts.get("NOT FOUND"):
+        reasons.append(f"{legal_counts['NOT FOUND']} legal citation(s) "
+                       "NOT FOUND in CourtListener's corpus")
+    if legal_counts.get("MISMATCH"):
+        reasons.append(f"{legal_counts['MISMATCH']} legal citation(s) "
+                       "MISMATCH the case at the cited address")
     internal = chapter.get("similar_internal") or {}
     if internal.get("overlap_percent", 0) >= INTERNAL_OVERLAP_FLAG:
         reasons.append(f"{internal['overlap_percent']}% of this chapter also "
@@ -557,6 +565,37 @@ def rollup_book(chapter_results: list[dict]) -> dict:
     for entry in master.values():
         verdict_counts[entry["status"]] = verdict_counts.get(entry["status"], 0) + 1
 
+    # Legal citations roll up the same way, keyed by reporter address
+    # (or statute / case name for the unverifiable kinds).
+    legal_master: dict[str, dict] = {}
+    for ch in chapter_results:
+        legal = (ch.get("cite") or {}).get("legal") or {}
+        for v in legal.get("verdicts", []):
+            key = f"{v['kind']}:{v['cite_string']}"
+            entry = legal_master.get(key)
+            if entry is None:
+                entry = legal_master[key] = {
+                    "key": key,
+                    "label": v["label"],
+                    "cite_string": v["cite_string"],
+                    "kind": v["kind"],
+                    "status": v["status"],
+                    "url": v["url"],
+                    "chapters": [],
+                    "occurrences": 0,
+                }
+            entry["occurrences"] += v.get("occurrences", 1)
+            if ch["title"] not in entry["chapters"]:
+                entry["chapters"].append(ch["title"])
+            if _STATUS_RANK.get(v["status"], 9) \
+                    < _STATUS_RANK.get(entry["status"], 9):
+                entry["status"] = v["status"]
+                entry["url"] = v["url"] or entry["url"]
+    legal_counts: dict[str, int] = {}
+    for entry in legal_master.values():
+        legal_counts[entry["status"]] = \
+            legal_counts.get(entry["status"], 0) + 1
+
     internal_pcts = [c["similar_internal"]["overlap_percent"]
                      for c in chapter_results if c.get("similar_internal")]
     external = [c["similar_external"] for c in chapter_results
@@ -585,6 +624,10 @@ def rollup_book(chapter_results: list[dict]) -> dict:
             for c in chapter_results),
         "ai_ism_total": sum((c.get("style") or {}).get("ai_ism_total", 0)
                             for c in chapter_results),
+        "legal_unique": len(legal_master),
+        "legal_counts_unique": legal_counts,
+        "legal_master": sorted(legal_master.values(),
+                               key=lambda e: e["label"].lower()),
     }
 
 
@@ -625,6 +668,7 @@ def run_book(source: str | Path,
              lt_url: str | None = None,
              language: str = "en-US",
              grammar_enabled: bool = True,
+             legal: bool = True,
              min_chapter_words: int = DEFAULT_MIN_CHAPTER_WORDS,
              section_words: int = DEFAULT_SECTION_WORDS,
              pages_per_section: int = DEFAULT_PAGES_PER_SECTION,
@@ -653,11 +697,12 @@ def run_book(source: str | Path,
 
     options = {
         "offline": offline, "language": language, "lt_url": lt_url or "",
-        "grammar": grammar_enabled,
+        "grammar": grammar_enabled, "legal": legal,
         "corpus": _corpus_signature(corpus_dir) if corpus else "",
     }
     ckpt_dir = _checkpoint_dir()
     checker = CitationChecker(use_cache=use_cache)
+    legal_checker = LegalChecker(use_cache=use_cache)
 
     chapter_results: list[dict] = []
     resumed = 0
@@ -681,7 +726,8 @@ def run_book(source: str | Path,
                 "words": _word_count(ch.text),
                 "start_page": ch.start_page,
                 "end_page": ch.end_page,
-                "cite": run_cite(ch.text, checker=checker, offline=offline),
+                "cite": run_cite(ch.text, checker=checker, offline=offline,
+                                 legal=legal, legal_checker=legal_checker),
                 "style": run_style(ch.text),
                 "grammar": _run_grammar(ch.text, offline, grammar_enabled,
                                         lt_url, language),
@@ -716,7 +762,8 @@ def run_book(source: str | Path,
         "resumed_chapters": resumed,
         "totals": totals,
         "book_style": run_style(full_text),
-        "sources_unavailable": dict(checker.unavailable),
+        "sources_unavailable": {**checker.unavailable,
+                                **legal_checker.unavailable},
         "chapters": chapter_results,
     }
 
@@ -759,6 +806,14 @@ def book_markdown(report: dict) -> str:
     for status in ("VERIFIED", "MISMATCH", "NOT FOUND", "SKIPPED"):
         if vc.get(status):
             lines.append(f"  - {status}: **{vc[status]}**")
+    if totals.get("legal_unique"):
+        lc = totals["legal_counts_unique"]
+        legal_summary = ", ".join(
+            f"{status} {lc[status]}"
+            for status in ("VERIFIED", "MISMATCH", "NOT FOUND", "SKIPPED")
+            if lc.get(status))
+        lines.append(f"- Legal citations: **{totals['legal_unique']} "
+                     f"unique** ({legal_summary})")
     lines.append(f"- Internal duplication: mean "
                  f"{totals['internal_overlap_mean_percent']}% of a chapter "
                  f"appears elsewhere in the book (max "
@@ -819,6 +874,17 @@ def book_markdown(report: dict) -> str:
                      f"{', '.join(e['chapters'])} |")
     lines.append("")
 
+    if totals.get("legal_master"):
+        lines.append("## Master legal-citation table (deduplicated)")
+        lines.append("")
+        lines.append("| Legal citation | Status | CourtListener | Chapters |")
+        lines.append("|-----------|--------|--------|----------|")
+        for e in totals["legal_master"]:
+            link = f"[cluster]({e['url']})" if e.get("url") else ""
+            lines.append(f"| {e['label']} | {e['status']} | {link} | "
+                         f"{', '.join(e['chapters'])} |")
+        lines.append("")
+
     lines.append("## Chapter detail")
     for ch in report["chapters"]:
         lines.append("")
@@ -856,6 +922,34 @@ def _chapter_markdown(ch: dict) -> list[str]:
                     if v["status"] == "VERIFIED"]
         if verified:
             out.append(f"- Verified: {', '.join(v['label'] for v in verified)}")
+        legal = cite.get("legal") or {}
+        if legal:
+            lcounts = legal.get("counts", {})
+            lsummary = ", ".join(f"{k} {v}" for k, v in
+                                  sorted(lcounts.items()))
+            out.append(f"**Legal citations:** "
+                       f"{legal.get('citations_found', 0)} found "
+                       f"({lsummary})")
+            for src, why in (legal.get("sources_unavailable") or {}).items():
+                out.append(f"- Source unavailable this run: {src} ({why})")
+            for v in legal.get("verdicts", []):
+                if v["status"] == "VERIFIED":
+                    continue
+                out.append(f"- [{v['status']}] {v['label']}: "
+                           f"“{v['citation'][:160]}”")
+                if v["status"] == "MISMATCH":
+                    out.append(f"  - Record at this address: "
+                               f"“{v['matched_case_name']}” "
+                               f"({v['date_filed']})")
+                    for d in v["differences"]:
+                        out.append(f"  - Difference: {d}")
+                if v.get("note"):
+                    out.append(f"  - _{v['note']}_")
+            lverified = [v for v in legal.get("verdicts", [])
+                         if v["status"] == "VERIFIED"]
+            if lverified:
+                out.append(f"- Verified legal: "
+                           f"{', '.join(v['label'] for v in lverified)}")
     style = ch.get("style") or {}
     if style:
         out.append(f"**Style:** {style['words']:,} words · AI-isms "

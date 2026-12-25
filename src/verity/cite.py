@@ -52,7 +52,7 @@ ARXIV_URL = "https://export.arxiv.org/api/query"
 GOOGLE_BOOKS_URL = "https://www.googleapis.com/books/v1/volumes"
 OPENLIBRARY_URL = "https://openlibrary.org/search.json"
 DATACITE_URL = "https://api.datacite.org/dois"
-USER_AGENT = "EsnakVerity/0.3 (personal manuscript-integrity tool)"
+USER_AGENT = "EsnakVerity/0.4 (personal manuscript-integrity tool)"
 TITLE_VERIFIED = 0.82
 TITLE_CLOSE = 0.55
 
@@ -948,7 +948,8 @@ class CitationChecker:
 
 
 def run_cite(text: str, checker: CitationChecker | None = None,
-             offline: bool = False) -> dict:
+             offline: bool = False, legal: bool = True,
+             legal_checker=None) -> dict:
     refs = extract_references(text)
     intext = extract_intext_citations(text)
     verdicts: list[Verdict] = []
@@ -964,6 +965,22 @@ def run_cite(text: str, checker: CitationChecker | None = None,
     counts: dict[str, int] = {}
     for v in verdicts:
         counts[v.status] = counts.get(v.status, 0) + 1
+    # Legal citations are a separate apparatus (case law, statutes):
+    # verified against CourtListener by the legal module, and reported
+    # in their own section below. (Imported here, not at module top:
+    # legal.py imports title_similarity from this module.)
+    legal_report = None
+    legal_parties: set[str] = set()
+    if legal:
+        from .legal import case_party_surnames_from_names, run_legal
+        legal_report = run_legal(text, checker=legal_checker,
+                                 offline=offline)
+        legal_parties = case_party_surnames_from_names(
+            [v["case_name"] for v in legal_report["verdicts"]])
+    combined_counts = dict(counts)
+    if legal_report:
+        for status, n in legal_report["counts"].items():
+            combined_counts[status] = combined_counts.get(status, 0) + n
     # In-text citations with no matching reference-list entry (and vice versa).
     ref_keys = {(r.first_author, r.year) for r in refs}
     orphan_intext = []
@@ -974,6 +991,10 @@ def run_cite(text: str, checker: CitationChecker | None = None,
             who = re.split(r"\s+(?:and|&)\s+", who)[0]
             surname = who.split(",")[0].split()[-1].lower().strip(" .") \
                 if who.split() else ""
+            if surname and surname in legal_parties:
+                # A narrative case cite ("…Arizona (1966)"), not an
+                # orphan scholarly citation: the legal pass owns it.
+                continue
             if surname and (surname, int(m.group(2))) not in ref_keys:
                 orphan_intext.append(cit)
     return {
@@ -981,6 +1002,8 @@ def run_cite(text: str, checker: CitationChecker | None = None,
         "references_found": len(refs),
         "intext_citations_found": len(intext),
         "counts": counts,
+        "combined_counts": combined_counts,
+        "legal": legal_report,
         "sources_consulted": ["DOI (Crossref/DataCite)", "Crossref", "arXiv",
                               "Google Books", "Open Library", "OpenAlex"],
         "sources_unavailable": sources_unavailable,

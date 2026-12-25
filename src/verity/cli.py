@@ -1,6 +1,6 @@
 """Esnak Verity command line.
 
-  verity cite    MANUSCRIPT                 verify references (DOI, Crossref, arXiv, books, OpenAlex)
+  verity cite    MANUSCRIPT                 verify references (DOI, Crossref, arXiv, books, OpenAlex) and legal citations (CourtListener)
   verity similar MANUSCRIPT --corpus DIR    winnowing similarity vs a local corpus
   verity style   MANUSCRIPT                 style & voice audit (flags, never rewrites)
   verity grammar MANUSCRIPT                 LanguageTool grammar check
@@ -61,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="Do not call the APIs; mark every reference SKIPPED")
     p_cite.add_argument("--no-cache", action="store_true",
                         help="Ignore the on-disk API result cache")
+    p_cite.add_argument("--no-legal", action="store_true",
+                        help="Skip the legal-citation pass (CourtListener)")
 
     p_sim = sub.add_parser("similar", help="Similarity check against a local corpus")
     common(p_sim)
@@ -83,6 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--corpus", default=None)
     p_audit.add_argument("--offline", action="store_true")
     p_audit.add_argument("--no-cache", action="store_true")
+    p_audit.add_argument("--no-legal", action="store_true",
+                         help="Skip the legal-citation pass (CourtListener)")
     p_audit.add_argument("--lt-url", default=None)
     p_audit.add_argument("--language", default="en-US")
 
@@ -98,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
                              "similarity checks")
     p_book.add_argument("--offline", action="store_true")
     p_book.add_argument("--no-cache", action="store_true")
+    p_book.add_argument("--no-legal", action="store_true",
+                        help="Skip the legal-citation pass (CourtListener)")
     p_book.add_argument("--lt-url", default=None)
     p_book.add_argument("--language", default="en-US")
     p_book.add_argument("--no-grammar", action="store_true",
@@ -117,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.source, corpus_dir=args.corpus, offline=args.offline,
                 use_cache=not args.no_cache, lt_url=args.lt_url,
                 language=args.language, grammar_enabled=not args.no_grammar,
+                legal=not args.no_legal,
                 use_checkpoints=not args.fresh, progress=_progress)
         except (UnsupportedFileError, OSError, ValueError) as exc:
             print(f"error: {exc}", file=sys.stderr)
@@ -131,7 +138,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "cite":
         checker = CitationChecker(use_cache=not args.no_cache)
-        report = run_cite(text, checker=checker, offline=args.offline)
+        report = run_cite(text, checker=checker, offline=args.offline,
+                          legal=not args.no_legal)
         return _emit(_wrap(report, args.manuscript), args)
     if args.command == "similar":
         report = run_similar(text, args.corpus, args.manuscript)
@@ -145,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "audit":
         report = run_audit(text, args.manuscript, corpus_dir=args.corpus,
                            offline=args.offline, lt_url=args.lt_url,
-                           use_cache=not args.no_cache, language=args.language)
+                           use_cache=not args.no_cache, language=args.language,
+                           legal=not args.no_legal)
         return _emit(report, args)
     return 2
 

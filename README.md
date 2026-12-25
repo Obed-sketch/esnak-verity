@@ -10,7 +10,7 @@ Grammarly, and the AI-detector sites claim to answer — with its evidence
 shown, per item, instead of a bare score.
 
 ```bash
-verity cite    manuscript.md                  # verify every reference
+verity cite    manuscript.md                  # verify every reference + legal citation
 verity similar manuscript.md --corpus books/  # overlap vs. your own corpus
 verity style   manuscript.md                  # style & voice audit
 verity grammar manuscript.md                  # grammar check (LanguageTool)
@@ -77,6 +77,46 @@ Lookups run in parallel with per-source pacing, and every API result is
 cached on disk (`~/.cache/verity`): a 30-reference chapter audit takes
 ~45 s cold and ~3 s warm (v0.1.0, serial, took ~4 minutes). `--offline`
 skips the network entirely; `--no-cache` forces fresh lookups.
+
+#### Legal citations — CourtListener (v0.4)
+
+Law books cite a different apparatus: cases in the text, not APA
+entries in a list. The cite pass therefore also extracts **legal
+citations** — case citations with reporter cites (federal, regional,
+and state reporters; parallel cites merged into one case, pincites
+recognised), case names attached where the text gives them, name-only
+case mentions, and **U.S.C. statutory citations** — and verifies the
+case citations against **CourtListener** (Free Law Project), whose
+citation-lookup API parses text with Eyecite and matches each
+citation against its corpus of tens of millions of citations.
+Reports separate the two apparatuses into *Scholarly references* and
+*Legal citations* sections, with combined counts; narrative case
+cites ("…Arizona (1966)") are owned by the legal pass and no longer
+count as orphan scholarly citations. `--no-legal` skips the pass.
+
+Legal verdicts:
+
+- **VERIFIED** — the case is in CourtListener at the cited reporter
+  address and the cited name/year agree; the canonical case name,
+  court, decision date, and CourtListener cluster ID/URL are printed.
+- **MISMATCH** — the address resolves, but to a different case than
+  the one cited (name or year differs; differences printed). A real
+  address wearing an invented case name is the hallucinated-citation
+  signature in law.
+- **NOT FOUND** — no match in the corpus, with the standing caveat:
+  coverage is deep for federal appellate and state supreme courts,
+  thinner for some state trial and older courts, so absence is not
+  proof of fabrication.
+- **SKIPPED** — name-only mentions (no reporter address to resolve),
+  statutory citations (the citation-lookup API covers case law, not
+  statutes), offline mode, or CourtListener unavailable.
+
+**Auth reality:** every CourtListener REST v4 endpoint answers
+anonymous calls with HTTP 401 (checked live) — there is no anonymous
+tier. A free account token enables verification; set
+`$VERITY_COURTLISTENER_TOKEN`. Without one, legal citations are
+still extracted and listed, CourtListener is reported unavailable
+with the reason, and verdicts are SKIPPED — never guessed.
 
 ### `verity similar` — similarity checker
 
@@ -150,10 +190,13 @@ the LanguageTool module (the rest of the audit still runs per
 chapter).
 
 Attention thresholds (a chapter is flagged when any is crossed):
-a NOT FOUND or MISMATCH reference; an in-text citation with no
-reference-list entry; ≥2% of the chapter duplicated elsewhere in the
-book; ≥5% external-corpus overlap (or ≥1% with unattributed passages);
-≥5 AI-ism hits; or the grammar service being unavailable.
+a NOT FOUND or MISMATCH reference; a legal citation NOT FOUND in
+CourtListener or MISMATCHing the case at its address; an in-text
+citation with no reference-list entry; ≥2% of the chapter duplicated
+elsewhere in the book; ≥5% external-corpus overlap (or ≥1% with
+unattributed passages); ≥5 AI-ism hits; or the grammar service being
+unavailable. The book report also carries a deduplicated master
+legal-citation table alongside the master reference table.
 
 ## Copied strengths, improved weaknesses
 
@@ -232,14 +275,33 @@ they fail their users:
   ranges) makes a bad split visible at a glance, and no text is ever
   lost by a bad split — only grouped differently. A folder of chapter
   files is always exact.
-- **Reference extraction expects an APA-shaped list.** The cite module
-  reads a section headed "References" (or APA-shaped paragraphs). A
-  law book whose apparatus is case citations in the text, with
-  bibliographies under other headings ("Psychology References",
-  "Screen References"), yields few extractable references — its
-  in-text citations are then reported as orphans, which means "no
-  matching APA list entry was found", not "this case does not exist".
-  Legal citations are not verified against any legal database.
+- **Reference extraction expects an APA-shaped list.** The scholarly
+  module reads a section headed "References" (or APA-shaped
+  paragraphs). A law book whose apparatus is case citations in the
+  text, with bibliographies under other headings ("Psychology
+  References", "Screen References"), yields few extractable
+  scholarly references — the sources it cites in text without list
+  entries are still reported as orphans, which means "no matching
+  APA list entry was found", not "this source does not exist".
+- **Legal verification needs a CourtListener token, and its corpus
+  has edges.** CourtListener's API rejects anonymous calls outright
+  (HTTP 401), so without `$VERITY_COURTLISTENER_TOKEN` the legal
+  pass extracts and lists but does not verify. With a token, free
+  accounts are throttled (the citation-lookup API also caps at 250
+  citations per request and 60 valid citations per minute; Verity
+  batches under both and caches every result). The corpus is deep
+  for federal appellate and state supreme courts, thinner for some
+  state trial courts, older nominates, and very recent decisions;
+  a NOT FOUND legal verdict carries that caveat in the report.
+  Statutory citations are extracted and listed but **not** verified —
+  CourtListener's citation-lookup covers case law, not statutes —
+  and neither are Id. or supra citations. Legal extraction is a
+  curated-reporter regex, not Eyecite: an obscure reporter
+  abbreviation outside the list will be missed, and name-only case
+  mentions harvested from prose can occasionally sweep in a
+  neighbouring word (they are listed as unverifiable mentions, so
+  the cost of a miss is cosmetic). Some PDF text layers encode "§"
+  as a control character; the U.S.C. extractor accepts that marker.
 
 ## Install
 
@@ -282,6 +344,21 @@ book-wide, 599 grammar findings. A full re-run with all chapters
 checkpointed completed in ~1 s against 261 s cold, with identical
 content. Google Books and OpenAlex were rate-limited (HTTP 429) for
 that run and are named as unavailable in the report, as designed.
+
+The legal pass has its own fixture (`tests/fixtures/legal_fixture.md`):
+three real cases (Miranda, Brown, Chevron) and one invented case
+(Mireku v. Board of Regents, 999 U.S. 123 (2024)). Against a mocked
+CourtListener session built from the documented response shape, the
+real three come back VERIFIED and the invented one NOT FOUND; the
+live version of that test runs only when
+`$VERITY_COURTLISTENER_TOKEN` is set, because the API rejects
+anonymous calls. The v0.4.0 acceptance run on Criminal Law Vol. 1 —
+the book whose 79 "orphan" in-text citations were mostly unverified
+case law — is written up in `examples/legal-crim-vol1.md`: 211
+unique legal citations extracted (139 cases, 35 U.S.C. cites, 37
+name-only mentions), all honestly SKIPPED without a token, and the
+orphan count down from 79 to 49, the remainder being genuine
+scholarly-apparatus findings.
 
 ## House note
 
